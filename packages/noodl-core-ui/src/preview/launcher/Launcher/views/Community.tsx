@@ -49,6 +49,8 @@
 import classNames from 'classnames';
 import React, { useState } from 'react';
 
+import { getUiLocale, t } from '@noodl-core-ui/i18n';
+
 import {
   CommunityBenchView,
   CommunityChatThread,
@@ -507,12 +509,20 @@ export function CommunityTab({
   const handle = view.viewer ? view.viewer.handle : null;
   const signedOut = view.viewer === false;
   const who =
-    view.viewer === null ? 'Checking who you are…' : signedOut ? 'Reading as a guest' : handle ? `@${handle}` : 'Signed in';
+    view.viewer === null
+      ? t('Checking who you are…')
+      : signedOut
+        ? t('Reading as a guest')
+        : handle
+          ? `@${handle}`
+          : t('Signed in');
   const standing =
     view.viewer && view.standing
-      ? `${view.standing.points} ${view.standing.points === 1 ? 'point' : 'points'} · ${view.standing.badges} ${
-          view.standing.badges === 1 ? 'badge' : 'badges'
-        }`
+      ? getUiLocale() === 'ja'
+        ? `${view.standing.points} ポイント · ${view.standing.badges} バッジ`
+        : `${view.standing.points} ${view.standing.points === 1 ? 'point' : 'points'} · ${view.standing.badges} ${
+            view.standing.badges === 1 ? 'badge' : 'badges'
+          }`
       : null;
   const initials = handle ? handle.slice(0, 2).toUpperCase() : null;
 
@@ -592,7 +602,7 @@ export function CommunityTab({
       }
     >
       {/* AC1 — the first screen of each tab says what THIS tab is for. */}
-      {plan.active && <p className={css['Lead']}>{plan.active.lead}</p>}
+      {plan.active && <p className={css['Lead']}>{t(plan.active.lead)}</p>}
 
       {plan.active?.id === 'bench' && (
         /*
@@ -768,7 +778,7 @@ export function Community() {
   if (!community) {
     return (
       <LauncherPage title="Community">
-        <p className={css['Lead']}>The community is not available in this preview.</p>
+        <p className={css['Lead']}>{t('The community is not available in this preview.')}</p>
       </LauncherPage>
     );
   }

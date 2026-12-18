@@ -76,6 +76,7 @@
 import React from 'react';
 
 import { Chip, ChipVariant } from '@noodl-core-ui/components/common/Chip';
+import { t } from '@noodl-core-ui/i18n';
 import {
   PrimaryButton,
   PrimaryButtonSize,
@@ -145,7 +146,7 @@ export function TemplatesTabBody({
   if (!gallery) {
     return (
       <LauncherPage title="Templates" lede={LEDE}>
-        <p className={css['TemplatesTab-status']}>Templates are not available in this build.</p>
+        <p className={css['TemplatesTab-status']}>{t('Templates are not available in this build.')}</p>
       </LauncherPage>
     );
   }
@@ -186,7 +187,7 @@ export function TemplatesTabBody({
               placeholder="Search templates"
               onChange={(query) => onFilterChange({ ...filter, query })}
             />
-            <div className={css['TemplatesTab-facets']} role="group" aria-label="Filter by category">
+            <div className={css['TemplatesTab-facets']} role="group" aria-label={t('Filter by category')}>
               {categories.map((facet) => (
                 <Chip
                   key={facet.value ?? '*'}
@@ -209,17 +210,17 @@ export function TemplatesTabBody({
           <span>{gallery.partial}</span>
           {gallery.onRetry && (
             <button className={css['TemplatesTab-retry']} type="button" onClick={gallery.onRetry}>
-              Try again
+              {t('Try again')}
             </button>
           )}
         </div>
       )}
 
       {isLoading ? (
-        <p className={css['TemplatesTab-status']}>Looking for templates…</p>
+        <p className={css['TemplatesTab-status']}>{t('Looking for templates…')}</p>
       ) : isUnreadable ? (
         <div className={css['TemplatesTab-empty']} role="status">
-          <h2 className={css['TemplatesTab-emptyTitle']}>Templates could not be loaded</h2>
+          <h2 className={css['TemplatesTab-emptyTitle']}>{t('Templates could not be loaded')}</h2>
           {/* The host's sentence, not ours: it names WHICH source went quiet. */}
           <p className={css['TemplatesTab-emptyBody']}>{gallery.partial}</p>
           <div className={css['TemplatesTab-emptyActions']}>
@@ -241,10 +242,11 @@ export function TemplatesTabBody({
            answer rather than as a failure: it says what a template is, that there are none yet,
            that more are coming, and it hands over the thing you came here to do anyway. */
         <div className={css['TemplatesTab-empty']} role="status">
-          <h2 className={css['TemplatesTab-emptyTitle']}>No templates published yet</h2>
+          <h2 className={css['TemplatesTab-emptyTitle']}>{t('No templates published yet')}</h2>
           <p className={css['TemplatesTab-emptyBody']}>
-            Nothing has gone wrong — the shelf is simply bare for this release. As templates are
-            published they show up here, and starting a project from one is a single click.
+            {t(
+              'Nothing has gone wrong — the shelf is simply bare for this release. As templates are published they show up here, and starting a project from one is a single click.'
+            )}
           </p>
           <div className={css['TemplatesTab-emptyActions']}>
             {onCreateProject && (
@@ -264,10 +266,10 @@ export function TemplatesTabBody({
         // 🔴 NOT the empty-shelf sentence. "There are no templates" is our fault; "nothing
         // here matches what you typed" is one button away from being fixed by the reader.
         <p className={css['TemplatesTab-status']}>
-          No templates match {filtering ? 'that search' : 'this list'}.{' '}
+          {filtering ? t('No templates match that search.') : t('No templates match this list.')}{' '}
           {onFilterChange && (
             <button className={css['TemplatesTab-retry']} type="button" onClick={clear}>
-              Clear filters
+              {t('Clear filters')}
             </button>
           )}
         </p>

@@ -4,6 +4,7 @@ import React, { FocusEventHandler, MouseEventHandler } from 'react';
 import { platform } from '@noodl/platform';
 
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { UnsafeStyleProps } from '@noodl-core-ui/types/global';
 
 import { ActivityIndicator, ActivityIndicatorColor } from '../../common/ActivityIndicator';
@@ -125,7 +126,7 @@ export function PrimaryButton({
       onBlur={onBlur}
       disabled={isDisabled}
       data-test={testId}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ? t(ariaLabel) : ariaLabel}
       style={UNSAFE_style}
     >
       <span className={classNames([css['Label'], isLoading && css['is-loading']])}>
@@ -137,7 +138,7 @@ export function PrimaryButton({
           />
         )}
         {!icon && glyph && <span className={css['Glyph']}>{glyph}</span>}
-        {label}
+        {t(label)}
       </span>
       {/*
         FLD-017 — mount the dots only while they mean something.

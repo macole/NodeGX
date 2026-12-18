@@ -1,4 +1,5 @@
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 import React, { useState, useEffect } from 'react';
 
 /*
@@ -47,7 +48,7 @@ export default function Tooltip({ enabled, children, text }: TooltipProps) {
         className="popup-layer-tooltip"
         style={{ opacity: show ? 1 : 0, top: 'calc(100% + 5px)', whiteSpace: 'nowrap' }}
       >
-        <Text textType={TextType.Proud}>{text}</Text>
+        <Text textType={TextType.Proud}>{t(text)}</Text>
         {/* hiding the arrow as no arrow is better than misplaced arrow */}
         {/* <span className="popup-layer-tooltip-arrow bottom" /> */}
       </div>

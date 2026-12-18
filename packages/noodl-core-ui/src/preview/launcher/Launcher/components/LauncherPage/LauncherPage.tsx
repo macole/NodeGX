@@ -19,6 +19,8 @@
 
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './LauncherPage.module.scss';
 
 export interface LauncherPageProps {
@@ -38,8 +40,8 @@ export function LauncherPage({ title, lede, actions, toolbar, children }: Launch
       <div className={css['Column']}>
         <div className={css['Head']}>
           <div className={css['HeadText']}>
-            <h1 className={css['Title']}>{title}</h1>
-            {lede && <p className={css['Lede']}>{lede}</p>}
+            <h1 className={css['Title']}>{t(title)}</h1>
+            {lede && <p className={css['Lede']}>{typeof lede === 'string' ? t(lede) : lede}</p>}
           </div>
           {actions && <div className={css['Actions']}>{actions}</div>}
         </div>

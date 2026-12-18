@@ -7,6 +7,7 @@ import { SidebarItem, SidebarModel } from '@noodl-models/sidebar';
 import { SidebarModelEvent } from '@noodl-models/sidebar/sidebarmodel';
 
 import { SideNavigation, SideNavigationButton } from '@noodl-core-ui/components/app/SideNavigation';
+import { t } from '@noodl-core-ui/i18n';
 import { ErrorBoundary } from '@noodl-core-ui/components/common/ErrorBoundary';
 import { IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
 import { IconButton, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
@@ -427,7 +428,7 @@ export function SidePanel() {
               data-test="side-panel-detached-bar"
               style={{ cursor: isFloating ? 'grab' : 'default' }}
             >
-              <span className={css['DetachedTitle']}>{activePanelName}</span>
+              <span className={css['DetachedTitle']}>{t(activePanelName)}</span>
               <IconButton
                 ariaLabel="Dock panel"
                 variant={IconButtonVariant.Transparent}

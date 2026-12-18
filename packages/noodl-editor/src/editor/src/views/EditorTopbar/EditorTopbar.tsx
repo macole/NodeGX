@@ -11,6 +11,7 @@ import { WarningsModel } from '@noodl-models/warningsmodel';
 import { KeyCode, KeyMod } from '@noodl-utils/keyboard/KeyCode';
 
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { IconButton, IconButtonState, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { PrimaryButton } from '@noodl-core-ui/components/inputs/PrimaryButton';
 import { TextInput, TextInputVariant } from '@noodl-core-ui/components/inputs/TextInput';
@@ -366,7 +367,7 @@ export function EditorTopbar({
               className={classNames(css['ZoomSelect'], css['TopbarSelect'])}
               onClick={() => setIsZoomDialogVisible(true)}
             >
-              <Label>{zoomLevelOptions.find((option) => option.value === zoomFactor)?.label}</Label>
+              <Label>{t(zoomLevelOptions.find((option) => option.value === zoomFactor)?.label ?? '')}</Label>
               <Icon icon={IconName.CaretDown} />
             </div>
           </Tooltip>
@@ -486,25 +487,25 @@ export function EditorTopbar({
             toggle-switch. Same two states, same onPreviewModeChanged handler —
             presentation swap only. */}
         <div className={css['is-padded-l']}>
-          <div className={css.ModeSegmented} role="group" aria-label="Editor mode">
+          <div className={css.ModeSegmented} role="group" aria-label={t('Editor mode')}>
             <Tooltip content="Design mode" fineType={Keybindings.TOGGLE_PREVIEW_MODE.label}>
               <button
                 className={classNames(css.ModeSegmentedButton, !previewMode && css['is-active'])}
                 aria-pressed={!previewMode}
-                aria-label={isSmall ? 'Design' : undefined}
+                aria-label={isSmall ? t('Design') : undefined}
                 onClick={() => onPreviewModeChanged(false)}
               >
-                {isSmall ? <Icon icon={IconName.Pencil} size={IconSize.Small} /> : 'Design'}
+                {isSmall ? <Icon icon={IconName.Pencil} size={IconSize.Small} /> : t('Design')}
               </button>
             </Tooltip>
             <Tooltip content="Preview mode" fineType={Keybindings.TOGGLE_PREVIEW_MODE.label}>
               <button
                 className={classNames(css.ModeSegmentedButton, previewMode && css['is-active'])}
                 aria-pressed={previewMode}
-                aria-label={isSmall ? 'Preview' : undefined}
+                aria-label={isSmall ? t('Preview') : undefined}
                 onClick={() => onPreviewModeChanged(true)}
               >
-                {isSmall ? <Icon icon={IconName.PlayCircle} size={IconSize.Small} /> : 'Preview'}
+                {isSmall ? <Icon icon={IconName.PlayCircle} size={IconSize.Small} /> : t('Preview')}
               </button>
             </Tooltip>
           </div>

@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { ReactNode, useState } from 'react';
 
 import { IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { IconButton, IconButtonState, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { Collapsible } from '@noodl-core-ui/components/layout/Collapsible';
 import { SectionVariant } from '@noodl-core-ui/components/sidebar/Section';
@@ -59,6 +60,7 @@ export function CollapsableSection({
   const [ownCollapsed, setOwnCollapsed] = useState<boolean>(!!isClosed);
   const isControlled = typeof controlledCollapsed === 'boolean';
   const isCollapsed = isControlled ? controlledCollapsed : ownCollapsed;
+  const shownTitle = title ? t(title) : title;
 
   function toggle() {
     const next = !isCollapsed;
@@ -87,8 +89,8 @@ export function CollapsableSection({
           {/* PNL-005: a plain span for the same reason as `PanelHeader.Title` —
               `Label` is `display: block; white-space: pre`, so a long section
               title could not ellipsise and pushed the caret out of the panel. */}
-          <div className={css['Title']} title={title}>
-            {title}
+          <div className={css['Title']} title={shownTitle}>
+            {shownTitle}
           </div>
           {/* A header action (the ＋ of CMG-002, the reset of CMG-004) must not also toggle the
               section: the click stops at the actions slot. */}

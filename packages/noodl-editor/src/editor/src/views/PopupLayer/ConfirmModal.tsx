@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 export interface ConfirmModalProps {
   title?: string;
   /** Rendered as HTML, matching the legacy `data-html` binding. */
@@ -20,9 +22,9 @@ export function ConfirmModal({
 }: ConfirmModalProps) {
   return (
     <div className="popup confirm-modal">
-      <label>{title}</label>
+      <label>{t(title)}</label>
 
-      <p dangerouslySetInnerHTML={{ __html: message }} />
+      <p dangerouslySetInnerHTML={{ __html: t(message) }} />
 
       <div className="confirm-buttons">
         <button
@@ -34,7 +36,7 @@ export function ConfirmModal({
             e.stopPropagation();
           }}
         >
-          {confirmLabel}
+          {t(confirmLabel)}
         </button>
         <button
           className="cancel-button"
@@ -44,7 +46,7 @@ export function ConfirmModal({
             e.stopPropagation();
           }}
         >
-          {cancelLabel}
+          {t(cancelLabel)}
         </button>
       </div>
     </div>
@@ -61,9 +63,9 @@ export interface ErrorModalProps {
 export function ErrorModal({ title = 'Error', message, onOk }: ErrorModalProps) {
   return (
     <div className="popup confirm-modal">
-      <label>{title}</label>
+      <label>{t(title)}</label>
 
-      <p dangerouslySetInnerHTML={{ __html: message }} />
+      <p dangerouslySetInnerHTML={{ __html: t(message) }} />
 
       <div className="confirm-buttons">
         <button
@@ -74,7 +76,7 @@ export function ErrorModal({ title = 'Error', message, onOk }: ErrorModalProps) 
             e.stopPropagation();
           }}
         >
-          OK
+          {t('OK')}
         </button>
       </div>
     </div>

@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { cloneElement, isValidElement, MouseEventHandler, ReactElement } from 'react';
 
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { BaseDialog, BaseDialogProps } from '@noodl-core-ui/components/layout/BaseDialog';
 import { Tooltip } from '@noodl-core-ui/components/popups/Tooltip';
 import { Label } from '@noodl-core-ui/components/typography/Label';
@@ -97,7 +98,7 @@ export function MenuDialog({
               <div className={classNames(css['Label'], item.endSlot && css['has-bottom-spacing'])}>
                 {item.icon && <Icon icon={item.icon} size={IconSize.Tiny} UNSAFE_className={css['Icon']} />}
                 <Label variant={TextType.DefaultContrast} hasTextWrap>
-                  {item.label}
+                  {item.label ? t(item.label) : item.label}
                 </Label>
               </div>
               {item.component && (() => {

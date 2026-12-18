@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
 import { Slot, UnsafeStyleProps } from '@noodl-core-ui/types/global';
 
 import css from './PanelRow.module.scss';
@@ -104,16 +105,18 @@ export function PanelRow({
   UNSAFE_className,
   UNSAFE_style
 }: PanelRowProps) {
+  const shownLabel = t(label);
+  const shownHelp = typeof helpText === 'string' ? t(helpText) : helpText;
   const labelContent = (
     <>
-      {label}
+      {shownLabel}
       {isChanged && onReset && (
         <span
           className={css['ResetDot']}
-          title="Reset to default"
+          title={t('Reset to default')}
           onClick={onReset}
           role="button"
-          aria-label={`Reset ${label}`}
+          aria-label={t('Reset {label}', { label: shownLabel })}
         />
       )}
     </>
@@ -142,7 +145,7 @@ export function PanelRow({
       // better association when the caller can give the control an id; this is
       // the fallback that works without one.
       role={isLabelHidden ? 'group' : undefined}
-      aria-label={isLabelHidden ? label : undefined}
+      aria-label={isLabelHidden ? shownLabel : undefined}
     >
       {htmlFor ? (
         <label className={labelClassName} htmlFor={htmlFor}>
@@ -157,7 +160,7 @@ export function PanelRow({
         {fxSlot && <div className={css['Fx']}>{fxSlot}</div>}
       </div>
 
-      {helpText && <div className={css['Help']}>{helpText}</div>}
+      {shownHelp && <div className={css['Help']}>{shownHelp}</div>}
     </div>
   );
 }

@@ -141,6 +141,29 @@
   }
 }
 
+.Language {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.LanguageLabel {
+  font-size: var(--font-size-sm);
+  color: var(--theme-color-fg-default-shy);
+}
+
+.LanguageSelect {
+  height: 28px;
+  border: 1px solid var(--theme-color-border-default, transparent);
+  border-radius: 6px;
+  padding: 0 6px;
+  background: var(--theme-color-bg-2);
+  color: var(--theme-color-fg-default);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
 /* Frameless-window controls for Windows and Linux, where `frame: false` leaves
    the window with no native buttons at all. Full-bleed to the trailing and top
    edges (the -20px cancels the header padding) so the corner button is hit at

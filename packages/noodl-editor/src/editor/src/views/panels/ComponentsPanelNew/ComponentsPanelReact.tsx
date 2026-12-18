@@ -11,6 +11,7 @@ import classNames from 'classnames';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { SearchInput } from '@noodl-core-ui/components/inputs/SearchInput';
 import { MenuDialogWidth } from '@noodl-core-ui/components/popups/MenuDialog';
 import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
@@ -473,13 +474,13 @@ export function ComponentsPanel() {
               data-active={tab === id ? 'true' : 'false'}
               data-drop-strip={isStrip ? (layersDrag.headerTarget ?? 'armed') : undefined}
             >
-              {TAB_LABEL[id]}
+              {t(TAB_LABEL[id])}
               {isStrip && (
                 /* Both meanings, because a spring nobody knows about is a spring nobody uses. The
                    wording does not change between the armed and refused states — text moving under
                    a moving hand is its own problem. */
                 <span className={css['TabDropHint']} data-test="panel-tab-drop-hint">
-                  drop, or hold to open
+                  {t('drop, or hold to open')}
                 </span>
               )}
             </button>

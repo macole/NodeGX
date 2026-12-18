@@ -3,6 +3,7 @@ import React, { FocusEventHandler, MouseEventHandler, useMemo } from 'react';
 
 import { ActivityIndicator } from '@noodl-core-ui/components/common/ActivityIndicator';
 import { Icon, IconName, IconVariant } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { TextType } from '@noodl-core-ui/components/typography/Text';
 import { Slot } from '@noodl-core-ui/types/global';
 
@@ -99,9 +100,9 @@ export function ActionButton({
           <Icon icon={icon} />
         </div>
         <div className={classNames(css['Text'], isDisabled && css['is-disabled'])}>
-          {Boolean(prefixText) && <small className={css['Label']}>{prefixText}</small>}
-          {Boolean(typeof label === 'string') ? <p className={css['Label']}>{label}</p> : label}
-          {Boolean(affixText) && <small className={css['Label']}>{affixText}</small>}
+          {prefixText ? <small className={css['Label']}>{t(prefixText)}</small> : null}
+          {typeof label === 'string' ? <p className={css['Label']}>{t(label)}</p> : label}
+          {Boolean(affixText) && <small className={css['Label']}>{typeof affixText === 'string' ? t(affixText) : affixText}</small>}
         </div>
         {Boolean(affixIcon) && (
           <div className={classNames(css['Icon'], isDisabled && css['is-disabled'])}>

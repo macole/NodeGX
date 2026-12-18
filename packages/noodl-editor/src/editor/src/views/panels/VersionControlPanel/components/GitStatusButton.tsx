@@ -7,6 +7,7 @@ import { createStashEntry, popStashEntry, popStashEntryToBranch } from '@noodl/g
 import { ProjectModel } from '@noodl-models/projectmodel';
 
 import { IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { ActionButton, ActionButtonProps, ActionButtonVariant } from '@noodl-core-ui/components/inputs/ActionButton';
 import { useConfirmationDialog } from '@noodl-core-ui/components/popups/ConfirmationDialog/ConfirmationDialog.hooks';
 
@@ -48,7 +49,7 @@ export function GitStatusButton({ openGitSettingsPopout }: GitStatusButtonProps)
   }, [lastFetchTime]);
 
   function lastUpdateText() {
-    return lastUpdate ? `Last updated ${lastUpdate}` : 'Fetching...';
+    return lastUpdate ? t('Last updated {when}', { when: lastUpdate }) : t('Fetching...');
   }
 
   const props = (function (): ActionButtonProps {

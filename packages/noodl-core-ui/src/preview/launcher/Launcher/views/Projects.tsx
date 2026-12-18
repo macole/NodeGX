@@ -29,6 +29,7 @@ import {
 import { ShareTemplateModal } from '@noodl-core-ui/preview/launcher/Launcher/components/ShareTemplateModal';
 import { ProjectSettingsModal } from '@noodl-core-ui/preview/launcher/Launcher/components/ProjectSettingsModal';
 import { useProjectOrganization } from '@noodl-core-ui/preview/launcher/Launcher/hooks/useProjectOrganization';
+import { t } from '@noodl-core-ui/i18n';
 import { useLauncherContext } from '@noodl-core-ui/preview/launcher/Launcher/LauncherContext';
 
 import css from './Projects.module.scss';
@@ -103,8 +104,8 @@ export function Projects({}: ProjectsViewProps) {
 
   const uniqueTypes = [...new Set(filteredByFolder.map((item) => item.cloudSyncMeta.type))];
   const visibleTypesDropdownItems: SelectOption[] = [
-    { label: 'All projects', value: 'all' },
-    ...uniqueTypes.map((type) => ({ label: `Only ${type.toLowerCase()} projects`, value: type }))
+    { label: t('All projects'), value: 'all' },
+    ...uniqueTypes.map((type) => ({ label: t('Only {type} projects', { type: type.toLowerCase() }), value: type }))
   ];
 
   const {
@@ -252,9 +253,11 @@ export function Projects({}: ProjectsViewProps) {
           {allProjects.length === 0 ? (
             /* First-launch welcome — the actual first impression. */
             <div className={css['Welcome']}>
-              <h2 className={css['WelcomeTitle']}>Welcome to NodeGX</h2>
+              <h2 className={css['WelcomeTitle']}>{t('Welcome to NodeGX')}</h2>
               <p className={css['WelcomeBody']}>
-                Build full-stack apps visually. Create your first project to get started — or start from a template.
+                {t(
+                  'Build full-stack apps visually. Create your first project to get started — or start from a template.'
+                )}
               </p>
               <div className={css['WelcomeActions']}>
                 <PrimaryButton label="New project" glyph={PlusGlyph} onClick={onNewProjectClick} />
@@ -302,7 +305,9 @@ export function Projects({}: ProjectsViewProps) {
               {projects.length === 0 ? (
                 /* No-results empty state (search or empty folder). */
                 <div className={css['NoResults']}>
-                  {searchTerm ? `No projects match “${searchTerm}”.` : 'No projects here yet.'}
+                  {searchTerm
+                    ? t('No projects match “{term}”.', { term: searchTerm })
+                    : t('No projects here yet.')}
                 </div>
               ) : (
                 <LauncherCardGrid>
@@ -335,10 +340,12 @@ export function Projects({}: ProjectsViewProps) {
         <div className={css['FolderPicker']}>
           <div className={css['FolderPickerBackdrop']} onClick={onCloseFolderPicker} />
           <div className={css['FolderPickerDialog']}>
-            <h3 className={css['FolderPickerTitle']}>Move "{movingProject.title}" to folder</h3>
+            <h3 className={css['FolderPickerTitle']}>
+              {t('Move "{title}" to folder', { title: movingProject.title })}
+            </h3>
             <div className={css['FolderPickerList']}>
               <button className={css['FolderPickerItem']} onClick={() => handleMoveToFolder(null)}>
-                Uncategorized
+                {t('Uncategorized')}
               </button>
               {folders.map((folder) => (
                 <button

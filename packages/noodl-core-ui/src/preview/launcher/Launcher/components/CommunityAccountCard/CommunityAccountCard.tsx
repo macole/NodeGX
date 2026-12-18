@@ -12,6 +12,7 @@ import {
   PrimaryButtonSize,
   PrimaryButtonVariant
 } from '@noodl-core-ui/components/inputs/PrimaryButton';
+import { t } from '@noodl-core-ui/i18n';
 
 import css from './CommunityAccountCard.module.scss';
 
@@ -119,9 +120,9 @@ export function CommunityAccountCard({
               <span className={css['Handle']}>
                 {/* ⚠️ A session can be real and carry no handle — the store's `handle` is a cache
                     of a fact the platform owns. "Signed in" is still true and still worth saying. */}
-                {state.handle ? `@${state.handle}` : 'Signed in to NodeGX'}
+                {state.handle ? `@${state.handle}` : t('Signed in to NodeGX')}
               </span>
-              <span className={css['Aside']}>Signed in to the NodeGX community</span>
+              <span className={css['Aside']}>{t('Signed in to the NodeGX community')}</span>
             </span>
           </div>
 
@@ -136,25 +137,25 @@ export function CommunityAccountCard({
       ) : (
         <>
           <div className={css['Body']}>
-            <h3 className={css['Title']}>Join the NodeGX community</h3>
+            <h3 className={css['Title']}>{t('Join the NodeGX community')}</h3>
             <p className={css['Text']}>
-              Ask about a node and get an answer, share what you have built, follow the tutorials.
+              {t('Ask about a node and get an answer, share what you have built, follow the tutorials.')}
             </p>
             {/* 🔴 The first principle, said out loud on the surface that would otherwise imply
                 the opposite. Not a tooltip, not below the fold. */}
-            <p className={css['Aside']}>{COMMUNITY_GATES_NOTHING}</p>
+            <p className={css['Aside']}>{t(COMMUNITY_GATES_NOTHING)}</p>
           </div>
 
           {state.phase === 'waiting' ? (
             <div className={css['Waiting']} data-test="community-account-waiting">
-              <p className={css['Text']}>Type this code in the browser window that just opened:</p>
+              <p className={css['Text']}>{t('Type this code in the browser window that just opened:')}</p>
               <pre className={css['Code']} data-test="community-account-code">
                 {state.userCode}
               </pre>
               {/* 🔴 D5's follow-up — see `COMMUNITY_DEVICE_GRANT`. Above the URL rather than
                   below it, because what this code DOES is the thing to read before typing it. */}
               <p className={css['Aside']} data-test="community-account-grant">
-                {COMMUNITY_DEVICE_GRANT}
+                {t(COMMUNITY_DEVICE_GRANT)}
               </p>
               {/* ⚠️ Shown as well as opened: a browser on a different profile, or none. */}
               <p className={css['Aside']}>{state.verificationUri}</p>

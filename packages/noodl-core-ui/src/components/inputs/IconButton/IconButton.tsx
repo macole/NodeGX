@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { MouseEventHandler } from 'react';
 
 import { Icon, IconName, IconSize, IconVariant } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { Label, LabelSize } from '@noodl-core-ui/components/typography/Label';
 import { UnsafeStyleProps } from '@noodl-core-ui/types/global';
 
@@ -103,12 +104,12 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         disabled={isDisabled}
         style={UNSAFE_style}
         data-test={testId}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ? t(ariaLabel) : ariaLabel}
       >
         <Icon icon={icon} size={size} UNSAFE_className={css['Icon']} variant={iconVariant} />
         {label && (
           <Label size={iconSizeToLabelSize(size)} variant={iconVariant} UNSAFE_className={css.Label}>
-            {label}
+            {t(label)}
           </Label>
         )}
       </button>

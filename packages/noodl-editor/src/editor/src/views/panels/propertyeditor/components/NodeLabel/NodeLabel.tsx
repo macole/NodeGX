@@ -7,11 +7,13 @@ import { NodeGraphNode } from '@noodl-models/nodegraphmodel';
 import { ProjectModel } from '@noodl-models/projectmodel';
 import { exportBadgeFor } from '@noodl-utils/codeExport/exportBadge';
 import getDocsEndpoint from '@noodl-utils/getDocsEndpoint';
+import { localizeHelpText } from '@noodl-utils/localizeNodeHelp';
 import { getNodeDocs } from '@noodl-utils/nodeDocs';
 import { ParameterValueResolver } from '@noodl-utils/ParameterValueResolver';
 import { tracker } from '@noodl-utils/tracker';
 
 import { IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { IconButton, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { TextInput } from '@noodl-core-ui/components/inputs/TextInput';
 import { Tooltip } from '@noodl-core-ui/components/popups/Tooltip';
@@ -436,14 +438,14 @@ export function NodeLabel({ model, showHelp = true }: NodeLabelProps) {
                     there is a page behind the click, so a button that opens
                     nothing is never offered as one that does. */}
                 <Tooltip
-                  content={nodeDocs.summary || 'Open Node Docs'}
+                  content={localizeHelpText(nodeDocs.summary) || t('Open Node Docs')}
                   fineType={
                     // D10: the fine type is the promise that a click goes
                     // somewhere. A kit's own page counts, so it is offered on
                     // either source — but still only when one of them exists,
                     // which is the rule this line was written to hold.
                     nodeDocs.path || nodeDocs.externalUrl
-                      ? `Read more · ${Keybindings.PROPERTY_PANEL_OPEN_DOCS.label}`
+                      ? `${t('Read more')} · ${Keybindings.PROPERTY_PANEL_OPEN_DOCS.label}`
                       : undefined
                   }
                   // A catalog summary is a full sentence, not a two-word label.

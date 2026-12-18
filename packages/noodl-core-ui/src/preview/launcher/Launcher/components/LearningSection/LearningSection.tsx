@@ -29,6 +29,7 @@
 import React from 'react';
 
 import { Chip, ChipVariant } from '@noodl-core-ui/components/common/Chip';
+import { t } from '@noodl-core-ui/i18n';
 
 import css from './LearningSection.module.scss';
 
@@ -238,13 +239,13 @@ export function LearningSection({
             onClick={() => onOpen?.(nextUp.id)}
             data-test="learning-next-up-open"
           >
-            {nextUp.state === 'not-started' ? 'Start here' : 'Continue'}
+            {nextUp.state === 'not-started' ? t('Start here') : t('Continue')}
           </button>
         </div>
       )}
 
       {filterable && (
-        <div className={css['Filters']} role="group" aria-label="Show lessons" data-test="learning-filters">
+        <div className={css['Filters']} role="group" aria-label={t('Show lessons')} data-test="learning-filters">
           {LEARNING_FILTERS.map((option) => {
             const count = filterLessons(lessons, option.id).length;
             // A pill that would show nothing is not offered — an empty grid under "Completed" is a
@@ -324,7 +325,7 @@ function LearningCard({
       {(numbered || lesson.chapter === 'standalone' || isNextUp) && (
         <div className={css['ChapterRow']}>
           {numbered && <span className={css['Chapter']}>Spine · lesson {lesson.position}</span>}
-          {lesson.chapter === 'standalone' && <span className={css['Chapter']}>Standalone · any time</span>}
+          {lesson.chapter === 'standalone' && <span className={css['Chapter']}>{t('Standalone · any time')}</span>}
           {isNextUp && (
             <span className={css['NextUpChip']} data-test="learning-next-up-chip">
               Next up

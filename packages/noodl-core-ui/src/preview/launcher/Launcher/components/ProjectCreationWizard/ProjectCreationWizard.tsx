@@ -14,6 +14,7 @@
 import React from 'react';
 
 import { PrimaryButton, PrimaryButtonVariant, PrimaryButtonSize } from '@noodl-core-ui/components/inputs/PrimaryButton';
+import { t } from '@noodl-core-ui/i18n';
 import { PresetDisplayInfo } from '@noodl-core-ui/components/StylePresets';
 
 import css from './ProjectCreationWizard.module.scss';
@@ -257,10 +258,10 @@ function WizardInner({
       <div className={css['Modal']} onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className={css['Header']}>
-          <h3 className={css['Title']}>{STEP_TITLES[currentStep]}</h3>
+          <h3 className={css['Title']}>{t(STEP_TITLES[currentStep])}</h3>
 
           {/* Step indicator (not shown on entry screen) */}
-          {currentStep !== 'entry' && <span className={css['StepLabel']}>{MODE_LABELS[mode]}</span>}
+          {currentStep !== 'entry' && <span className={css['StepLabel']}>{t(MODE_LABELS[mode])}</span>}
         </div>
 
         {/* Content */}

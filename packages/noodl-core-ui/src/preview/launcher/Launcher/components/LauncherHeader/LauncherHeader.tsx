@@ -11,6 +11,8 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { getUiLocale, setUiLocale, t, type UiLocale } from '@noodl-core-ui/i18n';
+
 import { useLauncherContext, LauncherPageId } from '../../LauncherContext';
 import { GitHubConnectButton } from '../GitHubConnectButton';
 import css from './LauncherHeader.module.scss';
@@ -107,7 +109,7 @@ export function LauncherHeader({}: LauncherHeaderProps) {
         NodeGX
       </div>
 
-      <nav className={css['Tabs']} aria-label="Launcher sections">
+      <nav className={css['Tabs']} aria-label={t('Launcher sections')}>
         {HEADER_TABS.map((tab) => (
           <button
             key={tab.id}
@@ -117,7 +119,7 @@ export function LauncherHeader({}: LauncherHeaderProps) {
             onClick={() => setActivePageId(tab.id)}
             data-test={`launcher-tab-${tab.id}`}
           >
-            {tab.label}
+            {t(tab.label)}
           </button>
         ))}
       </nav>
@@ -125,6 +127,25 @@ export function LauncherHeader({}: LauncherHeaderProps) {
       <div className={css['Spacer']} />
 
       <div className={css['Actions']}>
+        <label className={css['Language']}>
+          <span className={css['LanguageLabel']}>{t('Language')}</span>
+          <select
+            className={css['LanguageSelect']}
+            aria-label={t('Display language')}
+            data-test="launcher-language"
+            value={getUiLocale()}
+            onChange={(event) => {
+              const next = event.target.value === 'en' ? 'en' : 'ja';
+              setUiLocale(next as UiLocale);
+              window.dispatchEvent(new CustomEvent('noodl-ui-locale', { detail: next }));
+              window.location.reload();
+            }}
+          >
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+
         {!githubIsAuthenticated && onGitHubConnect && (
           <GitHubConnectButton onConnect={onGitHubConnect} isConnecting={githubIsConnecting} />
         )}
@@ -137,8 +158,8 @@ export function LauncherHeader({}: LauncherHeaderProps) {
             type="button"
             className={css['SettingsButton']}
             onClick={onOpenSettings}
-            title="Settings"
-            aria-label="Settings"
+            title={t('Settings')}
+            aria-label={t('Settings')}
             data-test="launcher-settings"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -150,7 +171,7 @@ export function LauncherHeader({}: LauncherHeaderProps) {
 
         <div
           className={classNames(css['Avatar'], !initials && css['is-anonymous'])}
-          title={githubUser?.name || githubUser?.login || 'Not signed in'}
+          title={githubUser?.name || githubUser?.login || t('Not signed in')}
           aria-hidden="true"
         >
           {initials || (
@@ -168,8 +189,8 @@ export function LauncherHeader({}: LauncherHeaderProps) {
             type="button"
             className={css['WindowControl']}
             onClick={onMinimizeWindow}
-            title="Minimize"
-            aria-label="Minimize"
+            title={t('Minimize')}
+            aria-label={t('Minimize')}
             data-test="launcher-window-minimize"
           >
             <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
@@ -181,8 +202,8 @@ export function LauncherHeader({}: LauncherHeaderProps) {
             type="button"
             className={css['WindowControl']}
             onClick={onMaximizeWindow}
-            title="Maximize"
-            aria-label="Maximize"
+            title={t('Maximize')}
+            aria-label={t('Maximize')}
             data-test="launcher-window-maximize"
           >
             <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
@@ -194,8 +215,8 @@ export function LauncherHeader({}: LauncherHeaderProps) {
             type="button"
             className={classNames(css['WindowControl'], css['is-close'])}
             onClick={onCloseWindow}
-            title="Close"
-            aria-label="Close"
+            title={t('Close')}
+            aria-label={t('Close')}
             data-test="launcher-window-close"
           >
             <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">

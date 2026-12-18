@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { EditorSettings } from '@noodl-utils/editorsettings';
 
+import { t } from '@noodl-core-ui/i18n';
 import { Checkbox } from '@noodl-core-ui/components/inputs/Checkbox';
 import { Box } from '@noodl-core-ui/components/layout/Box';
 import { VStack } from '@noodl-core-ui/components/layout/Stack';
@@ -111,7 +112,12 @@ export function AppearanceSettingsSection() {
           >
             <PropertyPanelSelectInput
               value={blockLanguage}
-              properties={{ options: BLOCK_LANGUAGE_OPTIONS }}
+              properties={{
+                options: BLOCK_LANGUAGE_OPTIONS.map((option) => ({
+                  ...option,
+                  label: option.value === 'system' ? t(option.label) : option.label
+                }))
+              }}
               onChange={onBlockLanguageChange}
             />
           </PanelRow>

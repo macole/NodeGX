@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import React, { CSSProperties } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
 import { Tabs, TabsVariant } from '@noodl-core-ui/components/layout/Tabs';
 
 import { Kbd, NodePickerFooter } from './components/NodePickerFooter';
@@ -72,7 +73,7 @@ function NodePickerWithoutContext({ model, parentModel, pos, attachToRoot, runti
         onChange={(activeTab) => context.setActiveTab(activeTab)}
         slotEnd={
           <span className={css['EscHint']}>
-            <Kbd>esc</Kbd> to close
+            <Kbd>esc</Kbd> {t('to close')}
           </span>
         }
       />

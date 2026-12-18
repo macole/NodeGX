@@ -1,3 +1,4 @@
+import { t } from '@noodl-core-ui/i18n';
 import { Slot } from '@noodl-core-ui/types/global';
 import classNames from 'classnames';
 import React, { CSSProperties, useLayoutEffect, useRef, useState } from 'react';
@@ -63,7 +64,7 @@ export function PopupSection({
     >
       {title && (
         <header className={css['Header']}>
-          <h2 className={css['Title']}>{title}</h2>
+          <h2 className={css['Title']}>{t(title)}</h2>
         </header>
       )}
 

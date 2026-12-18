@@ -1,6 +1,8 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './NodePickerFooter.module.scss';
 
 export interface KbdProps {
@@ -37,13 +39,13 @@ export function NodePickerFooter({ hints = [], status }: NodePickerFooterProps) 
           {hint.keys.map((key) => (
             <Kbd key={key}>{key}</Kbd>
           ))}
-          {hint.label}
+          {t(hint.label)}
         </span>
       ))}
 
       <span className={css['Spacer']} />
 
-      {Boolean(status) && <span className={css['Hint']}>{status}</span>}
+      {Boolean(status) && <span className={css['Hint']}>{t(status)}</span>}
     </div>
   );
 }

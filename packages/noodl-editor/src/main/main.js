@@ -19,6 +19,7 @@ const electron = require('electron');
 const { app, dialog } = electron;
 const fs = require('fs');
 const path = require('path');
+const { t, localizeMenu } = require('../shared/i18n/menu');
 
 // If Electron was booted as a plain Node process (ELECTRON_RUN_AS_NODE=1, which
 // VS Code sets in integrated terminals and the extension host), `require('electron')`
@@ -509,7 +510,7 @@ function launchApp() {
         closeViewer();
 
         dialog.showMessageBoxSync({
-          message: 'Oh No! Noodl has crashed :( Click OK to restart',
+          message: t('Oh No! Noodl has crashed :( Click OK to restart'),
           type: 'error'
         });
 
@@ -727,8 +728,8 @@ function launchApp() {
       click: () => {
         require('about-window').default({
           icon_path: appPath + '/src/assets/images/icon.png',
-          copyright: 'GPL-3.0. Forked from Noodl, © Future Platforms AB.',
-          description: buildNumber ? 'Build ' + buildNumber : undefined
+          copyright: t('GPL-3.0. Forked from Noodl, © Future Platforms AB.'),
+          description: buildNumber ? t('Build') + ' ' + buildNumber : undefined
         });
       }
     },
@@ -840,7 +841,7 @@ function launchApp() {
 
     template.push({ label: 'Help', submenu: helpSubmenu });
 
-    Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+    Menu.setApplicationMenu(Menu.buildFromTemplate(localizeMenu(template)));
   }
 
   /**
@@ -864,9 +865,9 @@ function launchApp() {
     if (!status) {
       dialog.showMessageBox(win, {
         type: 'info',
-        title: 'Preview sharing',
-        message: 'The preview server has not started yet.',
-        detail: 'Try again in a moment.'
+        title: t('Preview sharing'),
+        message: t('The preview server has not started yet.'),
+        detail: t('Try again in a moment.')
       });
       return;
     }
@@ -875,18 +876,19 @@ function launchApp() {
       dialog
         .showMessageBox(win, {
           type: 'question',
-          title: 'Share preview on this network',
-          message: 'Put the preview of this project on your local network?',
-          detail:
-            'Right now the preview is only reachable from this computer.\n\n' +
-            'Sharing makes it reachable from other devices on the same network \u2014 a phone, a ' +
-            'tablet, a colleague\u2019s laptop. Anyone on this network who opens the link can see ' +
-            'and interact with the app you are building, and can see changes as you make them.\n\n' +
-            'The link contains a token, so the link is the credential: anyone you send it to can ' +
-            'open it, and anyone they forward it to can too. It stops working when you stop ' +
-            'sharing or quit NodeGX.\n\n' +
-            'The preview will reload once while it switches over.',
-          buttons: ['Share on this network', 'Cancel'],
+          title: t('Share preview on this network'),
+          message: t('Put the preview of this project on your local network?'),
+          detail: [
+            t('Right now the preview is only reachable from this computer.'),
+            t(
+              'Sharing makes it reachable from other devices on the same network — a phone, a tablet, a colleague’s laptop. Anyone on this network who opens the link can see and interact with the app you are building, and can see changes as you make them.'
+            ),
+            t(
+              'The link contains a token, so the link is the credential: anyone you send it to can open it, and anyone they forward it to can too. It stops working when you stop sharing or quit NodeGX.'
+            ),
+            t('The preview will reload once while it switches over.')
+          ].join('\n\n'),
+          buttons: [t('Share on this network'), t('Cancel')],
           defaultId: 1,
           cancelId: 1,
           noLink: true
@@ -898,8 +900,8 @@ function launchApp() {
         .catch((error) => {
           dialog.showMessageBox(win, {
             type: 'error',
-            title: 'Share preview on this network',
-            message: 'The preview could not be shared.',
+            title: t('Share preview on this network'),
+            message: t('The preview could not be shared.'),
             detail: String(error && error.message ? error.message : error)
           });
         });
@@ -916,10 +918,10 @@ function launchApp() {
       // than printing `0.0.0.0`, which is not an address anybody can type.
       dialog.showMessageBox(win, {
         type: 'warning',
-        title: 'Preview sharing',
-        message: 'The preview is shared, but this computer has no network address to hand out.',
-        detail: 'It looks like there is no network connection. Connect to a network and open this again.',
-        buttons: ['Stop sharing', 'Close'],
+        title: t('Preview sharing'),
+        message: t('The preview is shared, but this computer has no network address to hand out.'),
+        detail: t('It looks like there is no network connection. Connect to a network and open this again.'),
+        buttons: [t('Stop sharing'), t('Close')],
         defaultId: 1,
         cancelId: 1,
         noLink: true
@@ -932,15 +934,16 @@ function launchApp() {
     dialog
       .showMessageBox(win, {
         type: 'info',
-        title: 'Preview sharing',
-        message: 'The preview is shared on this network.',
+        title: t('Preview sharing'),
+        message: t('The preview is shared on this network.'),
         detail:
           `${status.url}\n\n` +
-          'Send the whole link \u2014 the part after `?t=` is the token, and without it the ' +
-          'address answers nothing.\n\n' +
-          'Anyone on this network who has the link can open the app. Sharing stops when you ' +
-          'choose Stop sharing below, or when you quit NodeGX.',
-        buttons: ['Copy link', 'Stop sharing', 'Close'],
+          t('Send the whole link — the part after `?t=` is the token, and without it the address answers nothing.') +
+          '\n\n' +
+          t(
+            'Anyone on this network who has the link can open the app. Sharing stops when you choose Stop sharing below, or when you quit NodeGX.'
+          ),
+        buttons: [t('Copy link'), t('Stop sharing'), t('Close')],
         defaultId: 0,
         cancelId: 2,
         noLink: true
@@ -951,9 +954,9 @@ function launchApp() {
           startServer.setSharing(false).then(() => {
             dialog.showMessageBox(win, {
               type: 'info',
-              title: 'Preview sharing',
-              message: 'Sharing stopped.',
-              detail: 'The preview is reachable from this computer only. The link no longer works.'
+              title: t('Preview sharing'),
+              message: t('Sharing stopped.'),
+              detail: t('The preview is reachable from this computer only. The link no longer works.')
             });
           });
         }
@@ -981,16 +984,18 @@ function launchApp() {
       dialog
         .showMessageBox(win, {
           type: 'info',
-          title: 'Welcome to NodeGX',
-          message: 'NodeGX is alpha software.',
-          detail:
-            'Expect bugs, and keep your work backed up — the project format will change ' +
-            'between alpha versions.\n\n' +
-            'Nothing about your projects leaves this machine unless you turn on the AI ' +
-            'features and supply your own API key. NodeGX has no account and no analytics ' +
-            'server.\n\n' +
-            'Both documents are always available under the Help menu.',
-          buttons: ['Get started', 'Read the privacy policy', 'Read the alpha terms'],
+          title: t('Welcome to NodeGX'),
+          message: t('NodeGX is alpha software.'),
+          detail: [
+            t(
+              'Expect bugs, and keep your work backed up — the project format will change between alpha versions.'
+            ),
+            t(
+              'Nothing about your projects leaves this machine unless you turn on the AI features and supply your own API key. NodeGX has no account and no analytics server.'
+            ),
+            t('Both documents are always available under the Help menu.')
+          ].join('\n\n'),
+          buttons: [t('Get started'), t('Read the privacy policy'), t('Read the alpha terms')],
           defaultId: 0,
           cancelId: 0,
           noLink: true
@@ -1153,6 +1158,12 @@ function launchApp() {
     setupReportIpc();
 
     setupMenu();
+
+    ipcMain.on('noodl-ui-locale', (_event, locale) => {
+      if (locale !== 'ja' && locale !== 'en') return;
+      process.env.NOODL_UI_LOCALE = locale;
+      setupMenu();
+    });
 
     showFirstRunLegalNotice();
 

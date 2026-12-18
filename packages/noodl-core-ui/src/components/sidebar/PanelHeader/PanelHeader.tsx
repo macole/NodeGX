@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
 import { Slot, UnsafeStyleProps } from '@noodl-core-ui/types/global';
 
 import css from './PanelHeader.module.scss';
@@ -28,6 +29,7 @@ export function PanelHeader({
   UNSAFE_className,
   UNSAFE_style
 }: PanelHeaderProps) {
+  const shown = title ? t(title) : title;
   return (
     <div
       className={classNames(css['Root'], hasNoHeaderDivider && css._hasNoHeaderDivider, UNSAFE_className)}
@@ -48,8 +50,8 @@ export function PanelHeader({
           than core-ui's `Tooltip`) is deliberate: `Tooltip` wraps its child in a
           trigger div with no `min-width: 0`, which is precisely what cost PNL-007
           its ellipsis (F26). */}
-      <div className={css['Title']} title={title}>
-        {title}
+      <div className={css['Title']} title={shown}>
+        {shown}
       </div>
       <div className={css['Children']}>
         {children}

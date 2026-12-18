@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 import { SelectOption } from '@noodl-core-ui/components/inputs/Select';
+import { t } from '@noodl-core-ui/i18n';
 
 import css from './LauncherSearchBar.module.scss';
 import { LauncherSearchField } from './LauncherSearchField';
@@ -103,7 +104,7 @@ export function LauncherSearchBar({
           className={css['SelectInput']}
           value={String(filterValue)}
           onChange={(e) => setFilterValue(e.currentTarget.value)}
-          aria-label="Filter projects"
+          aria-label={t('Filter projects')}
           data-test="launcher-filter-select"
         >
           {filterDropdownItems.map((option) => (

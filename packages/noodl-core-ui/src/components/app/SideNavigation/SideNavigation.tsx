@@ -6,6 +6,7 @@ import {
   useSideNavigationContext
 } from '@noodl-core-ui/components/app/SideNavigation/SideNavigation.context';
 import { IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { IconButton, IconButtonState, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { DialogRenderDirection } from '@noodl-core-ui/components/layout/BaseDialog';
 import { MenuDialog, MenuDialogProps } from '@noodl-core-ui/components/popups/MenuDialog';
@@ -148,10 +149,10 @@ export function SideNavigation({
 
         <div className={css['Toolbar']}>
           <div className={css['Logo']}>
-            <Tooltip content="Back to projects" renderDirection={DialogRenderDirection.Horizontal} showAfterMs={300}>
+            <Tooltip content={t('Back to projects')} renderDirection={DialogRenderDirection.Horizontal} showAfterMs={300}>
               <button
                 className={css['BrandExit']}
-                aria-label="Back to projects"
+                aria-label={t('Back to projects')}
                 onClick={(e) => onExitClick?.(e as unknown as React.MouseEvent<HTMLDivElement>)}
               >
                 <span className={css['BrandDot']} />

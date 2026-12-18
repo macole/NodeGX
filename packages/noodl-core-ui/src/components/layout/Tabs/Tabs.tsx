@@ -1,3 +1,4 @@
+import { t } from '@noodl-core-ui/i18n';
 import { Slot, UnsafeStyleProps } from '@noodl-core-ui/types/global';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
@@ -118,7 +119,7 @@ export function TabStrip({
             style={{ width: isAutoWidth ? null : tabWidth }}
             data-test={tab.testId}
           >
-            <Text>{tab.label}</Text>
+            <Text>{t(tab.label)}</Text>
             {tab.hasMarker && <span className={css['Marker']} aria-label="has content" />}
           </button>
         ))}

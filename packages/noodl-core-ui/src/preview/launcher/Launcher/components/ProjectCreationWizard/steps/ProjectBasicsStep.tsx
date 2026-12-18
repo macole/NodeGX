@@ -7,6 +7,7 @@
 import React, { useCallback } from 'react';
 
 import { PrimaryButton, PrimaryButtonVariant, PrimaryButtonSize } from '@noodl-core-ui/components/inputs/PrimaryButton';
+import { t } from '@noodl-core-ui/i18n';
 import { TextInput } from '@noodl-core-ui/components/inputs/TextInput';
 import { Label } from '@noodl-core-ui/components/typography/Label';
 
@@ -33,7 +34,7 @@ export function ProjectBasicsStep({ onChooseLocation }: ProjectBasicsStepProps) 
     <div className={css['ProjectBasicsStep']}>
       {/* Project Name */}
       <div className={css['Field']}>
-        <Label>Project Name</Label>
+        <Label>{t('Project Name')}</Label>
         <TextInput
           value={state.projectName}
           onChange={(e) => update({ projectName: e.target.value })}
@@ -46,7 +47,7 @@ export function ProjectBasicsStep({ onChooseLocation }: ProjectBasicsStepProps) 
       {/* Description — guided mode only */}
       {isGuided && (
         <div className={css['Field']}>
-          <Label>Description (optional)</Label>
+          <Label>{t('Description (optional)')}</Label>
           <TextInput
             value={state.description}
             onChange={(e) => update({ description: e.target.value })}
@@ -58,7 +59,7 @@ export function ProjectBasicsStep({ onChooseLocation }: ProjectBasicsStepProps) 
 
       {/* Location */}
       <div className={css['Field']}>
-        <Label>Location</Label>
+        <Label>{t('Location')}</Label>
         <div className={css['LocationRow']}>
           <TextInput
             value={state.location}
@@ -81,7 +82,7 @@ export function ProjectBasicsStep({ onChooseLocation }: ProjectBasicsStepProps) 
       {state.projectName && state.location && (
         <div className={css['PathPreview']}>
           <span className={css['PathText']}>
-            Full path: {state.location}/{state.projectName}/
+            {t('Full path: {path}', { path: `${state.location}/${state.projectName}/` })}
           </span>
         </div>
       )}

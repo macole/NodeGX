@@ -7,6 +7,7 @@ import { tracker } from '@noodl-utils/tracker';
 
 import { HtmlRenderer } from '@noodl-core-ui/components/common/HtmlRenderer';
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 
 import { ExportBadge } from '../../../common/ExportBadge';
 import { getChooserNote } from '../../NodePicker.chooser';
@@ -35,7 +36,7 @@ export function NodePickerPreview({ item, docs }: NodePickerPreviewProps) {
       <aside className={css['Root']}>
         <div className={css['Empty']}>
           <Icon icon={IconName.Search} />
-          <p>Pick a node to see what it does and which ports it has.</p>
+          <p>{t('Pick a node to see what it does and which ports it has.')}</p>
         </div>
       </aside>
     );
@@ -69,8 +70,8 @@ export function NodePickerPreview({ item, docs }: NodePickerPreviewProps) {
           </p>
           <p className={css['ChooserDetail']}>
             {item.exportBadge.kind === 'scheduled'
-              ? 'You can place and run it, but "Export as React code" leaves it out — and every node it fires — until a release translates it. '
-              : 'You can place and run it, but "Export as React code" leaves it out — and every node it fires. '}
+              ? t('You can place and run it, but "Export as React code" leaves it out — and every node it fires — until a release translates it. ')
+              : t('You can place and run it, but "Export as React code" leaves it out — and every node it fires. ')}
             {item.exportBadge.reason}
           </p>
         </div>
@@ -83,8 +84,8 @@ export function NodePickerPreview({ item, docs }: NodePickerPreviewProps) {
           it is written one node at a time. */}
       {chooser && (
         <div className={css['Chooser']}>
-          <p className={css['ChooserHeadline']}>{chooser.headline}</p>
-          {Boolean(chooser.detail) && <p className={css['ChooserDetail']}>{chooser.detail}</p>}
+          <p className={css['ChooserHeadline']}>{t(chooser.headline)}</p>
+          {Boolean(chooser.detail) && <p className={css['ChooserDetail']}>{t(chooser.detail)}</p>}
           {Boolean(chooser.examples.length) && (
             <ul className={css['ChooserExamples']}>
               {chooser.examples.map((example) => (
@@ -94,7 +95,7 @@ export function NodePickerPreview({ item, docs }: NodePickerPreviewProps) {
               ))}
             </ul>
           )}
-          <p className={css['ChooserSignals']}>{chooser.signals}</p>
+          <p className={css['ChooserSignals']}>{t(chooser.signals)}</p>
         </div>
       )}
 
@@ -110,7 +111,7 @@ export function NodePickerPreview({ item, docs }: NodePickerPreviewProps) {
           <p className={css['Placeholder']}>{item.description}</p>
         ) : (
           <p className={css['Placeholder']}>
-            {item.kind === 'action' ? item.meta : 'No documentation yet.'}
+            {item.kind === 'action' ? item.meta : t('No documentation yet.')}
           </p>
         )}
       </div>
@@ -120,13 +121,16 @@ export function NodePickerPreview({ item, docs }: NodePickerPreviewProps) {
       {Boolean(ports.length) && (
         <div className={css['Ports']}>
           <p className={css['SubTitle']}>
-            Key ports {total > ports.length && <span className={css['SubCount']}>{ports.length} of {total}</span>}
+            {t('Key ports')}{' '}
+            {total > ports.length && (
+              <span className={css['SubCount']}>{t('{shown} of {total}', { shown: ports.length, total })}</span>
+            )}
           </p>
           {ports.map((port) => (
             <div key={`${port.direction}-${port.name}`} className={css['Port']}>
               <span className={classNames(css['Pin'], port.isSignal ? css['Pin--is-signal'] : css['Pin--is-data'])} />
               <code className={css['PortName']}>{port.name}</code>
-              <span className={css['PortDirection']}>{port.direction}</span>
+              <span className={css['PortDirection']}>{port.direction === 'in' ? t('Input') : t('Output')}</span>
             </div>
           ))}
         </div>
@@ -143,7 +147,7 @@ export function NodePickerPreview({ item, docs }: NodePickerPreviewProps) {
             }}
           >
             <Icon icon={IconName.ExternalLink} />
-            Open full docs
+            {t('Open full docs')}
           </button>
         </footer>
       )}

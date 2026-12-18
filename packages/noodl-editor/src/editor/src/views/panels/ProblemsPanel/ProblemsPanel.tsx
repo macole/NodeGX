@@ -26,6 +26,7 @@ import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
 import { ExperimentalFlag } from '@noodl-core-ui/components/sidebar/ExperimentalFlag';
 import { Section, SectionVariant } from '@noodl-core-ui/components/sidebar/Section';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 
 import { Diagnostic, Severity, sortDiagnostics } from '../../../validation/diagnostics';
 import { diagnosticText } from './diagnosticText';
@@ -117,9 +118,9 @@ export function ProblemsPanel() {
         <HStack UNSAFE_style={{ justifyContent: 'space-between', alignItems: 'center' }}>
           <Text textType={TextType.Secondary}>
             {summary
-              ? `${summary.errors} error${summary.errors === 1 ? '' : 's'} · ` +
-                `${summary.warnings} warning${summary.warnings === 1 ? '' : 's'}`
-              : 'No project open'}
+              ? `${summary.errors === 1 ? t('1 error') : t('{count} errors', { count: summary.errors })} · ` +
+                `${summary.warnings === 1 ? t('1 warning') : t('{count} warnings', { count: summary.warnings })}`
+              : t('No project open')}
           </Text>
           <IconButton
             ariaLabel="Refresh problems"
@@ -137,7 +138,7 @@ export function ProblemsPanel() {
             <Box hasXSpacing hasYSpacing>
               <HStack UNSAFE_style={{ alignItems: 'center', gap: 8 }}>
                 <Icon icon={IconName.Check} variant={FeedbackType.Success} size={IconSize.Small} />
-                <Text textType={TextType.Secondary}>No problems found.</Text>
+                <Text textType={TextType.Secondary}>{t('No problems found.')}</Text>
               </HStack>
             </Box>
           )}

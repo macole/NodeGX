@@ -16,6 +16,7 @@ import { InputNotification, InputNotificationDisplayMode } from '@noodl-types/gl
 import { FeedbackType } from '@noodl-constants/FeedbackType';
 
 import { IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { IconButton, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { Text } from '@noodl-core-ui/components/typography/Text';
 import { SingleSlot, UnsafeStyleProps } from '@noodl-core-ui/types/global';
@@ -140,7 +141,8 @@ export function TextInput({
   const inputRef = useRef<HTMLInputElement>(null);
   const sizerRef = useRef<HTMLDivElement>(null);
   const inputWrapperRef = useRef<HTMLDivElement>(null);
-  const { sizerContent, valueWidth } = useResizableInput({ value, placeholder, sizerRef });
+  const shownPlaceholder = placeholder ? t(placeholder) : placeholder;
+  const { sizerContent, valueWidth } = useResizableInput({ value, placeholder: shownPlaceholder, sizerRef });
   const [isFocused, setIsFocused] = useState(false);
   const [hasScrollbar, setHasScrollbar] = useState(false);
 
@@ -278,7 +280,7 @@ export function TextInput({
                   UNSAFE_textClassName
                 ])}
                 value={value}
-                placeholder={placeholder}
+                placeholder={shownPlaceholder}
                 onChange={handleChange}
                 onKeyDown={(e) => {
                   onKeyDown && onKeyDown(e);

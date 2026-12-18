@@ -9,6 +9,7 @@
 
 import React, { useState } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
 import { FolderTreeItem } from '@noodl-core-ui/preview/launcher/Launcher/components/FolderTreeItem';
 import { Folder, useProjectOrganization } from '@noodl-core-ui/preview/launcher/Launcher/hooks/useProjectOrganization';
 
@@ -129,13 +130,13 @@ export function FolderTree({
   return (
     <div className={css['Root']}>
       {/* Mock FOLDERS side-label (PAR-001) */}
-      <div className={css['SideLabel']}>Folders</div>
+      <div className={css['SideLabel']}>{t('Folders')}</div>
 
       {/* Virtual Folders */}
       <div className={css['VirtualFolders']}>
         {/* All Projects */}
         <FolderTreeItem
-          folder={{ id: 'all', name: 'All projects', parentId: null, order: 0, createdAt: '' }}
+          folder={{ id: 'all', name: t('All projects'), parentId: null, order: 0, createdAt: '' }}
           projectCount={totalProjectCount}
           isSelected={selectedFolderId === null}
           onClick={() => onFolderSelect(null)}
@@ -145,7 +146,7 @@ export function FolderTree({
         <FolderTreeItem
           folder={{
             id: 'uncategorized',
-            name: 'Uncategorized',
+            name: t('Uncategorized'),
             parentId: null,
             order: 1,
             createdAt: ''
@@ -240,7 +241,7 @@ export function FolderTree({
               }
             }}
             onBlur={handleCreateFolderSubmit}
-            placeholder="Folder name…"
+            placeholder={t('Folder name…')}
             autoFocus
             className={css['CreateFolderInputField']}
           />
@@ -259,7 +260,7 @@ export function FolderTree({
           >
             <path d="M8 3.5v9M3.5 8h9" />
           </svg>
-          <span className={css['NewFolderLabel']}>New folder</span>
+          <span className={css['NewFolderLabel']}>{t('New folder')}</span>
         </button>
       )}
 
@@ -268,20 +269,21 @@ export function FolderTree({
         <div className={css['DeleteConfirmation']}>
           <div className={css['DeleteConfirmationBackdrop']} onClick={handleDeleteFolderCancel} />
           <div className={css['DeleteConfirmationDialog']}>
-            <div className={css['DeleteConfirmationTitle']}>Delete folder</div>
+            <div className={css['DeleteConfirmationTitle']}>{t('Delete folder')}</div>
             <div className={css['DeleteConfirmationMessage']}>
               {getProjectCountInFolder(deletingFolder.id) > 0
-                ? `Delete "${deletingFolder.name}"? ${getProjectCountInFolder(
-                    deletingFolder.id
-                  )} project(s) will be moved to Uncategorized.`
-                : `Delete "${deletingFolder.name}"?`}
+                ? t('Delete "{name}"? {count} project(s) will be moved to Uncategorized.', {
+                    name: deletingFolder.name,
+                    count: getProjectCountInFolder(deletingFolder.id)
+                  })
+                : t('Delete "{name}"?', { name: deletingFolder.name })}
             </div>
             <div className={css['DeleteConfirmationButtons']}>
               <button className={css['DeleteConfirmationCancelButton']} onClick={handleDeleteFolderCancel}>
-                Cancel
+                {t('Cancel')}
               </button>
               <button className={css['DeleteConfirmationDeleteButton']} onClick={handleDeleteFolderConfirm}>
-                Delete
+                {t('Delete')}
               </button>
             </div>
           </div>

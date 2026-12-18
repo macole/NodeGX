@@ -40,6 +40,8 @@
 
 import React from 'react';
 
+import { getUiLocale, t } from '@noodl-core-ui/i18n';
+
 import type { CommunityFilterPill } from './CommunityDirectoryView';
 import { FilterPill } from './CommunityFilterPill';
 import { CommunityDensity, CommunityRow } from './CommunityRow';
@@ -88,6 +90,13 @@ export interface CommunityBenchViewProps {
   onRetry: () => void;
 }
 
+function translateQuestionSummary(summary: string): string {
+  if (getUiLocale() !== 'ja') return summary;
+  const match = summary.match(/^(\d+) of (\d+) questions$/);
+  if (!match) return t(summary);
+  return t('{shown} of {total} questions', { shown: match[1], total: match[2] });
+}
+
 export function CommunityBenchView({
   view,
   density = CommunityDensity.Page,
@@ -101,7 +110,7 @@ export function CommunityBenchView({
         /* ⚠️ A named group rather than bare buttons: two pills whose labels are "Solved" and
            "Waiting for an answer" say what they select and not what they are selecting *from*,
            and the pills are the only chrome here — there is no facet legend to read it off. */
-        <div className={css['ChipRow']} role="group" aria-label="Show questions">
+        <div className={css['ChipRow']} role="group" aria-label={t('Show questions')}>
           {view.filters.map((filter) => (
             <FilterPill
               key={filter.key}
@@ -113,7 +122,7 @@ export function CommunityBenchView({
         </div>
       )}
 
-      {view.summary && <p className={css['DirectorySummary']}>{view.summary}</p>}
+      {view.summary && <p className={css['DirectorySummary']}>{translateQuestionSummary(view.summary)}</p>}
       {view.boundLine && <p className={css['DirectoryBound']}>{view.boundLine}</p>}
 
       <CommunitySectionBody state={view.section} emptyLine={view.emptyLine} onRetry={onRetry} density={density}>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { ThemeManager, ThemeManagerEvent, ThemeMode } from '@noodl-models/ThemeManager';
 
+import { t } from '@noodl-core-ui/i18n';
 import { PropertyPanelSelectInput } from '@noodl-core-ui/components/property-panel/PropertyPanelSelectInput';
 import { PanelRow } from '@noodl-core-ui/components/sidebar/PanelRow';
 
@@ -43,10 +44,10 @@ export function ThemeSettingRow() {
   }, []);
 
   return (
-    <PanelRow label="Theme" helpText={HELP_TEXT}>
+    <PanelRow label={t('Theme')} helpText={t(HELP_TEXT)}>
       <PropertyPanelSelectInput
         value={mode}
-        properties={{ options: THEME_OPTIONS }}
+        properties={{ options: THEME_OPTIONS.map((option) => ({ ...option, label: t(option.label) })) }}
         onChange={(value: ThemeMode) => ThemeManager.setMode(value)}
       />
     </PanelRow>

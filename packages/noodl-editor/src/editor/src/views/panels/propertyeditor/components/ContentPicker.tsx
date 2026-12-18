@@ -1,5 +1,13 @@
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
+function localizeEmptyMessage(message: string): string {
+  const match = /^Nothing in this project uses (.+) yet\.$/.exec(message);
+  if (match) return t('Nothing in this project uses {name} yet.', { name: match[1] });
+  return t(message);
+}
+
 export interface ContentPickerItem {
   name: string;
   /** The committed value; also the filter target */
@@ -98,7 +106,7 @@ export function ContentPicker({
       if (folder !== '/') {
         rows.push(
           <div key={'folder:' + folder} className="content-picker-group-label">
-            {folder}
+            {folder ? t(folder) : folder}
           </div>
         );
       }
@@ -144,17 +152,17 @@ export function ContentPicker({
 
   return (
     <div className="content-picker">
-      <label className="content-picker-header-label">{title}</label>
+      <label className="content-picker-header-label">{t(title)}</label>
       <div className="content-picker-items" style={{ overflowY: 'auto' }}>
         {visibleItems > 0 && rows}
-        {visibleItems === 0 && isLoading && <div className="content-picker-message">Looking…</div>}
+        {visibleItems === 0 && isLoading && <div className="content-picker-message">{t('Looking…')}</div>}
         {visibleItems === 0 && !isLoading && items.length > 0 && (
-          <div className="content-picker-message">Nothing here matches “{filter}”.</div>
+          <div className="content-picker-message">{t('Nothing here matches “{term}”.', { term: filter })}</div>
         )}
         {visibleItems === 0 && !isLoading && items.length === 0 && emptyState && (
           <div className="content-picker-empty">
-            <div className="content-picker-empty-message">{emptyState.message}</div>
-            {emptyState.hint && <div className="content-picker-empty-hint">{emptyState.hint}</div>}
+            <div className="content-picker-empty-message">{localizeEmptyMessage(emptyState.message)}</div>
+            {emptyState.hint && <div className="content-picker-empty-hint">{t(emptyState.hint)}</div>}
           </div>
         )}
       </div>
@@ -162,7 +170,7 @@ export function ContentPicker({
         <div className="content-picker-actions">
           {actions.map((action) => (
             <button key={action.label} type="button" className="content-picker-empty-action" onClick={action.onClick}>
-              {action.label}
+              {t(action.label)}
             </button>
           ))}
         </div>

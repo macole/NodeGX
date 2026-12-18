@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
 import { Slot } from '@noodl-core-ui/types/global';
 
 import css from './Chip.module.scss';
@@ -50,7 +51,7 @@ export function Chip({ label, variant = ChipVariant.Neutral, icon, testId, count
         onClick={onClick}
         data-test={testId}
       >
-        {label}
+        {t(label)}
         {count !== undefined && <span className={css['Count']}>{count}</span>}
         {/* FB-002: the selected pill says so in TEXT as well as in fill, edge and colour — a
             selected state carried by fill alone shipped once at 1.16:1. ⚠️ The mark is
@@ -68,7 +69,7 @@ export function Chip({ label, variant = ChipVariant.Neutral, icon, testId, count
   return (
     <span className={classNames(css['Root'], css[`is-variant-${variant}`])} data-test={testId}>
       {icon && <span className={css['Icon']}>{icon}</span>}
-      {label}
+      {t(label)}
     </span>
   );
 }

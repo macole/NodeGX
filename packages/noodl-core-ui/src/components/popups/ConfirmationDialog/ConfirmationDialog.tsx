@@ -6,6 +6,7 @@ import { BaseDialog } from '@noodl-core-ui/components/layout/BaseDialog';
 import { Container, ContainerDirection } from '@noodl-core-ui/components/layout/Container';
 import { PopupSection } from '@noodl-core-ui/components/popups/PopupSection';
 import { Text } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 import { Slot } from '@noodl-core-ui/types/global';
 import React from 'react';
 import css from './ConfirmationDialog.module.scss';
@@ -41,7 +42,7 @@ export function ConfirmationDialog({
     <BaseDialog isVisible={isVisible} hasBackdrop onClose={onCancel}>
       <div className={css['Root']}>
         <PopupSection title={title} hasBottomBorder>
-          {message && <Text>{message}</Text>}
+          {message && <Text>{typeof message === 'string' ? t(message) : message}</Text>}
         </PopupSection>
         <PopupSection>
           <Container direction={ContainerDirection.Horizontal}>

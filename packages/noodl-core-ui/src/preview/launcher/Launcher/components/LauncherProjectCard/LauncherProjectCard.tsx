@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { useState } from 'react';
 
 import { Chip, ChipVariant } from '@noodl-core-ui/components/common/Chip';
+import { getUiLocale, t } from '@noodl-core-ui/i18n';
 import { DialogRenderDirection } from '@noodl-core-ui/components/layout/BaseDialog';
 import { ContextMenu, ContextMenuProps } from '@noodl-core-ui/components/popups/ContextMenu';
 import { UserBadgeProps } from '@noodl-core-ui/components/user/UserBadge';
@@ -26,30 +27,21 @@ export interface RuntimeVersionInfo {
 // FIXME: Use the timeSince function from the editor package when this is moved there
 function timeSince(date: Date | number) {
   const date_unix = typeof date === 'number' ? date : date.getTime();
-  var seconds = Math.floor((new Date().getTime() - date_unix) / 1000);
+  const seconds = Math.floor((new Date().getTime() - date_unix) / 1000);
+  const ja = getUiLocale() === 'ja';
+  const unit = (count: number, en: string, jp: string) => (ja ? `${count}${jp}` : `${count} ${en}`);
 
-  var interval = Math.floor(seconds / 31536000);
-
-  if (interval > 1) {
-    return interval + ' years';
-  }
+  let interval = Math.floor(seconds / 31536000);
+  if (interval > 1) return unit(interval, 'years', '年');
   interval = Math.floor(seconds / 2592000);
-  if (interval > 1) {
-    return interval + ' months';
-  }
+  if (interval > 1) return unit(interval, 'months', 'か月');
   interval = Math.floor(seconds / 86400);
-  if (interval > 1) {
-    return interval + ' days';
-  }
+  if (interval > 1) return unit(interval, 'days', '日');
   interval = Math.floor(seconds / 3600);
-  if (interval > 1) {
-    return interval + ' hours';
-  }
+  if (interval > 1) return unit(interval, 'hours', '時間');
   interval = Math.floor(seconds / 60);
-  if (interval > 1) {
-    return interval + ' minutes';
-  }
-  return Math.floor(seconds) + ' seconds';
+  if (interval > 1) return unit(interval, 'minutes', '分');
+  return unit(Math.floor(seconds), 'seconds', '秒');
 }
 
 export enum CloudSyncType {
@@ -152,7 +144,7 @@ export function LauncherProjectCard({
       onClick={onClick}
       picture={<ProjectPicture title={title} imageSrc={imageSrc} />}
       title={title}
-      description={`Edited ${timeSince(new Date(lastOpened))} ago`}
+      description={t('Edited {when} ago', { when: timeSince(new Date(lastOpened)) })}
       footer={
         <>
           <span className={css['Chips']}>

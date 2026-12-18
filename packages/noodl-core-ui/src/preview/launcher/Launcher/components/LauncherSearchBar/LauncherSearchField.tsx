@@ -12,6 +12,8 @@
 
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './LauncherSearchBar.module.scss';
 
 export interface LauncherSearchFieldProps {
@@ -50,8 +52,8 @@ export function LauncherSearchField({
       <input
         ref={inputRef}
         className={css['SearchInput']}
-        placeholder={placeholder}
-        aria-label={placeholder}
+        placeholder={t(placeholder)}
+        aria-label={t(placeholder)}
         value={value}
         onChange={(e) => onChange(e.currentTarget.value)}
         data-test={testId}

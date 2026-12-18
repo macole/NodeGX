@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { RefObject } from 'react';
 
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 
 import css from './NodePickerSearchBar.module.scss';
 
@@ -43,7 +44,7 @@ export function NodePickerSearchBar({
           className={css['Input']}
           type="text"
           value={value}
-          placeholder={placeholder}
+          placeholder={placeholder ? t(placeholder) : placeholder}
           spellCheck={false}
           onChange={(event) => onChange(event.target.value)}
           data-test="node-picker-search"
@@ -53,7 +54,7 @@ export function NodePickerSearchBar({
           <button
             type="button"
             className={css['Clear']}
-            title="Clear search"
+            title={t('Clear search')}
             onClick={(event) => {
               event.preventDefault();
               onChange('');
@@ -67,7 +68,7 @@ export function NodePickerSearchBar({
 
       {Boolean(summary) && (
         <span className={css['Summary']}>
-          <b>{summaryValue}</b> {summary}
+          <b>{summaryValue}</b> {summary ? t(summary) : summary}
         </span>
       )}
     </div>

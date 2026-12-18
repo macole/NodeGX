@@ -13,6 +13,7 @@ import React from 'react';
 import { platform } from '@noodl/platform';
 
 import { EXTERNAL_LINKS } from '@noodl-core-ui/constants/externalLinks';
+import { t } from '@noodl-core-ui/i18n';
 
 import { useLauncherContext } from '../../LauncherContext';
 import css from './LauncherFooter.module.scss';
@@ -29,7 +30,7 @@ function FooterLink({ href, children }: { href: string; children: string }) {
         platform.openExternal(href);
       }}
     >
-      {children}
+      {t(children)}
     </a>
   );
 }

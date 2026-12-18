@@ -10,6 +10,7 @@
 import React, { useState, useMemo } from 'react';
 
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { PrimaryButton, PrimaryButtonSize, PrimaryButtonVariant } from '@noodl-core-ui/components/inputs/PrimaryButton';
 import { TextInput, TextInputVariant } from '@noodl-core-ui/components/inputs/TextInput';
 import { Box } from '@noodl-core-ui/components/layout/Box';
@@ -181,8 +182,9 @@ function EmptyState() {
           lineHeight: 1.5
         }}
       >
-        No repositories with project.json were found in your GitHub account. Noodl projects contain a project.json file
-        in the root directory.
+        {t(
+          'No repositories with project.json were found in your GitHub account. Noodl projects contain a project.json file in the root directory.'
+        )}
       </p>
     </div>
   );
@@ -207,7 +209,7 @@ function ConnectGitHubPrompt({ onConnect }: { onConnect: () => void }) {
         <Icon icon={IconName.CloudFunction} />
       </div>
       <h3 style={{ fontSize: 'var(--font-size-xl)', fontWeight: 600, color: 'var(--theme-color-fg-default)', marginTop: '16px' }}>
-        Connect GitHub
+        {t('Connect GitHub')}
       </h3>
       <p
         style={{
@@ -217,7 +219,7 @@ function ConnectGitHubPrompt({ onConnect }: { onConnect: () => void }) {
           lineHeight: 1.5
         }}
       >
-        Connect your GitHub account to browse and clone your Noodl projects.
+        {t('Connect your GitHub account to browse and clone your Noodl projects.')}
       </p>
       <Box hasTopSpacing={4}>
         <PrimaryButton label="Connect GitHub" onClick={onConnect} />

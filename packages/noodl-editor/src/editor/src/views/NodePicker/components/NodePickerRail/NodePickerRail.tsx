@@ -1,6 +1,8 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { PickerCategoryEntry, PickerItem } from '../../NodePicker.search';
 import css from './NodePickerRail.module.scss';
 
@@ -44,7 +46,7 @@ export function NodePickerRail({
 }: NodePickerRailProps) {
   return (
     <nav className={css['Root']}>
-      <div className={css['Title']}>{isSearching ? 'Matching categories' : 'Categories'}</div>
+      <div className={css['Title']}>{isSearching ? t('Matching categories') : t('Categories')}</div>
 
       <button
         type="button"
@@ -53,7 +55,7 @@ export function NodePickerRail({
         onClick={() => onSelectCategory(null)}
       >
         <span className={classNames(css['Dot'], css['Dot--tint-default'])} />
-        <span className={css['Label']}>{isSearching ? 'All results' : 'All nodes'}</span>
+        <span className={css['Label']}>{isSearching ? t('All results') : t('All nodes')}</span>
         <span className={css['Count']}>{total}</span>
       </button>
 
@@ -83,7 +85,7 @@ export function NodePickerRail({
 
       {Boolean(recentItems.length) && (
         <>
-          <div className={classNames(css['Title'], css['Title--is-spaced'])}>Recent</div>
+          <div className={classNames(css['Title'], css['Title--is-spaced'])}>{t('Recent')}</div>
 
           {recentItems.map((item) => (
             <button
@@ -96,7 +98,7 @@ export function NodePickerRail({
                 event.stopPropagation();
                 onRecentClick(item);
               }}
-              title={`Insert ${item.label}`}
+              title={t('Insert {name}', { name: item.label })}
             >
               <span className={classNames(css['Dot'], css[`Dot--tint-${item.tint}`])} />
               <span className={css['Label']}>{item.label}</span>

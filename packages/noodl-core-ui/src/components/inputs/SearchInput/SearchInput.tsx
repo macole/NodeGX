@@ -1,4 +1,5 @@
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { UnsafeStyleProps } from '@noodl-core-ui/types/global';
 import classNames from 'classnames';
 import React, { Ref } from 'react';
@@ -34,7 +35,7 @@ export function SearchInput({
       <input
         className={classNames(css['SearchInput'], UNSAFE_className)}
         type="text"
-        placeholder={placeholder}
+        placeholder={placeholder ? t(placeholder) : placeholder}
         ref={inputRef}
         onChange={(event) => onChange(event.target.value)}
         onFocus={onFocus}

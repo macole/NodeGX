@@ -2,6 +2,7 @@ import useTimeout from '@noodl-hooks/useTimeout';
 import classNames from 'classnames';
 import React, { useRef, useState } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
 import { BaseDialog, DialogBackground, DialogRenderDirection } from '@noodl-core-ui/components/layout/BaseDialog';
 import { Label, LabelSize } from '@noodl-core-ui/components/typography/Label';
 import { TextType } from '@noodl-core-ui/components/typography/Text';
@@ -76,7 +77,7 @@ export function Tooltip({
         <div className={css['Root']} style={{ maxWidth: UNSAFE_tooltipMaxWidth }}>
           {typeof content === 'string' ? (
             <Label variant={TextType.Proud} size={LabelSize.Medium}>
-              {content}
+              {t(content)}
             </Label>
           ) : (
             content

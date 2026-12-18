@@ -4,6 +4,8 @@ import { NodeGraphModel, NodeGraphNode } from '@noodl-models/nodegraphmodel';
 import { RuntimeType } from '@noodl-models/nodelibrary/NodeLibraryData';
 import { createNodeIndex } from '@noodl-utils/createnodeindex';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import PopupLayer from '../../../popuplayer';
 import { NodePickerEmpty } from '../../components/NodePickerEmpty';
 import { NodePickerPreview } from '../../components/NodePickerPreview';
@@ -130,9 +132,16 @@ export function NodeLibrary({ model, parentModel, pos, attachToRoot, runtimeType
         summaryValue={results.isSearching ? results.total : nodeCount}
         summary={
           results.isSearching
-            ? `${results.total === 1 ? 'result' : 'results'} in ${results.matchingCategoryCount} ${
-                results.matchingCategoryCount === 1 ? 'category' : 'categories'
-              }`
+            ? t(
+                results.total === 1
+                  ? results.matchingCategoryCount === 1
+                    ? 'result in 1 category'
+                    : 'result in {categoryCount} categories'
+                  : results.matchingCategoryCount === 1
+                  ? 'results in 1 category'
+                  : 'results in {categoryCount} categories',
+                { categoryCount: results.matchingCategoryCount }
+              )
             : nodeCount === 1
             ? 'node'
             : 'nodes'

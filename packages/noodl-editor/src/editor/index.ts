@@ -3,7 +3,17 @@ import { ipcRenderer } from 'electron';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { initUiLocale } from '@noodl-core-ui/i18n';
+
 import './process-setup';
+
+// Before any view renders. Tests never load this entry, so they stay English.
+const uiLocale = initUiLocale();
+ipcRenderer.send('noodl-ui-locale', uiLocale);
+window.addEventListener('noodl-ui-locale', (event) => {
+  const next = (event as CustomEvent<string>).detail;
+  if (next === 'ja' || next === 'en') ipcRenderer.send('noodl-ui-locale', next);
+});
 
 import { EventDispatcher } from '../shared/utils/EventDispatcher';
 import { flushAiSidecars } from './src/models/AiAssistant/thread/installThreadPersistence';

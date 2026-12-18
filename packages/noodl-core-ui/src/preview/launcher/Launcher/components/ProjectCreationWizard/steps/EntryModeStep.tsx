@@ -11,6 +11,8 @@
  */
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { WizardMode, useWizardContext } from '../WizardContext';
 import css from './EntryModeStep.module.scss';
 
@@ -50,18 +52,18 @@ function ModeCard({ mode, title, description, isDisabled, badge, reason, action,
         disabled={isDisabled}
         type="button"
       >
-        <span className={css['ModeCard-title']}>{title}</span>
-        <span className={css['ModeCard-description']}>{description}</span>
+        <span className={css['ModeCard-title']}>{t(title)}</span>
+        <span className={css['ModeCard-description']}>{t(description)}</span>
       </button>
 
       {badge && <span className={css['ModeCard-badge']}>{badge}</span>}
 
       {isDisabled && reason && (
         <div className={css['ModeCard-reason']}>
-          <span>{reason}</span>
+          <span>{t(reason)}</span>
           {action && (
             <button className={css['ModeCard-action']} type="button" onClick={action.onClick}>
-              {action.label}
+              {t(action.label)}
             </button>
           )}
         </div>
@@ -94,7 +96,7 @@ export function EntryModeStep({ aiAvailability }: EntryModeStepProps) {
 
   return (
     <div className={css['EntryModeStep']}>
-      <p className={css['EntryModeStep-prompt']}>How would you like to start?</p>
+      <p className={css['EntryModeStep-prompt']}>{t('How would you like to start?')}</p>
 
       <div className={css['EntryModeStep-cards']}>
         <ModeCard
