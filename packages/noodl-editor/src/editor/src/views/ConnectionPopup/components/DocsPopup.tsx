@@ -5,6 +5,7 @@ import { NodeLibrary } from '@noodl-models/nodelibrary';
 
 import css from '../ConnectionPopup.module.scss';
 import { DOCS_POPUP_MARGIN, DocsPopupPlacement, placeDocsPopup } from '../docsPopupPlacement';
+import { localizePopupCopy } from '../localizePopupCopy';
 import { type PortDirection, portTypeSentenceHtml, portWireShapeHtml } from '../portCopy';
 
 /**
@@ -115,7 +116,7 @@ export function DocsPopup({
    * Here it is one line, for the whole library, with no per-node data behind it,
    * and it cannot drift.
    */
-  const typeSentence = portTypeSentenceHtml(resolvedTypeName, direction || 'input');
+  const typeSentence = localizePopupCopy(portTypeSentenceHtml(resolvedTypeName, direction || 'input'));
 
   /*
    * FB-019 scope (3). Below the type sentence and above the port's own prose:
@@ -123,7 +124,7 @@ export function DocsPopup({
    * says what shape the value has to have, and only then does the catalog say
    * what the port means. Three answers to three different questions, narrowing.
    */
-  const wireShapeSentence = portWireShapeHtml(wireShape);
+  const wireShapeSentence = localizePopupCopy(portWireShapeHtml(wireShape));
 
   const ref = useRef<HTMLDivElement>(null);
   const [placement, setPlacement] = useState<DocsPopupPlacement | undefined>(undefined);
@@ -176,10 +177,18 @@ export function DocsPopup({
           second border would read as two unrelated notes. `.docsRefusal` drops
           its own top border when it follows this. */}
       {refusalHeadline ? (
-        <div className={css.docsRefusalHeadline} dangerouslySetInnerHTML={{ __html: refusalHeadline }} />
+        <div
+          className={css.docsRefusalHeadline}
+          dangerouslySetInnerHTML={{ __html: localizePopupCopy(refusalHeadline) ?? refusalHeadline }}
+        />
       ) : null}
 
-      {refusal ? <div className={css.docsRefusal} dangerouslySetInnerHTML={{ __html: refusal }} /> : null}
+      {refusal ? (
+        <div
+          className={css.docsRefusal}
+          dangerouslySetInnerHTML={{ __html: localizePopupCopy(refusal) ?? refusal }}
+        />
+      ) : null}
     </div>,
     host
   );

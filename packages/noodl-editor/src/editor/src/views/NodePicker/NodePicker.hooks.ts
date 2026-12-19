@@ -16,7 +16,7 @@ import { RefObject, useCallback, useEffect, useMemo, useReducer, useRef, useStat
 import { INodeType } from '@noodl-types/nodeTypes';
 
 import getDocsEndpoint from '@noodl-utils/getDocsEndpoint';
-import { localizeNodeDocsHtml } from '@noodl-utils/localizeNodeHelp';
+import { localizeNodeDocs } from '@noodl-utils/localizeNodeHelp';
 import { getNodeDocs } from '@noodl-utils/nodeDocs';
 import { INodeIndex } from '@noodl-utils/createnodeindex';
 
@@ -281,7 +281,7 @@ export function useNodeDocs(type: INodeType | undefined): NodeDocs {
     if (!docs) return EMPTY_DOCS;
 
     return {
-      content: localizeNodeDocsHtml(docs.html, docs.summary),
+      content: localizeNodeDocs(docs),
       url: docs.path ? getDocsEndpoint() + docs.path : '',
       isLoading: false
     };

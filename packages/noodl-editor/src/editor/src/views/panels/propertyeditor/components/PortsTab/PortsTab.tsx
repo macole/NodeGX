@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { NodeGraphNode } from '@noodl-models/nodegraphmodel';
 import { NodeLibrary } from '@noodl-models/nodelibrary';
+import { localizePortHelpText } from '@noodl-utils/localizeNodeHelp';
 import {
   isPortConnectable,
   omitHiddenPorts,
@@ -143,7 +144,9 @@ function buildRows(model: NodeGraphNode, direction: 'input' | 'output'): PortGro
        */
       wireShape: portWireShape(port, model.parameters ? model.parameters[port.name] : undefined),
       description:
-        typeof port.description === 'string' && port.description.trim() !== '' ? port.description : undefined,
+        typeof port.description === 'string' && port.description.trim() !== ''
+          ? localizePortHelpText(port.description)
+          : undefined,
       connections: getPortConnections(model, port.name, direction)
     };
 

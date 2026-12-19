@@ -183,22 +183,44 @@ export function nodeDocsPath(typeName: string): string {
   return `/nodes/${slugify(node.category || 'Uncategorised')}/${slugify(node.typeName)}`;
 }
 
-function renderHtml(
-  enrichment: NodeEnrichment,
-  extra: { isDeprecated: boolean; relatedDisplayNames: string[] }
+export function renderHtml(
+  enrichment: Pick<
+    NodeEnrichment,
+    'summary' | 'description' | 'whenToUse' | 'runtimeBehavior' | 'patterns' | 'antiPatterns'
+  >,
+  extra: {
+    isDeprecated: boolean;
+    relatedDisplayNames: string[];
+    deprecatedNotice?: string;
+    headings?: {
+      whenToUse: string;
+      runtimeBehavior: string;
+      patterns: string;
+      antiPatterns: string;
+      relatedNodes: string;
+    };
+  }
 ): string {
+  const headings = extra.headings ?? {
+    whenToUse: 'When to use it',
+    runtimeBehavior: 'Ports at runtime',
+    patterns: 'Patterns',
+    antiPatterns: 'Watch out for',
+    relatedNodes: 'Related nodes'
+  };
+  const deprecatedNotice =
+    extra.deprecatedNotice ?? 'This node is deprecated and kept only so existing projects keep working.';
+
   return [
     paragraph(enrichment.summary, 'node-docs-summary'),
-    extra.isDeprecated
-      ? '<p class="node-docs-deprecated">This node is deprecated and kept only so existing projects keep working.</p>'
-      : '',
+    extra.isDeprecated ? `<p class="node-docs-deprecated">${escapeHtml(deprecatedNotice)}</p>` : '',
     paragraph(enrichment.description),
-    section('When to use it', paragraph(enrichment.whenToUse)),
-    section('Ports at runtime', paragraph(enrichment.runtimeBehavior)),
-    section('Patterns', list(enrichment.patterns)),
-    section('Watch out for', list(enrichment.antiPatterns)),
+    section(headings.whenToUse, paragraph(enrichment.whenToUse)),
+    section(headings.runtimeBehavior, paragraph(enrichment.runtimeBehavior)),
+    section(headings.patterns, list(enrichment.patterns)),
+    section(headings.antiPatterns, list(enrichment.antiPatterns)),
     section(
-      'Related nodes',
+      headings.relatedNodes,
       extra.relatedDisplayNames.length
         ? `<p>${extra.relatedDisplayNames.map((name) => `<code>${escapeHtml(name)}</code>`).join(', ')}</p>`
         : ''

@@ -8,34 +8,113 @@
  */
 import { getUiLocale, t } from '@noodl-core-ui/i18n';
 
-import { formatInline } from './nodeDocs';
+import { enrichedNode } from '../validation/enrichedCatalog';
+import { formatInline, renderHtml, type NodeDocsContent, type NodePortDocs } from './nodeDocs';
+import { nodeHelpBodyJa } from './nodeHelpBodyJa';
 import { nodeHelpJa } from './nodeHelpJa';
+import { nodePortHelpJa } from './nodePortHelpJa';
 
-const HEADINGS = ['When to use it', 'Ports at runtime', 'Patterns', 'Watch out for', 'Related nodes'];
+function fromTable(table: Record<string, string> | undefined, source: string): string | undefined {
+  if (!table || typeof table !== 'object') return undefined;
+  const hit = table[source];
+  return typeof hit === 'string' ? hit : undefined;
+}
 
-const DEPRECATED = 'This node is deprecated and kept only so existing projects keep working.';
+function translateHelp(source: string): string {
+  if (!source) return source;
+  return fromTable(nodeHelpBodyJa, source) ?? fromTable(nodeHelpJa, source) ?? source;
+}
+
+function translatePort(source: string): string {
+  if (!source) return source;
+  return fromTable(nodePortHelpJa, source) ?? source;
+}
 
 export function localizeHelpText(source: string): string {
   if (!source || getUiLocale() !== 'ja') return source;
-  return nodeHelpJa[source] ?? source;
+  return fromTable(nodeHelpJa, source) ?? source;
 }
 
+export function localizePortHelpText(source: string | undefined): string | undefined {
+  if (!source || getUiLocale() !== 'ja') return source;
+  return fromTable(nodePortHelpJa, source) ?? source;
+}
+
+export function localizeNodeDocs(docs: NodeDocsContent): string {
+  if (getUiLocale() !== 'ja') return docs.html;
+
+  const relatedDisplayNames = docs.relatedNodes.map(
+    (related) => enrichedNode(related)?.displayName ?? related
+  );
+
+  return renderHtml(
+    {
+      summary: translateHelp(docs.summary),
+      description: translateHelp(docs.description),
+      whenToUse: translateHelp(docs.whenToUse),
+      runtimeBehavior: docs.runtimeBehavior ? translateHelp(docs.runtimeBehavior) : docs.runtimeBehavior,
+      patterns: docs.patterns.map(translateHelp),
+      antiPatterns: docs.antiPatterns.map(translateHelp)
+    },
+    {
+      isDeprecated: docs.isDeprecated,
+      relatedDisplayNames,
+      deprecatedNotice: t('This node is deprecated and kept only so existing projects keep working.'),
+      headings: {
+        whenToUse: t('When to use it'),
+        runtimeBehavior: t('Ports at runtime'),
+        patterns: t('Patterns'),
+        antiPatterns: t('Watch out for'),
+        relatedNodes: t('Related nodes')
+      }
+    }
+  );
+}
+
+/** Kept so older call sites that only have HTML still compile. */
 export function localizeNodeDocsHtml(html: string, summary = ''): string {
   if (!html || getUiLocale() !== 'ja') return html;
 
   let out = html;
-  const translated = summary ? nodeHelpJa[summary] : undefined;
+  const translated = summary ? fromTable(nodeHelpJa, summary) : undefined;
   if (summary && translated) {
     const from = `<p class="node-docs-summary">${formatInline(summary)}</p>`;
     const to = `<p class="node-docs-summary">${formatInline(translated)}</p>`;
     out = out.replace(from, to);
   }
 
-  for (const heading of HEADINGS) {
-    out = out.split(`<h3>${heading}</h3>`).join(`<h3>${t(heading)}</h3>`);
-  }
+  return out;
+}
 
-  return out
-    .split(`<p class="node-docs-deprecated">${DEPRECATED}</p>`)
-    .join(`<p class="node-docs-deprecated">${t(DEPRECATED)}</p>`);
+function paragraph(text: string): string {
+  return `<p>${formatInline(text)}</p>`;
+}
+
+export function localizePortDocs(typeName: string | undefined, docs: NodePortDocs): NodePortDocs {
+  if (!typeName || getUiLocale() !== 'ja') return docs;
+
+  const node = enrichedNode(typeName);
+  if (!node) return docs;
+
+  const enrichmentPorts = node.enrichment?.ports ?? {};
+
+  const collect = (ports: Array<{ name: string; description?: string }> | undefined) => {
+    const out: Record<string, string> = {};
+    for (const port of ports ?? []) {
+      const description = typeof port.description === 'string' ? port.description.trim() : '';
+      const added = (enrichmentPorts[port.name] ?? '').trim();
+
+      const parts: string[] = [];
+      if (description) parts.push(paragraph(translatePort(description)));
+      if (added && added !== description) parts.push(paragraph(translatePort(added)));
+
+      if (parts.length) out[port.name] = parts.join('');
+    }
+    return out;
+  };
+
+  return {
+    inputs: collect(node.inputs),
+    outputs: collect(node.outputs)
+  };
 }

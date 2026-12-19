@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
+import { localizePortHelpText } from '@noodl-utils/localizeNodeHelp';
+
 import css from './HowItWorks.module.scss';
 import type { AnyNodeSpec, Step, TryControls, ValueControl } from './tryNodeModel';
 import { TryRows } from './TryRows';
@@ -265,7 +267,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                   key={control.port}
                   type="button"
                   className={css['Signal']}
-                  title={control.description}
+                  title={localizePortHelpText(control.description)}
                   onClick={() => push({ signal: control.port })}
                 >
                   <SignalIcon />
@@ -290,7 +292,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                       role="switch"
                       aria-checked={on}
                       className={css['Switch']}
-                      title={control.description}
+                      title={localizePortHelpText(control.description)}
                       onClick={() => setValue(control, !on)}
                     >
                       <span className={css['Track']} aria-hidden="true">
@@ -311,7 +313,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                       role="group"
                       aria-label={control.label}
                       className={css['Box']}
-                      title={control.description}
+                      title={localizePortHelpText(control.description)}
                     >
                       <span className={css['BoxLabel']}>{control.label}</span>
                       <button
@@ -343,7 +345,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                 if (control.kind === 'enum' && control.enums) {
                   const value = draftFor(control);
                   return (
-                    <label key={control.port} className={css['Box']} title={control.description}>
+                    <label key={control.port} className={css['Box']} title={localizePortHelpText(control.description)}>
                       <span className={css['BoxLabel']}>{control.label}</span>
                       <select
                         className={css['BoxSelect']}
@@ -361,7 +363,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                   );
                 }
                 return (
-                  <label key={control.port} className={css['Box']} title={control.description}>
+                  <label key={control.port} className={css['Box']} title={localizePortHelpText(control.description)}>
                     <span className={css['BoxLabel']}>{control.label}</span>
                     <input
                       className={`${css['BoxInput']} ${css['is-wide']}`}

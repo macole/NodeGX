@@ -16,6 +16,7 @@ import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon'
 
 import { EventDispatcher } from '../../../../../shared/utils/EventDispatcher';
 import css from '../ConnectionPopup.module.scss';
+import { localizePopupCopy } from '../localizePopupCopy';
 import { redirectOffer, TIMING_INTENT_ANSWER } from '../portCopy';
 import {
   asRefusalReason,
@@ -537,19 +538,22 @@ export function ConnectionBar(props: TSFixme) {
         {timingIntent ? (
           <div
             className={classNames(css.noPortsMessage, css.noPortsAnswer)}
-            dangerouslySetInnerHTML={{ __html: TIMING_INTENT_ANSWER }}
+            dangerouslySetInnerHTML={{ __html: localizePopupCopy(TIMING_INTENT_ANSWER) ?? TIMING_INTENT_ANSWER }}
           />
         ) : null}
 
         {emptyMessage !== undefined ? (
-          <div className={css.noPortsMessage} dangerouslySetInnerHTML={{ __html: emptyMessage }} />
+          <div
+            className={css.noPortsMessage}
+            dangerouslySetInnerHTML={{ __html: localizePopupCopy(emptyMessage) ?? emptyMessage }}
+          />
         ) : null}
 
         {offer ? (
           <div
             className={classNames(css.refusedOffer, offer.actionable && css.actionable)}
             onClick={offer.actionable ? onRefusalClicked : undefined}
-            dangerouslySetInnerHTML={{ __html: offer.text }}
+            dangerouslySetInnerHTML={{ __html: localizePopupCopy(offer.text) ?? offer.text }}
           />
         ) : null}
 

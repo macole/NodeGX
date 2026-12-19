@@ -6,6 +6,7 @@ import { INodeColorScheme } from '@noodl-types/nodeTypes';
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
 
 import css from '../ConnectionPopup.module.scss';
+import { localizePopupCopy } from '../localizePopupCopy';
 import { refusedGroupSummary } from '../portCopy';
 import { dominantReason, dominantTypeName, partitionGated, type PlannablePort } from '../refusalPlan';
 import { PortItem } from './PortItem';
@@ -133,7 +134,9 @@ function RefusedBlock({ ports, colors, canRedirect, onRefusalClicked, showGroupN
           size={IconSize.Tiny}
           UNSAFE_className={css.refusedCaret}
         />
-        <span className={css.refusedSummaryText}>{refusedGroupSummary(ports.length, reason, typeName)}</span>
+        <span className={css.refusedSummaryText}>
+          {localizePopupCopy(refusedGroupSummary(ports.length, reason, typeName))}
+        </span>
       </button>
 
       {expanded ? rendered : null}

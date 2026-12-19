@@ -13,6 +13,7 @@ import {
   resolveGateTarget,
   type GateTarget
 } from '@noodl-utils/capability-gating';
+import { localizePortHelpText } from '@noodl-utils/localizeNodeHelp';
 import { revealGateTarget } from '@noodl-utils/portGate';
 import { applyPortHint, hintPortsOf, portNamesForView, portsForView, HINT_PORTS_ATTRIBUTE } from '@noodl-utils/portHint';
 import {
@@ -831,7 +832,7 @@ export class Ports extends View {
    * and non-string cases, which is why there is no type check left here.
    */
   private rowDescription(row: RowDescriptor | undefined): string | undefined {
-    const text = row && row.description;
+    const text = localizePortHelpText(row && row.description);
     if (!text) return undefined;
     return text.length > MAX_DESCRIPTION_TITLE ? `${text.slice(0, MAX_DESCRIPTION_TITLE - 1)}…` : text;
   }

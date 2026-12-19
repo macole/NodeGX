@@ -12,6 +12,7 @@
  * left in it. See `@noodl-utils/nodeDocs` for why the catalog and not a page.
  */
 
+import { localizePortDocs } from '@noodl-utils/localizeNodeHelp';
 import { getPortDocs, type NodePortDocs } from '@noodl-utils/nodeDocs';
 
 export type { NodePortDocs };
@@ -25,12 +26,12 @@ class DocsParser {
    * improvement on an awaited one — the callback simply fires immediately.
    */
   getDocsForType(type: { name?: string } | undefined, cb: (docs: NodePortDocs) => void) {
-    cb(getPortDocs(type?.name));
+    cb(localizePortDocs(type?.name, getPortDocs(type?.name)));
   }
 
   /** Same lookup, for call sites that would rather just have the value. */
   getDocs(type: { name?: string } | undefined): NodePortDocs {
-    return getPortDocs(type?.name);
+    return localizePortDocs(type?.name, getPortDocs(type?.name));
   }
 }
 
