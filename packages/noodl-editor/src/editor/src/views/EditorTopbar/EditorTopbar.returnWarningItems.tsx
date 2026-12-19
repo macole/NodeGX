@@ -5,6 +5,7 @@ import { ComponentModel } from '@noodl-models/componentmodel';
 import { isComponentModel_CloudRuntime } from '@noodl-utils/NodeGraph';
 
 import { IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 import { PrimaryButton, PrimaryButtonSize, PrimaryButtonVariant } from '@noodl-core-ui/components/inputs/PrimaryButton';
 import { Container } from '@noodl-core-ui/components/layout/Container';
 import { VStack } from '@noodl-core-ui/components/layout/Stack';
@@ -156,7 +157,7 @@ export function returnWarningItems(warnings: WarningItem[], nodeGraphContext: No
       let label = '';
 
       if (typeof message === 'string') {
-        label = message.replace('<br>', ' - ');
+        label = t(message).replace('<br>', ' - ');
       } else if (message && typeof message === 'object') {
         label = JSON.stringify(message);
       }

@@ -1,7 +1,10 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './HowItWorks.module.scss';
+import { localizeTryPhrase } from './localizeTryPhrase';
 
 /**
  * NSP-019 R33 — the node as the canvas draws it, on the canvas's dotted ground: its card (title,
@@ -47,7 +50,11 @@ export interface TryStageProps {
 }
 
 function PortRow({ port, side }: { port: StagePort; side: 'in' | 'out' }) {
-  const bubbleText = port.signal ? (port.lit ? (side === 'in' ? 'sent' : 'fired') : undefined) : port.value;
+  const bubbleText = port.signal
+    ? port.lit
+      ? localizeTryPhrase(side === 'in' ? 'sent' : 'fired')
+      : undefined
+    : port.value;
   const dot = <span className={classNames(css['Dot'], port.signal && css['is-signal'])} aria-hidden="true" />;
   const name = <span className={css['PortName']}>{port.label}</span>;
   const bubble = bubbleText !== undefined && <span className={css['Bubble']}>{bubbleText}</span>;
@@ -76,12 +83,12 @@ function PortRow({ port, side }: { port: StagePort; side: 'in' | 'out' }) {
 
 export function TryStage({ title, typeLabel, inputs, outputs, preview, problems = [] }: TryStageProps) {
   return (
-    <div className={css['Stage']} aria-label={`${title}, as the canvas draws it`}>
+    <div className={css['Stage']} aria-label={t('{name}, as the canvas draws it', { name: title })}>
       {problems.length > 0 && (
         <div className={css['StageProblems']} role="alert">
           {problems.map((text, k) => (
             <p key={k} className={css['StageProblem']}>
-              {text}
+              {localizeTryPhrase(text)}
             </p>
           ))}
         </div>

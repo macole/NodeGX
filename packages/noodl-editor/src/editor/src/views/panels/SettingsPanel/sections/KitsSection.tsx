@@ -6,8 +6,9 @@ import { NodeLibrary } from '@noodl-models/nodelibrary';
 import { NodeLibraryImporter } from '@noodl-models/nodelibrary/NodeLibraryImporter';
 import { ProjectModel } from '@noodl-models/projectmodel';
 
+import { t } from '@noodl-core-ui/i18n';
 import { PropertyPanelTextInput } from '@noodl-core-ui/components/property-panel/PropertyPanelTextInput';
-import { DOCS_PAGES } from '@noodl-core-ui/constants/externalLinks';
+import { docsHomeUrl } from '@noodl-core-ui/constants/externalLinks';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { PanelRow } from '@noodl-core-ui/components/sidebar/PanelRow';
 
@@ -236,9 +237,9 @@ export function KitsSection() {
   return (
     <CollapsableSection title="Node kits" hasGutter hasVisibleOverflow hasTopDivider>
       <div className={css.HelpText}>
-        Create your own node. A kit is a folder under noodl_modules/ with one example node whose every visual
-        decision is a port — colour, spacing and size default to design tokens, so it looks like the rest of the
-        app from the first render.
+        {t(
+          'Create your own node. A kit is a folder under noodl_modules/ with one example node whose every visual decision is a port — colour, spacing and size default to design tokens, so it looks like the rest of the app from the first render.'
+        )}
       </div>
 
       {/*
@@ -249,7 +250,7 @@ export function KitsSection() {
       */}
       <div className={css.ButtonRow}>
         <button
-          onClick={() => platform.openExternal(DOCS_PAGES.customNodes)}
+          onClick={() => platform.openExternal(`${docsHomeUrl()}docs/custom-nodes`)}
           data-test="kits-docs-link"
           style={{
             padding: '6px 0',
@@ -261,13 +262,13 @@ export function KitsSection() {
             textAlign: 'left'
           }}
         >
-          Read: writing your own nodes →
+          {t('Read: writing your own nodes →')}
         </button>
       </div>
 
       {/* ── CN-006b AC1: the list ─────────────────────────────────────────── */}
 
-      {kits.length === 0 && <div className={css.EmptyState}>No node kits in this project yet.</div>}
+      {kits.length === 0 && <div className={css.EmptyState}>{t('No node kits in this project yet.')}</div>}
 
       {kits.map((kit) => (
         <div key={kit.dirName} className={css.VariableCard} data-test={`kit-card-${kit.dirName}`}>
@@ -484,7 +485,7 @@ export function KitsSection() {
             cursor: isBusy ? 'not-allowed' : 'pointer'
           }}
         >
-          {isBusy ? 'Creating…' : '+ New node kit'}
+          {isBusy ? t('Creating…') : t('+ New node kit')}
         </button>
       </div>
     </CollapsableSection>

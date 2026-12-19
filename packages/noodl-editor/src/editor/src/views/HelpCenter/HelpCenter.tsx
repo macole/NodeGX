@@ -45,7 +45,7 @@ import { Portal } from '@noodl-core-ui/components/layout/Portal';
 import { MenuDialog } from '@noodl-core-ui/components/popups/MenuDialog';
 
 import css from './HelpCenter.module.scss';
-import { HELP_CENTER_LINKS } from './helpCenterLinks';
+import { HELP_CENTER_LINKS, helpCenterUrl } from './helpCenterLinks';
 
 export function HelpCenter() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -71,7 +71,7 @@ export function HelpCenter() {
         isVisible={isDialogVisible}
         onClose={() => setIsDialogVisible(false)}
         items={HELP_CENTER_LINKS.map((entry) =>
-          entry === 'divider' ? entry : { label: entry.label, onClick: () => platform.openExternal(entry.url) }
+          entry === 'divider' ? entry : { label: entry.label, onClick: () => platform.openExternal(helpCenterUrl(entry)) }
         )}
       />
     </Portal>

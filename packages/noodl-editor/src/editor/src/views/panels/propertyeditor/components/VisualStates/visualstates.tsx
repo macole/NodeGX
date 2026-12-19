@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot, Root } from 'react-dom/client';
 
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 
 import { TransitionEditor } from './TransitionEditor';
 import { unmountReactRoot } from '../../../../../../../shared/utils/unmountReactRoot';
@@ -89,7 +90,7 @@ export class VisualStates extends React.Component<VisualStatesProps, State> {
             'property-editor-visual-state-item-label ' + (this.state.selectedVisualState === state ? 'selected' : '')
           }
         >
-          {state.label}
+          {t(state.label)}
         </div>
       </div>
     ));
@@ -137,9 +138,9 @@ export class VisualStates extends React.Component<VisualStatesProps, State> {
           this.popupAnchor = el;
         }}
       >
-        <span className="panel-head-row-label">State</span>
+        <span className="panel-head-row-label">{t('State')}</span>
         <button type="button" className="panel-head-row-field" onClick={this.onCurrentStateClicked.bind(this)}>
-          <span className="panel-head-row-value">{this.state.selectedVisualState.label}</span>
+          <span className="panel-head-row-value">{t(this.state.selectedVisualState.label)}</span>
           <Icon icon={IconName.CaretDownUp} UNSAFE_className="panel-head-row-glyph" />
         </button>
 
@@ -155,7 +156,7 @@ export class VisualStates extends React.Component<VisualStatesProps, State> {
 
         {this.state.visualStateTransitions.length > 0 ? (
           <button type="button" className="panel-head-row-action" onClick={this.onTransitionsClicked.bind(this)}>
-            Transitions
+            {t('Transitions')}
           </button>
         ) : null}
       </div>

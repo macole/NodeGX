@@ -42,6 +42,9 @@ import { Box } from '@noodl-core-ui/components/layout/Box';
 import { Label, LabelSize } from '@noodl-core-ui/components/typography/Label';
 import { Text } from '@noodl-core-ui/components/typography/Text';
 import { useTrackBounds } from '@noodl-core-ui/hooks/useTrackBounds';
+import { t } from '@noodl-core-ui/i18n';
+
+import { localizeEditorPhrase } from '../../utils/localizeEditorPhrase';
 
 import { EventDispatcher } from '../../../../shared/utils/EventDispatcher';
 import {
@@ -440,14 +443,14 @@ export function VisualCanvas({
           <div className={css.DesignBanner} data-test="design-mode-banner">
             <Icon icon={IconName.Pencil} size={IconSize.Small} UNSAFE_className={css.DesignBannerIcon} />
             <span className={css.DesignBannerText}>
-              <strong>Design mode</strong>
-              <span>&nbsp;— click an element to edit it. The app is not running.</span>
+              <strong>{t('Design mode')}</strong>
+              <span>&nbsp;{t('— click an element to edit it. The app is not running.')}</span>
             </span>
             {/* The way out, on the surface the confusion happens on — the top
                 bar's toggle is the same switch, two panels away. */}
             <button className={css.DesignBannerExit} onClick={onExitDesignMode} data-test="design-mode-exit">
               <Icon icon={IconName.PlayCircle} size={IconSize.Small} />
-              <span>Preview</span>
+              <span>{t('Preview')}</span>
               <span className={css.DesignBannerKey}>{Keybindings.TOGGLE_PREVIEW_MODE.label}</span>
             </button>
           </div>
@@ -500,7 +503,7 @@ export function VisualCanvas({
                 data-test="bench-diverged"
               >
                 <Icon icon={IconName.ArrowLeft} size={IconSize.Small} />
-                <span>Back to {benchTargetLabel(scope.target)}</span>
+                <span>{t('Back to {name}', { name: benchTargetLabel(scope.target) })}</span>
               </button>
             )}
 
@@ -599,8 +602,8 @@ export function VisualCanvas({
             small betrayal. */}
         {selectionToast && (
           <div className={css.DesignToast} data-test="design-mode-toast">
-            <strong>Selected {selectionToast}</strong>
-            <span>Editing it in the property panel. Switch to Preview to click it for real.</span>
+            <strong>{t('Selected {name}', { name: selectionToast })}</strong>
+            <span>{t('Editing it in the property panel. Switch to Preview to click it for real.')}</span>
           </div>
         )}
       </div>
@@ -646,9 +649,9 @@ export function VisualCanvas({
         data-detached={isDetached ? 'true' : undefined}
       >
         <span className={css.StripText}>
-          <strong>{strip.lead}</strong>
+          <strong>{localizeEditorPhrase(strip.lead)}</strong>
           {strip.rest ? ' ' : ''}
-          <span>{strip.rest}</span>
+          <span>{localizeEditorPhrase(strip.rest)}</span>
         </span>
 
         {strip.doors.map((door) =>
@@ -661,7 +664,7 @@ export function VisualCanvas({
               }
               data-test="preview-strip-goto"
             >
-              {door.label}
+              {localizeEditorPhrase(door.label)}
             </button>
           ) : (
             <button
@@ -679,7 +682,7 @@ export function VisualCanvas({
               }
               data-test="preview-strip-bench"
             >
-              {door.label}
+              {localizeEditorPhrase(door.label)}
             </button>
           )
         )}
@@ -706,11 +709,11 @@ export function VisualCanvas({
         <div className={css.Crashed}>
           <div className={css.CrashedContent}>
             <Label size={LabelSize.Big} hasBottomSpacing>
-              Aw, Snap!
+              {t('Aw, Snap!')}
             </Label>
-            <Text>Something went wrong while displaying this web page.</Text>
+            <Text>{t('Something went wrong while displaying this web page.')}</Text>
             <Box hasTopSpacing>
-              <PrimaryButton size={PrimaryButtonSize.Small} label="Try again." onClick={restart} />
+              <PrimaryButton size={PrimaryButtonSize.Small} label={t('Try again.')} onClick={restart} />
             </Box>
           </div>
         </div>

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 
 import type { NodeGraphNode } from '@noodl-models/nodegraphmodel';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './HowItWorks.module.scss';
 import { HowItWorksModal } from './HowItWorksModal';
 import { rulesFor } from './nodeRules';
@@ -53,7 +55,7 @@ export function HowItWorksButton({ model }: HowItWorksButtonProps) {
     if (!isSpecInProgress(typeName)) return null;
     return (
       <div className={css['Entry']}>
-        <div className={css['InProgress']}>How it works: spec in progress</div>
+        <div className={css['InProgress']}>{t('How it works: spec in progress')}</div>
       </div>
     );
   }
@@ -62,7 +64,7 @@ export function HowItWorksButton({ model }: HowItWorksButtonProps) {
     <div className={css['Entry']}>
       <button type="button" className={css['OpenButton']} onClick={() => setOpen(true)}>
         <HelpIcon />
-        How this node works
+        {t('How this node works')}
       </button>
       {isOpen && <HowItWorksModal model={model} onClose={() => setOpen(false)} />}
     </div>

@@ -10,6 +10,7 @@ import { VStack } from '@noodl-core-ui/components/layout/Stack';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { ExperimentalFlag, ExperimentalFlagVariant } from '@noodl-core-ui/components/sidebar/ExperimentalFlag';
 import { Text, TextSize } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 
 import { AiSettingsSection } from '../AiSettings/AiSettingsSection';
 import { AppearanceSettingsSection } from './sections/AppearanceSettingsSection';
@@ -89,7 +90,7 @@ function ExperimentalFeautureItem(item) {
     <Box>
       <Checkbox
         key={item.id}
-        label={`${item.labelPrefix || ''}${item.name}`}
+        label={item.labelPrefix ? t('Enable {name}', { name: t(item.name) }) : t(item.name)}
         variant={CheckboxVariant.Sidebar}
         isChecked={item.enabled}
         onChange={(ev) => {

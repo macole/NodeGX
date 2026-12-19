@@ -49,6 +49,8 @@
  * part that cannot be hook-free — hosting an element built outside React — is {@link ControlHost},
  * which is separate for exactly that reason.
  */
+import { localizeGateAction, localizeGateSentence } from '@noodl-utils/localizeNodeHelp';
+
 import classNames from 'classnames';
 import React, { useLayoutEffect, useRef } from 'react';
 
@@ -217,7 +219,7 @@ function withGate(content: React.ReactNode, gate: PropertyRowGate) {
       data-gated-port={reason.portName}
       data-test={`gated-port-${reason.portName}`}
       // The sentence still names the row for a pointer that rests on it — as a tooltip, never on screen.
-      title={quiet ? reason.sentence : undefined}
+      title={quiet ? localizeGateSentence(reason.sentence) : undefined}
     >
       <div className={GATED_PORT_CONTROL_CLASS} aria-disabled>
         {content}
@@ -226,13 +228,13 @@ function withGate(content: React.ReactNode, gate: PropertyRowGate) {
       {!quiet && (
         <div className={GATED_PORT_REASON_CLASS} data-test={`gate-reason-${reason.portName}`}>
           {/* Text, never markup: a port's `displayName` reaches this string and a kit node supplies its own. */}
-          <span title={reason.sentence}>{reason.sentence}</span>
+          <span title={localizeGateSentence(reason.sentence)}>{localizeGateSentence(reason.sentence)}</span>
           {onFocusGate && (
             <button
               type="button"
               className={GATED_PORT_LINK_CLASS}
               data-test={`gate-link-${reason.portName}`}
-              title={`Go to ${reason.gateLabel}`}
+              title={localizeGateAction(`Go to ${reason.gateLabel}`)}
               onClick={(event) => {
                 // The control underneath is inert, but the wrapper is not: without this the click
                 // also reaches the group header and folds the group the author is being sent into.
@@ -240,7 +242,7 @@ function withGate(content: React.ReactNode, gate: PropertyRowGate) {
                 onFocusGate();
               }}
             >
-              {`Show ${reason.gateLabel}`}
+              {localizeGateAction(`Show ${reason.gateLabel}`)}
             </button>
           )}
         </div>

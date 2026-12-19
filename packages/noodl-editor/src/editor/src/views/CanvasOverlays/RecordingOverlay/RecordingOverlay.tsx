@@ -26,6 +26,8 @@
 import { useEventListener } from '@noodl-hooks/useEventListener';
 import React, { useEffect, useMemo, useState } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { EventDispatcher } from '../../../../../shared/utils/EventDispatcher';
 import { TraceSession } from '../../../utils/provenance/TraceSession';
 import { requestProvenanceResults, requestProvenanceRootWalk } from '../../../utils/provenance/provenanceRequest';
@@ -391,18 +393,18 @@ export function RecordingOverlay({ viewport, getNodeBounds, enabled }: Recording
                 className={styles.Expand}
                 onClick={() => setExpanded((value) => !value)}
                 aria-expanded={expanded}
-                title={expanded ? 'Hide the interactions list' : 'Show what has happened so far'}
+                title={t(expanded ? 'Hide the interactions list' : 'Show what has happened so far')}
                 data-test="recording-hud-expand"
               >
                 {expanded ? '▾' : '▴'}
               </button>
               <button className={styles.Stop} onClick={handleStop} data-test="recording-hud-stop">
-                Stop
+                {t('Stop')}
               </button>
             </>
           ) : (
             <button className={styles.Record} onClick={handleRecord} data-test="recording-hud-record">
-              Record
+              {t('Record')}
             </button>
           )}
         </div>

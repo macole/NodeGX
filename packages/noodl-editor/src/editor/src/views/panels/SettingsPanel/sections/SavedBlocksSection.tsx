@@ -52,6 +52,7 @@ import { TextInput, TextInputVariant } from '@noodl-core-ui/components/inputs/Te
 import { CoreBaseDialog } from '@noodl-core-ui/components/layout/BaseDialog';
 import { Box } from '@noodl-core-ui/components/layout/Box';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
+import { t } from '@noodl-core-ui/i18n';
 
 import { DialogLayerModel } from '@noodl-models/DialogLayerModel';
 import { ProjectModel } from '@noodl-models/projectmodel';
@@ -571,19 +572,19 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
       hasTopDivider
     >
       <div className={css.Intro}>
-        {isBackpack ? BACKPACK_INTRO : 'Blocks you saved from a Visual Function. Editing one changes every place that uses it.'}
+        {isBackpack ? t(BACKPACK_INTRO) : t('Blocks you saved from a Visual Function. Editing one changes every place that uses it.')}
       </div>
 
       {/* 🔴 The launcher's limitation, stated in the UI rather than worked around. VFN-010 option 2. */}
-      {isBackpack ? <div className={css.Intro}>{BACKPACK_EDIT_NOTE}</div> : null}
+      {isBackpack ? <div className={css.Intro}>{t(BACKPACK_EDIT_NOTE)}</div> : null}
 
       {rows.length === 0 ? (
         <div className={css.Empty}>
           {isBackpack ? (
-            BACKPACK_EMPTY
+            t(BACKPACK_EMPTY)
           ) : (
             <>
-              Nothing saved yet. In a Visual Function, right-click a block and choose <em>Save as block</em>.
+              {t('Nothing saved yet. In a Visual Function, right-click a block and choose Save as block.')}
             </>
           )}
         </div>
@@ -659,10 +660,10 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
                 Duplicate
               </button>
               <button className={css.Action} onClick={() => handleExport(row)}>
-                Export
+                {t('Export')}
               </button>
               <button className={css.Action} onClick={() => handleDelete(row)}>
-                Delete
+                {t('Delete')}
               </button>
             </div>
           </div>
@@ -672,7 +673,7 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
       {/* Import sits below the list rather than on a row: it is about the shelf, not a definition. */}
       <div className={css.Actions}>
         <button className={css.Action} onClick={() => void handleImport()}>
-          Import from clipboard
+          {t('Import from clipboard')}
         </button>
       </div>
     </CollapsableSection>

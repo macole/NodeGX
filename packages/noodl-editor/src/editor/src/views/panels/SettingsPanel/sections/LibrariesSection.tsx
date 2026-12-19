@@ -9,6 +9,7 @@ import {
   removeLibrary,
   RegisteredLibrary
 } from '../../../../../../shared/utils/projectmodules';
+import { t } from '@noodl-core-ui/i18n';
 import { Checkbox } from '@noodl-core-ui/components/inputs/Checkbox';
 import { PropertyPanelTextInput } from '@noodl-core-ui/components/property-panel/PropertyPanelTextInput';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
@@ -124,7 +125,7 @@ export function LibrariesSection() {
 
   async function handleRemove(moduleName: string) {
     if (!projectDirectory) return;
-    if (!window.confirm(`Remove "${moduleName}"? This deletes its noodl_modules folder.`)) return;
+    if (!window.confirm(t('Remove "{name}"? This deletes its noodl_modules folder.', { name: moduleName }))) return;
     await removeLibrary(projectDirectory, moduleName);
     await refresh();
   }
@@ -132,11 +133,12 @@ export function LibrariesSection() {
   return (
     <CollapsableSection title="Libraries" hasGutter hasVisibleOverflow hasTopDivider>
       <div className={css.HelpText}>
-        Register a third-party JavaScript library (PocketBase, tinyMCE, …) to make it available in Function and
-        Script nodes as a global variable — no head code, no hand-written folder.
+        {t(
+          'Register a third-party JavaScript library (PocketBase, tinyMCE, …) to make it available in Function and Script nodes as a global variable — no head code, no hand-written folder.'
+        )}
       </div>
 
-      {libraries.length === 0 && !isAdding && <div className={css.EmptyState}>No libraries registered yet.</div>}
+      {libraries.length === 0 && !isAdding && <div className={css.EmptyState}>{t('No libraries registered yet.')}</div>}
 
       {libraries.map((lib) => (
         <div key={lib.moduleName} className={css.VariableCard}>
@@ -149,7 +151,7 @@ export function LibrariesSection() {
             </div>
             <button
               onClick={() => handleRemove(lib.moduleName)}
-              title="Remove library"
+              title={t('Remove library')}
               style={{
                 padding: '4px 10px',
                 fontSize: '16px',
@@ -167,7 +169,7 @@ export function LibrariesSection() {
             </button>
           </div>
           <div style={{ fontSize: '11px', color: 'var(--theme-color-fg-muted)' }}>
-            {lib.vendored ? 'Vendored locally (no runtime network dependency).' : lib.dependencies.join(', ')}
+            {lib.vendored ? t('Vendored locally (no runtime network dependency).') : lib.dependencies.join(', ')}
           </div>
           {libraryNeedsSsrWarning(lib, deployRenderingMode) && (
             <div
@@ -206,7 +208,7 @@ export function LibrariesSection() {
               cursor: 'pointer'
             }}
           >
-            + Add Library
+            {t('+ Add Library')}
           </button>
         </div>
       )}
@@ -248,8 +250,9 @@ export function LibrariesSection() {
             />
           </PanelRow>
           <div style={{ fontSize: '11px', color: 'var(--theme-color-fg-muted)', marginTop: '-8px', marginBottom: '8px' }}>
-            Recommended: a deployed app otherwise depends on the CDN&apos;s uptime at runtime. noodl_modules/ ships
-            verbatim on deploy, so a vendored copy needs no further work.
+            {t(
+              "Recommended: a deployed app otherwise depends on the CDN's uptime at runtime. noodl_modules/ ships verbatim on deploy, so a vendored copy needs no further work."
+            )}
           </div>
 
           {error && (

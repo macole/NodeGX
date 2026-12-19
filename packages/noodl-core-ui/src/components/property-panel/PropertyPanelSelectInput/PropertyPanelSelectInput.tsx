@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { useRef, useState } from 'react';
 
 import { BaseDialog, DialogBackground, BaseDialogVariant } from '@noodl-core-ui/components/layout/BaseDialog';
+import { t } from '@noodl-core-ui/i18n';
 import {
   PropertyPanelBaseInput,
   PropertyPanelBaseInputProps
@@ -113,7 +114,7 @@ export function PropertyPanelSelectInput({
                   onChange && onChange(option.value);
                 }}
               >
-                {option.label}
+                {t(option.label)}
               </li>
             );
           })}

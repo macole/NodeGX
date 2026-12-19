@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AppPWA } from '@noodl/runtime/src/config/types';
 
+import { t } from '@noodl-core-ui/i18n';
 import { PropertyPanelTextInput } from '@noodl-core-ui/components/property-panel/PropertyPanelTextInput';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { PanelRow } from '@noodl-core-ui/components/sidebar/PanelRow';
@@ -61,9 +62,9 @@ export function PWASection({ pwa, onChange }: PWASectionProps) {
       <div className={css.Group}>
         <label className={css.CheckboxLabel}>
           <input type="checkbox" className={css.CheckboxInput} checked={localEnabled} onChange={handleToggle} />
-          Enable Progressive Web App
+          {t('Enable Progressive Web App')}
         </label>
-        <div className={css.CheckboxHelp}>Allow users to install your app on their device</div>
+        <div className={css.CheckboxHelp}>{t('Allow users to install your app on their device')}</div>
       </div>
 
       {/* PWA Configuration Fields - Only shown when enabled */}
@@ -93,7 +94,7 @@ export function PWASection({ pwa, onChange }: PWASectionProps) {
             >
               {DISPLAY_MODES.map((mode) => (
                 <option key={mode.value} value={mode.value}>
-                  {mode.label}
+                  {t(mode.label)}
                 </option>
               ))}
             </select>
@@ -103,7 +104,7 @@ export function PWASection({ pwa, onChange }: PWASectionProps) {
             <div className={css.ColourField}>
               <input
                 type="color"
-                aria-label="Background colour swatch"
+                aria-label={t('Background colour swatch')}
                 className={css.ColourSwatch}
                 value={localBgColor}
                 onChange={(e) => {

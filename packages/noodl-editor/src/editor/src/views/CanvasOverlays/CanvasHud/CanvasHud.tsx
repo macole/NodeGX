@@ -3,6 +3,7 @@ import React from 'react';
 
 import { Keybindings } from '@noodl-constants/Keybindings';
 import { SidebarModel } from '@noodl-models/sidebar';
+import { t } from '@noodl-core-ui/i18n';
 
 import { AiAuthoringPanel_ID, useBuildPanelEnabled } from '../../panels/AiAuthoringPanel';
 import css from './CanvasHud.module.scss';
@@ -61,13 +62,13 @@ export function CanvasHud({ zoomPercent, onZoomIn, onZoomOut, onZoomToFit, showA
               <path d="M8 1.5c.5 2.9 1.6 4 4.5 4.5-2.9.5-4 1.6-4.5 4.5-.5-2.9-1.6-4-4.5-4.5 2.9-.5 4-1.6 4.5-4.5ZM12.8 9.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5Z" />
             </svg>
           </span>
-          Ask AI…
+          {t('Ask AI…')}
           <kbd>{Keybindings.OPEN_AI_PANEL.label}</kbd>
         </button>
       )}
 
       <div className={css.ZoomCluster} data-test="canvas-zoom-cluster">
-        <button aria-label="Zoom out" onClick={onZoomOut}>
+        <button aria-label={t('Zoom out')} onClick={onZoomOut}>
           <svg
             width="13"
             height="13"
@@ -81,7 +82,7 @@ export function CanvasHud({ zoomPercent, onZoomIn, onZoomOut, onZoomToFit, showA
           </svg>
         </button>
         <span className={css.ZoomValue}>{zoomPercent}%</span>
-        <button aria-label="Zoom in" onClick={onZoomIn}>
+        <button aria-label={t('Zoom in')} onClick={onZoomIn}>
           <svg
             width="13"
             height="13"
@@ -94,7 +95,7 @@ export function CanvasHud({ zoomPercent, onZoomIn, onZoomOut, onZoomToFit, showA
             <path d="M8 3.5v9M3.5 8h9" />
           </svg>
         </button>
-        <button aria-label="Fit view" onClick={onZoomToFit}>
+        <button aria-label={t('Fit view')} onClick={onZoomToFit}>
           <svg
             width="13"
             height="13"

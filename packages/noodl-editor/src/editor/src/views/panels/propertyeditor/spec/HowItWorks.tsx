@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './HowItWorks.module.scss';
 import { rulesFor, warningsFor } from './nodeRules';
 import { NodeRulesColumn } from './NodeRulesColumn';
@@ -53,14 +55,13 @@ export function HowItWorks({ typeName, title, typeLabel, parameters, colors, onC
           </svg>
         </span>
         <div className={css['Titles']}>
-          <h1 className={css['Title']}>How the {typeLabel} works</h1>
+          <h1 className={css['Title']}>{t('How the {name} works', { name: typeLabel })}</h1>
           <span className={css['Subtitle']}>
-            Its rules on the left. Try it on the right: it runs the node&apos;s spec, and nothing in your app is
-            touched.
+            {t("Its rules on the left. Try it on the right: it runs the node's spec, and nothing in your app is touched.")}
           </span>
         </div>
         {onClose && (
-          <button type="button" className={css['Close']} aria-label="Close" onClick={onClose}>
+          <button type="button" className={css['Close']} aria-label={t('Close')} onClick={onClose}>
             <svg
               width="18"
               height="18"

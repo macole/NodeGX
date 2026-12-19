@@ -9,6 +9,7 @@ import { PrimaryButton, PrimaryButtonSize, PrimaryButtonVariant } from '@noodl-c
 import { Box } from '@noodl-core-ui/components/layout/Box';
 import { Section } from '@noodl-core-ui/components/sidebar/Section';
 import { Text } from '@noodl-core-ui/components/typography/Text';
+import { localizeEditorPhrase } from '../../../../utils/localizeEditorPhrase';
 
 /**
  * EXP-012 — where the code export lives in the editor: beside the deploy settings, because
@@ -24,7 +25,7 @@ export function CodeExportSection() {
         </Text>
       </Box>
       <Box hasBottomSpacing>
-        <Text>{alphaNotice()}</Text>
+        <Text>{localizeEditorPhrase(alphaNotice())}</Text>
       </Box>
       <PrimaryButton
         icon={IconName.Code}

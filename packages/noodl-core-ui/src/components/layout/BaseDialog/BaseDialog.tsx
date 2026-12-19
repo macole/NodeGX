@@ -6,6 +6,7 @@ import React, { useRef, useEffect, CSSProperties, RefObject, useState, useMemo, 
 import { Collapsible } from '@noodl-core-ui/components/layout/Collapsible';
 import { Portal } from '@noodl-core-ui/components/layout/Portal';
 import { Label, LabelSize } from '@noodl-core-ui/components/typography/Label';
+import { t } from '@noodl-core-ui/i18n';
 import { Slot, UnsafeStyleProps } from '@noodl-core-ui/types/global';
 
 import css from './BaseDialog.module.scss';
@@ -374,7 +375,7 @@ export function CoreBaseDialog({
             <div className={css['ChildContainer']}>
               {title && (
                 <div className={css['Title']}>
-                  <Label size={LabelSize.Medium}>{title}</Label>
+                  <Label size={LabelSize.Medium}>{t(title)}</Label>
                 </div>
               )}
               {children}
@@ -384,7 +385,7 @@ export function CoreBaseDialog({
           <div className={css['ChildContainer']}>
             {title && (
               <div className={css['Title']}>
-                <Label size={LabelSize.Medium}>{title}</Label>
+                <Label size={LabelSize.Medium}>{t(title)}</Label>
               </div>
             )}
             {children}

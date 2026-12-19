@@ -4,6 +4,7 @@ import { ProjectModel } from '@noodl-models/projectmodel';
 import { lookWearersIn } from '@noodl-models/StylesModel.usage';
 
 import { IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 
 import { ToastLayer } from '../../../../ToastLayer/ToastLayer';
 import { InlineNameInput, StylesSection, useGoToWearer, useLooksRevision, useOpenUsageRow } from '../../shared';
@@ -114,8 +115,7 @@ export function LooksSection({ section, isOpen, onOpenChange }: LooksSectionProp
     >
       {looks.length === 0 && (
         <StyleSectionEmpty>
-          No Looks yet. Select a node and use <em>Save this node&rsquo;s styles as a new Look…</em> in its
-          Look menu.
+          {t('No Looks yet. Select a node and use Save this node’s styles as a new Look… in its Look menu.')}
         </StyleSectionEmpty>
       )}
 
@@ -123,7 +123,7 @@ export function LooksSection({ section, isOpen, onOpenChange }: LooksSectionProp
         renaming === `${typename}/${name}` ? (
           <InlineNameInput
             key={`${typename}/${name}`}
-            placeholder="New name"
+            placeholder={t('New name')}
             initialValue={name}
             onCommit={(value) => onRename(variant, value)}
             onCancel={() => setRenaming(null)}
@@ -148,14 +148,14 @@ export function LooksSection({ section, isOpen, onOpenChange }: LooksSectionProp
             onToggleUsage={() => toggleUsage(`${typename}/${name}`)}
             onGoToWearer={goToWearer}
             menuItems={[
-              { label: 'Edit', icon: IconName.Sliders, onClick: () => openLookEditor({ typename, name }) },
-              { label: 'Rename', icon: IconName.Pencil, onClick: () => setRenaming(`${typename}/${name}`) },
+              { label: t('Edit'), icon: IconName.Sliders, onClick: () => openLookEditor({ typename, name }) },
+              { label: t('Rename'), icon: IconName.Pencil, onClick: () => setRenaming(`${typename}/${name}`) },
               {
-                label: 'Delete',
+                label: t('Delete'),
                 icon: IconName.Trash,
                 isDangerous: true,
                 isDisabled: worn.length > 0,
-                tooltip: worn.length > 0 ? 'Worn by something — take those nodes out of it first' : undefined,
+                tooltip: worn.length > 0 ? t('Worn by something — take those nodes out of it first') : undefined,
                 onClick: () => onDelete(variant)
               }
             ]}

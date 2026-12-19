@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { useEffect, useRef } from 'react';
 
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 
 import { ExportBadge } from '../../../common/ExportBadge';
 import { nodeIconName } from '../../NodePicker.icons';
@@ -68,7 +69,7 @@ export function NodePickerCard({ item, isCursored, onHover, onLeave, onClick }: 
 
       <span className={css['Text']}>
         <span className={css['Name']}>{highlight(item)}</span>
-        <span className={css['Meta']}>{unavailable ? unavailable : item.meta}</span>
+        <span className={css['Meta']}>{unavailable ? t(unavailable) : t(item.meta)}</span>
       </span>
 
       {unavailable ? (

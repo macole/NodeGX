@@ -56,7 +56,7 @@ export function NodePickerPreview({ item, docs }: NodePickerPreviewProps) {
           </span>
           <h2 className={css['Name']}>{item.label}</h2>
         </div>
-        <span className={css['Chip']}>{item.subCategoryName ? `${item.categoryName} · ${item.subCategoryName}` : item.categoryName}</span>
+        <span className={css['Chip']}>{item.subCategoryName ? `${t(item.categoryName)} · ${t(item.subCategoryName)}` : t(item.categoryName)}</span>
       </header>
 
       {/* EXP-013 AC1 — the "expand" of the card's badge: the ledger's own sentence in full, above

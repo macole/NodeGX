@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React, { CSSProperties } from 'react';
 import { FeedbackType } from '@noodl-constants/FeedbackType';
 import css from './Text.module.scss';
+import { t } from '@noodl-core-ui/i18n';
 import { Slot } from '@noodl-core-ui/types/global';
 
 export enum TextType {
@@ -67,7 +68,7 @@ export function Text({
       style={style}
       data-test={testId}
     >
-      {children}
+      {typeof children === 'string' ? t(children) : children}
     </Tag>
   );
 }

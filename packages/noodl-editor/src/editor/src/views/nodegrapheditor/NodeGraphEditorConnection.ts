@@ -3,6 +3,8 @@ import { NodeLibrary } from '@noodl-models/nodelibrary';
 import DebugInspector from '@noodl-utils/debuginspector';
 import { EditorSettings } from '@noodl-utils/editorsettings';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { IVector2, NodeGraphEditor } from '../nodegrapheditor';
 import PopupLayer from '../popuplayer';
 import { CanvasFonts, CanvasTheme, WireLabel, WIRE_TYPE_ERROR } from './canvas/CanvasTheme';
@@ -398,7 +400,7 @@ export class NodeGraphEditorConnection {
                 x: evt.pageX,
                 y: evt.pageY,
                 position: 'bottom',
-                content: health.message
+                content: t(health.message)
               });
             } else if (this.model.label) {
               // The chip stops at three lines; hovering is where the rest of a

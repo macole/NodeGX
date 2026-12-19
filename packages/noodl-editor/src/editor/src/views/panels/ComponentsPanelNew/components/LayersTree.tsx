@@ -18,6 +18,9 @@ import classNames from 'classnames';
 import React, { useCallback, useRef } from 'react';
 
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
+
+import { localizeEditorPhrase } from '../../../../utils/localizeEditorPhrase';
 
 import css from '../ComponentsPanel.module.scss';
 import type { DropSide } from '../layersDrag';
@@ -63,8 +66,8 @@ export function LayersTree({ view, drag, onEditComponent, onSelectRow, onHoverRo
       /* §2's empty page. A screen with nothing on it is a real state — a new project's first page
          is exactly this — and the two doors out of it are the two things a screen can start with. */
       <div className={css['PlaceholderMessage']} data-test="layers-empty">
-        <span>Nothing here yet.</span>
-        <span>Add a Group to start a screen, or a Function to start logic.</span>
+        <span>{t('Nothing here yet.')}</span>
+        <span>{t('Add a Group to start a screen, or a Function to start logic.')}</span>
       </div>
     );
   }
@@ -194,10 +197,10 @@ function LayerRowItem({
       >
         <div className={css['CaretSlot']} />
         <div className={css['ItemContent']}>
-          <div className={css['LayerBandLabel']}>{row.label}</div>
+          <div className={css['LayerBandLabel']}>{localizeEditorPhrase(row.label)}</div>
           {!row.editing && row.component && (
             <button type="button" className={css['LayerEdit']} onClick={handleEdit} data-test="layers-edit">
-              Edit ›
+              {t('Edit')} ›
             </button>
           )}
         </div>
@@ -215,7 +218,7 @@ function LayerRowItem({
       >
         <div className={css['CaretSlot']} />
         <div className={css['ItemContent']}>
-          <div className={css['LayerNoteLabel']}>{row.label}</div>
+          <div className={css['LayerNoteLabel']}>{localizeEditorPhrase(row.label)}</div>
         </div>
       </div>
     );

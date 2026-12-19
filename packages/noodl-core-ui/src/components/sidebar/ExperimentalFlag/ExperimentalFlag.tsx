@@ -4,6 +4,7 @@ import { FeedbackType } from '@noodl-constants/FeedbackType';
 
 import { Box } from '@noodl-core-ui/components/layout/Box';
 import { Text } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 
 export enum ExperimentalFlagVariant {
   Default,
@@ -23,7 +24,7 @@ export function ExperimentalFlag({
   if (variant === ExperimentalFlagVariant.Small) {
     return (
       <Box hasXSpacing hasBottomSpacing hasTopSpacing={1}>
-        <Text textType={FeedbackType.Notice}>{text}</Text>
+        <Text textType={FeedbackType.Notice}>{t(text)}</Text>
       </Box>
     );
   }
@@ -31,14 +32,14 @@ export function ExperimentalFlag({
   if (variant === ExperimentalFlagVariant.NoPadding) {
     return (
       <Box hasBottomSpacing={6}>
-        <Text textType={FeedbackType.Notice}>{text}</Text>
+        <Text textType={FeedbackType.Notice}>{t(text)}</Text>
       </Box>
     );
   }
 
   return (
     <Box hasXSpacing hasBottomSpacing hasTopSpacing>
-      <Text textType={FeedbackType.Notice}>{text}</Text>
+      <Text textType={FeedbackType.Notice}>{t(text)}</Text>
     </Box>
   );
 }

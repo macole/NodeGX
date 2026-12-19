@@ -17,9 +17,10 @@ import type { StyleTokenRecord } from '@noodl-models/StyleTokensModel/TokenCateg
 import {
   ChangedToken,
   TokenChanges,
-  describeChangeCount,
   isColourCategory
 } from '@noodl-models/StyleTokensModel/TokenChanges';
+
+import { t } from '@noodl-core-ui/i18n';
 
 import { STYLES_SECTIONS, StylesSectionSpec } from '../../stylesPanelRoute';
 import css from './ChangesSection.module.scss';
@@ -51,8 +52,9 @@ export function ChangesSection({ changes, resolve, onResetOne, onResetMany }: Ch
     return (
       <div className={css['Root']} data-token-changes="0">
         <span className={css['Quiet']}>
-          Every token is at its default
-          {changes.added.length > 0 ? `, plus ${changes.added.length} you added` : ''}.
+          {changes.added.length > 0
+            ? t('Every token is at its default, plus {count} you added.', { count: changes.added.length })
+            : t('Every token is at its default.')}
         </span>
       </div>
     );
@@ -66,20 +68,20 @@ export function ChangesSection({ changes, resolve, onResetOne, onResetMany }: Ch
           className={css['CountButton']}
           data-test="token-changes-toggle"
           aria-expanded={open ? 'true' : 'false'}
-          title={open ? 'Hide the list' : 'See which tokens, and what each goes back to'}
+          title={open ? t('Hide the list') : t('See which tokens, and what each goes back to')}
           onClick={() => setOpen((o) => !o)}
         >
           <span className={css['Caret']}>{open ? '▾' : '▸'}</span>
-          {describeChangeCount(n)}
+          {n === 1 ? t('1 token changed from the default') : t('{count} tokens changed from the defaults', { count: n })}
         </button>
         <button
           type="button"
           className={css['ResetAll']}
           data-test="token-changes-reset-all"
-          title={`Put all ${n} back to their defaults — you will be asked first`}
+          title={t('Put all {count} back to their defaults — you will be asked first', { count: n })}
           onClick={() => onResetMany(changes.changed, { kind: 'all' })}
         >
-          Put all back…
+          {t('Put all back…')}
         </button>
       </div>
 
@@ -89,7 +91,7 @@ export function ChangesSection({ changes, resolve, onResetOne, onResetMany }: Ch
             <div key={section.id} className={css['Group']} data-changes-group={section.id}>
               <div className={css['GroupHead']}>
                 <span className={css['GroupTitle']}>
-                  {section.title} ({rows.length})
+                  {t(section.title)} ({rows.length})
                 </span>
                 {rows.length > 1 && (
                   <button
@@ -98,7 +100,7 @@ export function ChangesSection({ changes, resolve, onResetOne, onResetMany }: Ch
                     data-test={`token-changes-reset-${section.id}`}
                     onClick={() => onResetMany(rows, { kind: 'section', title: section.title })}
                   >
-                    Put back these {rows.length}…
+                    {t('Put back these {count}…', { count: rows.length })}
                   </button>
                 )}
               </div>
@@ -136,10 +138,10 @@ function ChangeRow({ change, resolve, onReset }: { change: ChangedToken; resolve
         type="button"
         className={css['RowReset']}
         data-test={`token-change-reset-${token.name}`}
-        title={`Put ${token.name} back to ${defaultValue}`}
+        title={t('Put {name} back to {value}', { name: token.name, value: defaultValue })}
         onClick={onReset}
       >
-        Put back
+        {t('Put back')}
       </button>
     </div>
   );

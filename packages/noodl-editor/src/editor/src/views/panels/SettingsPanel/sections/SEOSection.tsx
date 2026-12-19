@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AppSEO, AppIdentity } from '@noodl/runtime/src/config/types';
 
+import { t } from '@noodl-core-ui/i18n';
 import { PropertyPanelTextInput } from '@noodl-core-ui/components/property-panel/PropertyPanelTextInput';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { PanelRow } from '@noodl-core-ui/components/sidebar/PanelRow';
@@ -36,7 +37,7 @@ export function SEOSection({ seo, identity, onChange }: SEOSectionProps) {
     <CollapsableSection title="SEO & Metadata" hasGutter hasVisibleOverflow hasTopDivider>
       <PanelRow
         label="Open Graph title"
-        helpText={!seo.ogTitle && defaultOgTitle ? `Defaults to: ${defaultOgTitle}` : undefined}
+        helpText={!seo.ogTitle && defaultOgTitle ? t('Defaults to: {value}', { value: defaultOgTitle }) : undefined}
       >
         <PropertyPanelTextInput
           value={seo.ogTitle || ''}
@@ -50,7 +51,9 @@ export function SEOSection({ seo, identity, onChange }: SEOSectionProps) {
         isStacked
         helpText={
           !seo.ogDescription && defaultOgDescription
-            ? `Defaults to: ${defaultOgDescription.substring(0, 50)}${defaultOgDescription.length > 50 ? '...' : ''}`
+            ? t('Defaults to: {value}', {
+                value: `${defaultOgDescription.substring(0, 50)}${defaultOgDescription.length > 50 ? '...' : ''}`
+              })
             : undefined
         }
       >
@@ -62,14 +65,14 @@ export function SEOSection({ seo, identity, onChange }: SEOSectionProps) {
             setLocalOgDescription(e.target.value);
             onChange({ ogDescription: e.target.value || undefined });
           }}
-          placeholder="Enter description..."
+          placeholder={t('Enter description...')}
           rows={3}
         />
       </PanelRow>
 
       <PanelRow
         label="Open Graph image"
-        helpText={!seo.ogImage && defaultOgImage ? `Defaults to: ${defaultOgImage}` : undefined}
+        helpText={!seo.ogImage && defaultOgImage ? t('Defaults to: {value}', { value: defaultOgImage }) : undefined}
       >
         <PropertyPanelTextInput
           value={seo.ogImage || ''}
@@ -85,7 +88,7 @@ export function SEOSection({ seo, identity, onChange }: SEOSectionProps) {
         <div className={css.ColourField}>
           <input
             type="color"
-            aria-label="Theme colour swatch"
+            aria-label={t('Theme colour swatch')}
             className={css.ColourSwatch}
             value={localThemeColor}
             onChange={(e) => {

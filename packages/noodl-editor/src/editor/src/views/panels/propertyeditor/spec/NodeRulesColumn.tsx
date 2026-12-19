@@ -1,6 +1,10 @@
 import React from 'react';
 
+import { getUiLocale, t } from '@noodl-core-ui/i18n';
+
 import css from './HowItWorks.module.scss';
+
+import { nodeRulesJa } from '../../../../utils/nodeRulesJa';
 import { ruleParts, type RuleGroup } from './nodeRules';
 import { summariseDisagreements, type DisagreementRow } from './specDisagreements';
 
@@ -33,16 +37,31 @@ function capitalise(text: string): string {
   return text.length > 0 ? text[0].toUpperCase() + text.slice(1) : text;
 }
 
+/** Draw the Japanese line when the table has one. The split marks stay English. */
+function localizeRule(line: string): string {
+  if (getUiLocale() !== 'ja') return line;
+  return nodeRulesJa[line] ?? line;
+}
+
+function localizeSilent(text: string): string {
+  if (getUiLocale() !== 'ja') return text;
+  const match = text.match(/^(.*) stays? silent$/);
+  return match ? `${match[1]} は送られません` : text;
+}
+
 export function NodeRulesColumn({ groups, warnings = [], disagreements = [] }: NodeRulesColumnProps) {
   return (
-    <section className={css['Rules']} aria-label="The rules">
-      <h2 className={css['SectionTitle']}>The rules</h2>
+    <section className={css['Rules']} aria-label={t('The rules')}>
+      <h2 className={css['SectionTitle']}>{t('The rules')}</h2>
       {groups.map((group) => (
         <div key={group.port} className={css['RuleGroup']}>
           <h3 className={css['RulePort']}>{group.label}</h3>
           {group.lines.map((line, i) => {
-            const { when, pulses, outcome, silent } = ruleParts(line);
-            const then = [pulses.length > 0 ? `Sends ${pulses.join(', ')}` : '', silent ? capitalise(silent) : '']
+            const { when, pulses, outcome, silent } = ruleParts(localizeRule(line));
+            const then = [
+              pulses.length > 0 ? t('Sends {names}', { names: pulses.join(', ') }) : '',
+              silent ? localizeSilent(capitalise(silent)) : ''
+            ]
               .filter(Boolean)
               .join('. ');
             return (
@@ -51,7 +70,7 @@ export function NodeRulesColumn({ groups, warnings = [], disagreements = [] }: N
                   <span className={css['RuleWhen']}>{capitalise(when)}</span>
                   {then && <span className={css['RuleThen']}>{then}</span>}
                 </span>
-                {outcome && <span className={`${css['Chip']} ${css[CHIP_CLASS[outcome]]}`}>{outcome}</span>}
+                {outcome && <span className={`${css['Chip']} ${css[CHIP_CLASS[outcome]]}`}>{t(outcome)}</span>}
               </div>
             );
           })}
@@ -59,11 +78,11 @@ export function NodeRulesColumn({ groups, warnings = [], disagreements = [] }: N
       ))}
       {warnings.length > 0 && (
         <div className={css['RuleGroup']}>
-          <h3 className={css['RulePort']}>It warns you when</h3>
+          <h3 className={css['RulePort']}>{t('It warns you when')}</h3>
           {warnings.map((says, i) => (
             <div key={i} className={css['Rule']}>
               <span className={css['RuleText']}>
-                <span className={css['RuleWhen']}>{capitalise(says)}</span>
+                <span className={css['RuleWhen']}>{capitalise(localizeRule(says))}</span>
               </span>
             </div>
           ))}
@@ -72,7 +91,7 @@ export function NodeRulesColumn({ groups, warnings = [], disagreements = [] }: N
       {disagreements.length > 0 && (
         <div className={css['Disagreed']} role="note">
           <span className={css['Label']}>
-            The spec and the running node disagreed {summariseDisagreements(disagreements)}
+            {t('The spec and the running node disagreed')} {summariseDisagreements(disagreements)}
           </span>
           <ul className={css['DisagreedList']}>
             {disagreements.map((row) => (

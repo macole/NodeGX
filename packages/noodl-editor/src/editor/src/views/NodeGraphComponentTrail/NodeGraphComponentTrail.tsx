@@ -9,9 +9,11 @@ import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon'
 import { IconButton, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { MenuDialogWidth } from '@noodl-core-ui/components/popups/MenuDialog';
 import { Tooltip } from '@noodl-core-ui/components/popups/Tooltip';
+import { t } from '@noodl-core-ui/i18n';
 
 import { ViewerConnection } from '../../ViewerConnection';
 import type { LaneFilter } from '../nodegrapheditor/canvas/structureLane';
+import { localizeEditorPhrase } from '../../utils/localizeEditorPhrase';
 import { buildCreateMenuItems, CLOUD_CREATE_PARENT_PATH, createMenuTitle } from '../panels/ComponentsPanelNew/createMenu';
 import { folderSegmentLabel } from '../panels/ComponentsPanelNew/folderDisplay';
 import { useComponentActions } from '../panels/ComponentsPanelNew/hooks/useComponentActions';
@@ -103,18 +105,18 @@ function LaneFilterControl({
   onChange: (filter: LaneFilter) => void;
 }) {
   return (
-    <div className={css['LaneFilter']} role="group" aria-label="Structure lane filter" data-test="lane-filter">
+    <div className={css['LaneFilter']} role="group" aria-label={t('Structure lane filter')} data-test="lane-filter">
       {LANE_FILTERS.map((segment) => (
         <button
           key={segment.value}
           type="button"
           className={classNames(css['LaneFilterSegment'], value === segment.value && css['is-active'])}
           aria-pressed={value === segment.value}
-          title={segment.title}
+          title={t(segment.title)}
           data-test={`lane-filter-${segment.value}`}
           onClick={() => onChange(segment.value)}
         >
-          {segment.label}
+          {t(segment.label)}
         </button>
       ))}
     </div>
@@ -193,7 +195,7 @@ export function NodeGraphComponentTrail({
 
   function onNewComponentClick() {
     showContextMenuInPopup({
-      title: createMenuTitle(createContext),
+      title: localizeEditorPhrase(createMenuTitle(createContext)),
       // No `onAddFolder`: this bar has no folder tree to put one in.
       items: buildCreateMenuItems(createContext, { onAddComponent: handleAddComponent }),
       width: MenuDialogWidth.Default
@@ -204,7 +206,7 @@ export function NodeGraphComponentTrail({
     <div className={css['Root']}>
       <div className={css['HistoryControls']}>
         <IconButton
-          ariaLabel="Go back"
+          ariaLabel={t('Go back')}
           icon={IconName.CaretLeft}
           onClick={onHistoryBack}
           variant={IconButtonVariant.OpaqueOnHover}
@@ -212,7 +214,7 @@ export function NodeGraphComponentTrail({
           UNSAFE_className={css['HistoryButton']}
         />
         <IconButton
-          ariaLabel="Go forward"
+          ariaLabel={t('Go forward')}
           icon={IconName.CaretRight}
           onClick={onHistoryForward}
           variant={IconButtonVariant.OpaqueOnHover}
@@ -245,11 +247,11 @@ export function NodeGraphComponentTrail({
         /* SPR-005: the tooltip names the destination, so a "+" on a cloud
            function's canvas says it creates into Cloud Functions before it is
            clicked. */
-        <Tooltip content={createMenuTitle(createContext)}>
+        <Tooltip content={localizeEditorPhrase(createMenuTitle(createContext))}>
           <button
             className={css['NewComponentButton']}
-            aria-label={createMenuTitle(createContext)}
-            title={createMenuTitle(createContext)}
+            aria-label={localizeEditorPhrase(createMenuTitle(createContext))}
+            title={localizeEditorPhrase(createMenuTitle(createContext))}
             data-test="trail-new-component"
             onClick={onNewComponentClick}
           >
@@ -312,7 +314,7 @@ function PreviewLiveStatus() {
   return (
     <span className={css['Status']} data-test="preview-live-status">
       <i aria-hidden="true" />
-      Preview live
+      {t('Preview live')}
     </span>
   );
 }

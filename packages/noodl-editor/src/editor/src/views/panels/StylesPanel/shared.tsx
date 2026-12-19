@@ -9,6 +9,7 @@ import { ToastLayer } from '../../ToastLayer/ToastLayer';
 
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { SectionVariant } from '@noodl-core-ui/components/sidebar/Section';
+import { t } from '@noodl-core-ui/i18n';
 
 import css from './StylesPanel.module.scss';
 import { readSectionOpenState, SectionOpenState, StylesSectionId } from './stylesPanelRoute';
@@ -148,12 +149,14 @@ export function StylesSection({
             data-test={`section-reset-${id}`}
             title={
               reset.count === 1
-                ? 'Put the one changed token here back to its default'
-                : `Put the ${reset.count} changed tokens here back to their defaults — you will be asked first`
+                ? t('Put the one changed token here back to its default')
+                : t('Put the {count} changed tokens here back to their defaults — you will be asked first', {
+                    count: reset.count
+                  })
             }
             onClick={reset.onReset}
           >
-            Reset {reset.count}
+            {t('Reset {count}', { count: reset.count })}
           </button>
         )}
         {actions}
@@ -163,7 +166,7 @@ export function StylesSection({
   return (
     <CollapsableSection
       sectionId={id}
-      title={title}
+      title={t(title)}
       variant={SectionVariant.Panel}
       hasVisibleOverflow
       isCollapsed={!isOpen}
@@ -171,7 +174,7 @@ export function StylesSection({
       actions={headerActions}
       UNSAFE_style={{ marginTop: isFirst ? '12px' : '8px' }}
     >
-      {subtitle ? <div className={css['SectionSubtitle']}>{subtitle}</div> : null}
+      {subtitle ? <div className={css['SectionSubtitle']}>{t(subtitle)}</div> : null}
       {children}
     </CollapsableSection>
   );

@@ -37,6 +37,7 @@ import React, { useEffect, useState } from 'react';
 import { StyleTokenRecord } from '@noodl-models/StyleTokensModel/TokenCategories';
 import { TokenResolver } from '@noodl-models/StyleTokensModel/TokenResolver';
 import { describeTokenUsage, tokenUsageCount, type TokenUsage, type TokenWearerNode } from '@noodl-models/StyleTokensModel/tokenUsage';
+import { t } from '@noodl-core-ui/i18n';
 
 import css from './TokenCategorySection.module.scss';
 
@@ -298,7 +299,7 @@ function TokenRow({
             data-test={`token-usage-${token.name}`}
             title={usageTitle}
           >
-            {usageCount === 0 ? 'unused' : `${usageCount}×`}
+            {usageCount === 0 ? t('unused') : `${usageCount}×`}
           </span>
         ))}
 

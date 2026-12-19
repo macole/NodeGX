@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '@noodl-core-ui/i18n';
 import css from './InputLabelSection.module.scss';
 
 export interface InputLabelSectionProps {
@@ -6,5 +7,5 @@ export interface InputLabelSectionProps {
 }
 
 export function InputLabelSection({ label }: InputLabelSectionProps) {
-  return <div className={css['Root']}>{label}</div>;
+  return <div className={css['Root']}>{t(label)}</div>;
 }

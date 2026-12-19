@@ -1,6 +1,28 @@
-# NodeGX
+# NodeGX（日本語フォーク）
+
+このリポジトリは、[The-Low-Code-Foundation/NodeGX](https://github.com/The-Low-Code-Foundation/NodeGX) を日本語で使えるようにしたフォークです。エディタの画面と、このリポジトリの説明・ガイドを日本語にしています。本家の更新は取り込み続けます。日本語の説明は `docs-ja/`、`docs-site/i18n/ja/`、訳の表に置き、本家の英語ファイルは書き換えません。
+
+元の英語の説明は、次にあります。
+
+- このリポジトリの英語版: [README.en.md](README.en.md)
+- 本家のリポジトリ: [The-Low-Code-Foundation/NodeGX](https://github.com/The-Low-Code-Foundation/NodeGX)
+- 本家の英語 README: [上流の README](https://github.com/The-Low-Code-Foundation/NodeGX/blob/cline-dev/README.md)
+
+NodeGX 自体は [Noodl](https://noodl.net)（GPL-3.0）のフォークです。元のプロジェクトが配布を止めたあと、The Low Code Foundation が開発を続けています。
 
 [![PR](https://github.com/The-Low-Code-Foundation/NodeGX/actions/workflows/pr.yml/badge.svg?branch=cline-dev)](https://github.com/The-Low-Code-Foundation/NodeGX/actions/workflows/pr.yml)
+
+## NodeGX とは
+
+AI のコーディング支援は、アプリ全体を作れます。どのアプリにも、その裏で動くバックエンドがあります。記録を残し、ログインを扱い、前日にリマインドのメールを送る部分です。AI は、その選択を見せないまま決めてしまうことがあります。
+
+NodeGX は、見て直せるバックエンドです。バックオフィスも付いています。注文を確認し、問い合わせに答え、価格を変える場所です。自分の Cloudflare アカウントへ、無料で公開できます。
+
+このリポジトリには、NodeGX のアプリが動くバックエンド、AI がアプリを作るためのサーバー `@nodegx/mcp`、ランタイム、ビジュアルエディタが入っています。
+
+いまは **アルファ** です。粗いところがあります。本家の不具合や要望は、[Issue を開いて](https://github.com/The-Low-Code-Foundation/NodeGX/issues/new/choose) 報告してください。この段階では、報告が届いて直る流れを作ることも目的の一つです。このフォークの日本語化についての話は、[macole/NodeGX](https://github.com/macole/NodeGX) で扱います。
+
+製品説明の正本は英語です。下の英文は、その正本を一字一句そのまま引用しています。意味は、上の日本語と同じです。
 
 <!-- canon: What NodeGX is for -->
 Your AI coder can already build you a whole app. Every app has a backend behind it. That's the part that keeps the
@@ -11,132 +33,98 @@ showing it to you.
 NodeGX is a backend you can see and change. It comes with a back office. That's where you check orders, answer requests
 and change prices. It goes online free, on your own Cloudflare account.
 
-This repository is NodeGX itself: the backend NodeGX apps run on, `@nodegx/mcp`, the server your AI coder builds
-them with, the runtime, and the visual editor. It's a fork of [Noodl](https://noodl.net)
-(GPL-3.0), continued and extended by The Low Code Foundation after the original project
-stopped shipping.
+## 日本語で読む
 
-This is an **alpha**. Expect rough edges, and please [report what you find](https://github.com/The-Low-Code-Foundation/NodeGX/issues/new/choose) — a working feedback loop is one of the things this phase of the project exists to build.
+- [日本語ガイド](docs-ja/README.md) — 概要、構成、起動、画面、日本語化の範囲、はじめての使い方、MQTT、フォルダ構成
+- ドキュメントサイトの日本語版は `/ja/` です。このフォークの GitHub Pages では [https://macole.github.io/NodeGX/ja/](https://macole.github.io/NodeGX/ja/) になります。
+- 本家の英語ドキュメント: [https://the-low-code-foundation.github.io/NodeGX/](https://the-low-code-foundation.github.io/NodeGX/)
 
-## 日本語
+**[新しいエディタの紹介動画](https://youtu.be/fqmHH36ndc0)** — Richard による、変更点の案内です。
 
-このリポジトリは [The-Low-Code-Foundation/NodeGX](https://github.com/The-Low-Code-Foundation/NodeGX) のフォークで、日本の利用者向けにエディタとドキュメントを日本語化しています。
+## NodeGX を入れる
 
-- [日本語ガイド](docs-ja/README.md) — 概要、起動、画面、はじめての使い方、MQTT
-- ドキュメントサイトの日本語版は `/ja/` です。このフォークの GitHub Pages では `https://macole.github.io/NodeGX/ja/` になります。
+**[最新のリリースをダウンロード](https://github.com/The-Low-Code-Foundation/NodeGX/releases/latest)** し、使っている OS のファイルを選んでください。配布物は本家のリリースです。
 
-**[Watch a tour of the new editor](https://youtu.be/fqmHH36ndc0)** — a walkthrough of what's changed, from Richard.
+- **macOS**: 署名と公証済みです。Gatekeeper の警告は出ません。
+- **Windows**: まだコード署名がないため、初回起動で Windows SmartScreen が警告します。「Windows によって PC が保護されました」→「詳細情報」→「実行」。新しい未署名の発行元では想定どおりの表示で、時間とともに改善します。手順は [`INSTALLING-UNSIGNED-BUILDS.md`](dev-docs/guidelines/INSTALLING-UNSIGNED-BUILDS.md) にあります。
+- **Linux**: AppImage、`.deb`、`.rpm` です。署名はありません（Linux のデスクトップ配布では普通です）。AppImage が起動しないときは、下の [Linux の注意](#linux-の注意) を見てください。
 
-## Installing NodeGX
+バージョンを固定したダウンロードリンクは、リンク先が変わっても開けてしまうため、気づかないうちに古いものや別のものを指します。そのため、ここはリリース一覧を指しています。
 
-**[Download the latest release](https://github.com/The-Low-Code-Foundation/NodeGX/releases/latest)** — pick the artifact for your platform.
+### Linux の注意
 
-- **macOS**: signed and notarized — no Gatekeeper prompt.
-- **Windows**: not yet code-signed, so Windows SmartScreen will warn on first run ("Windows protected your PC" → More info → Run anyway). This is expected for a new, unsigned publisher and improves over time; see [`INSTALLING-UNSIGNED-BUILDS.md`](dev-docs/guidelines/INSTALLING-UNSIGNED-BUILDS.md).
-- **Linux**: AppImage, `.deb` and `.rpm`, unsigned (normal for Linux desktop distribution). See
-  [below](#linux-notes) if the AppImage does not start.
+Linux 向けには 3 種類あります。**AppImage**（インストール不要でどこでも動く）、**`.deb`**（Debian、Ubuntu、Mint）、**`.rpm`**（Fedora、RHEL、openSUSE）です。AppImage は、実行する前に実行権限を付けます。`chmod +x NodeGX-*.AppImage`
 
-Version-pinned download links go stale silently — they keep resolving, just to the
-wrong thing — so this points at the release list instead, which cannot.
+**FUSE.** AppImage は自分自身をマウントします。古い AppImage ランタイムは **FUSE 2** を必要とし、いまのディストリビューションはそれを同梱していません。起動時に `dlopen(): error loading libfuse.so.2` と出るのがその症状です。NodeGX は **静的な AppImage ランタイム** でビルドしており、FUSE は不要なので、通常は起きません。古いビルドで起きた場合は、`./NodeGX-*.AppImage --appimage-extract-and-run` で回避できます。
 
-### Linux notes
+**Wayland.** Xwayland のない Wayland セッションには `$DISPLAY` がなく、Chromium の既定のバックエンドは X11 です。以前は、起動時に *"Unable to open X display"* で終了し、ターミナルから起動したときだけ見えました。NodeGX はその場合に `--ozone-platform-hint=auto` を自動で付けるので、コンポジタがあれば Wayland、なければ X11 を選びます。X11 または Xwayland のセッションでは、これまでと変わりません。
 
-Three artifacts are published for Linux: the **AppImage** (runs anywhere, no install), the
-**`.deb`** (Debian, Ubuntu, Mint) and the **`.rpm`** (Fedora, RHEL, openSUSE). Mark the AppImage
-executable before running it — `chmod +x NodeGX-*.AppImage`.
+**サンドボックス.** NodeGX は **Chromium のサンドボックスを有効** にして動きます。以前の AppImage ビルドは、`.desktop` に `--no-sandbox` を付けていました。それは古い AppImage ランタイムの既定で、意図した選択ではありません。いまのランタイムは付けません。古いカーネルや厳しい AppArmor プロファイルで起動しないときは、`--no-sandbox` で動くかどうかで、原因がサンドボックスかを切り分けられます。原因がサンドボックスなら、外したままにせず [Issue を開いて](https://github.com/The-Low-Code-Foundation/NodeGX/issues/new/choose) ください。
 
-**FUSE.** AppImages mount themselves, and older AppImage runtimes need **FUSE 2**, which current
-distributions no longer ship — the symptom is a `dlopen(): error loading libfuse.so.2` on launch.
-NodeGX builds against the **static AppImage runtime**, which needs no FUSE at all, so this should
-not arise. If you hit it on an older build, `./NodeGX-*.AppImage --appimage-extract-and-run` is
-the workaround.
+## ドキュメント
 
-**Wayland.** On a Wayland session with no Xwayland there is no `$DISPLAY`, and Chromium's default
-backend is X11 — which used to make the app exit at startup with *"Unable to open X display"*,
-visible only if you launched it from a terminal. NodeGX now asks for
-`--ozone-platform-hint=auto` automatically in exactly that case, so it picks Wayland when a
-compositor is there and X11 otherwise. Nothing changes on an X11 or Xwayland session.
+**[ドキュメントサイト](https://macole.github.io/NodeGX/ja/)** — このフォークの日本語版です。概念、はじめ方、ライブラリの各ノードの参照ページがあります。
 
-**The sandbox.** NodeGX runs with **Chromium's sandbox enabled**. Earlier AppImage builds shipped
-a `.desktop` entry carrying `--no-sandbox`, which was a default of the old AppImage runtime rather
-than a choice — the current runtime does not add it. If the app will not start on an old kernel or
-under a restrictive AppArmor profile, running with `--no-sandbox` will tell you whether the
-sandbox is the cause; please [open an issue](https://github.com/The-Low-Code-Foundation/NodeGX/issues/new/choose)
-if it is, rather than leaving it off.
+**[本家のドキュメントサイト](https://the-low-code-foundation.github.io/NodeGX/)** — 英語の正本です。
 
-## Documentation
+**[変更履歴](https://nodegx.io/changelog/)** — 各リリースの変更を、新しい順に並べています（[ソース](CHANGELOG.md)）。
 
-**[Docs site](https://the-low-code-foundation.github.io/NodeGX/)** — concepts, a
-getting-started tutorial, and a generated reference page for every node in the library.
+**[ロードマップ](CHANGELOG-COMMUNITY.md)** — 復活以降の経緯と、これからやることです。
 
-**[Changelog](https://nodegx.io/changelog/)** — every release, newest first, with what changed in each
-([source](CHANGELOG.md)).
+## コミュニティ
 
-**[Roadmap](CHANGELOG-COMMUNITY.md)** — the story of the revival so far, and what's next.
+質問、感想、一般的な議論は **[Discord](https://discord.gg/dZw4w5pKf9)** です。不具合と機能の要望は、追跡されて振り分けられる唯一の場所なので、[Issue を開いて](https://github.com/The-Low-Code-Foundation/NodeGX/issues/new/choose) ください。
 
-## Community
+## バックエンド
 
-Questions, feedback, and general discussion happen on
-**[Discord](https://discord.gg/dZw4w5pKf9)**. For bugs and feature requests, please
-[open an issue](https://github.com/The-Low-Code-Foundation/NodeGX/issues/new/choose)
-instead — it's the only channel that becomes a tracked, triaged queue.
+NodeGX は、自前のバックエンド（`nodegx-backend`）を同梱しています。別に用意する外部サービスではなく、単独で動く Node のサービスです。アプリに次を渡します。
 
-## The backend
+- **クラウド関数** — プロジェクト内のコンポーネントです。ノードと線で書き、ほかの NodeGX と同じ作り方です。サーバー側で動き、一度に 1 つのリクエストに答えます。
+- **ワークフロー** — 分岐、再試行、待機、変換などの手順です。Webhook、スケジュール、レコードの変更で始まり、作業のためにクラウド関数を呼べます。
 
-NodeGX ships its own backend (`nodegx-backend`) — a standalone Node service, not a
-third-party dependency you have to provision separately. It gives your app:
+要するに、ワークフローが段取りをし、クラウド関数が計算し、必要なときにワークフローがクラウド関数を呼びます。データの保存、認証、ファイルの保存は組み込みです。始めるために、別に立てるものはありません。
 
-- **Cloud functions** — a component in your project (nodes and wires, same authoring
-  model as the rest of NodeGX) that runs server-side and answers one request at a time.
-- **Workflows** — a step-based process (branch, retry, wait, transform…) that a webhook,
-  a schedule, or a record change can trigger, and that can itself call your cloud
-  functions to do the work.
-
-In short: a workflow orchestrates, a cloud function computes, and a workflow calls
-cloud functions when it needs one done. Data storage, auth, and file storage are built
-in — nothing to stand up separately to get started.
-
-## Building from source
+## ソースからビルドする
 
 ```bash
-# Install all dependencies
+# 依存関係をすべて入れる
 npm install
 
-# Start the editor and build a production version of the cloud and React runtimes
-# (useful when running NodeGX from source but deploying to production)
+# エディタを起動し、クラウドと React のランタイムを本番用にビルドする
+# （ソースから NodeGX を動かしつつ、本番へデプロイするときに使う）
 npm start
 
-# Start the editor and watch the filesystem for runtime changes — development
-# builds, not meant for production (larger, with source maps)
+# エディタを起動し、ランタイムの変更を監視する
+# 開発用のビルドで、本番向けではない（大きく、ソースマップ付き）
 npm run dev
 
-# Run the editor's test suite
+# エディタのテストを実行する
 npm run test:editor
 ```
 
-## Contributing
+このリポジトリで開発用に起動する手順は、[日本語ガイドの起動と確認](docs-ja/03-起動と確認.md) にもあります。
 
-We welcome contributions! To contribute:
+## 貢献
 
-1. **Fork the repository** and create your feature branch (`git checkout -b feature/my-feature`).
-2. **Make your changes** and follow the existing code style.
-3. **Test your changes** locally.
-4. **Commit your changes** (`git commit -am 'Add new feature'`).
-5. **Push to your branch** (`git push origin feature/my-feature`).
-6. **Open a pull request** describing your changes.
+貢献を歓迎します。手順は次のとおりです。
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details, or ask on
-[Discord](https://discord.gg/dZw4w5pKf9) if you have questions.
+1. **リポジトリをフォーク** し、機能用のブランチを作る（`git checkout -b feature/my-feature`）。
+2. **変更する。** 既存のコードの書き方に合わせる。
+3. **手元でテストする。**
+4. **コミットする**（`git commit -am 'Add new feature'`）。
+5. **ブランチをプッシュする**（`git push origin feature/my-feature`）。
+6. **プルリクエストを開き**、変更内容を書く。
 
-## Licenses
+詳細は [CONTRIBUTING.md](CONTRIBUTING.md) にあります。質問は [Discord](https://discord.gg/dZw4w5pKf9) でもできます。本家へ出す変更は、本家のリポジトリへ向けてください。
 
-This repository contains two different licenses for different parts of the platform:
+## ライセンス
 
-- Components related to the **editor** (used to build NodeGX projects) are **GPL-3.0**.
-- Components related to the **end applications** (what NodeGX deploys) are **MIT** — so
-  you can make project-specific runtime changes without having to redistribute them.
+このリポジトリには、部分ごとに 2 種類のライセンスがあります。
 
-Packages licensed under MIT:
+- **エディタ** に関する部分（NodeGX のプロジェクトを作る道具）は **GPL-3.0** です。
+- **完成したアプリ** に関する部分（NodeGX がデプロイするもの）は **MIT** です。プロジェクト固有のランタイム変更を、再配布せずに行えます。
+
+MIT のパッケージ:
 
 - `noodl-runtime`
 - `noodl-viewer-cloud`
@@ -144,4 +132,8 @@ Packages licensed under MIT:
 - `nodegx-backend`
 - `nodegx-backend-contract`
 
-Each carries its own `LICENSE` file. The rest of the repository is GPL-3.0.
+それぞれに `LICENSE` ファイルがあります。リポジトリの残りは GPL-3.0 です。
+
+## 本家への追従
+
+本家は [The-Low-Code-Foundation/NodeGX](https://github.com/The-Low-Code-Foundation/NodeGX) です。英語の README 原文は [README.en.md](README.en.md) に、本家からそのまま置いています。取り込みの手順は [docs-ja/09-本家への追従.md](docs-ja/09-本家への追従.md) にあります。

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AppIdentity } from '@noodl/runtime/src/config/types';
 
+import { t } from '@noodl-core-ui/i18n';
 import { PropertyPanelTextInput } from '@noodl-core-ui/components/property-panel/PropertyPanelTextInput';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { PanelRow } from '@noodl-core-ui/components/sidebar/PanelRow';
@@ -69,7 +70,7 @@ export function IdentitySection({ identity, onChange, browserTitle, onBrowserTit
             setLocalDescription(e.target.value);
             onChange({ description: e.target.value });
           }}
-          placeholder="Describe your app..."
+          placeholder={t('Describe your app...')}
           rows={3}
         />
       </PanelRow>

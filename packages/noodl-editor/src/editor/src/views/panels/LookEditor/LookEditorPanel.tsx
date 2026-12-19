@@ -31,6 +31,7 @@ import { ProjectModel } from '@noodl-models/projectmodel';
 import { SidebarModel } from '@noodl-models/sidebar';
 
 import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
+import { t } from '@noodl-core-ui/i18n';
 
 import { VisualStates } from '../propertyeditor/components/VisualStates';
 import { Ports } from '../propertyeditor/DataTypes/Ports';
@@ -104,16 +105,21 @@ export function LookEditorPanel({ typename, name }: LookEditorPanelProps) {
   }, [typename, name]);
 
   const wearers = ProjectModel.instance?.variantWearerCounts(typename)[name] ?? 0;
-  const wornBy = wearers === 0 ? 'worn by nothing yet' : wearers === 1 ? 'worn by 1 node' : `worn by ${wearers} nodes`;
+  const wornBy =
+    wearers === 0
+      ? t('worn by nothing yet')
+      : wearers === 1
+        ? t('worn by 1 node')
+        : t('worn by {count} nodes', { count: wearers });
   const hasStates = Boolean(proxy && proxy.model.type && proxy.model.type.visualStates !== undefined);
 
   const close = () => SidebarModel.instance.hidePanels();
 
   return (
-    <BasePanel title="Look" hasContentScroll>
+    <BasePanel title={t('Look')} hasContentScroll>
       <div className={css['Header']} data-test="look-editor-header" data-look-name={name} data-look-typename={typename}>
         <div className={css['Title']}>
-          Editing the Look <strong>{name}</strong>
+          {t('Editing the Look')} <strong>{name}</strong>
           <span className={css['Meta']}>
             {' '}
             · {displayTypeName(typename)} · {wornBy}
@@ -124,25 +130,28 @@ export function LookEditorPanel({ typename, name }: LookEditorPanelProps) {
             type="button"
             className={css['Action']}
             data-test="look-editor-show-in-styles"
-            title="Show this Look in the Styles panel"
+            title={t('Show this Look in the Styles panel')}
             onClick={() => revealStyle({ kind: 'look', name, typename })}
           >
-            Show in Styles
+            {t('Show in Styles')}
           </button>
           <button type="button" className={`${css['Action']} ${css['Primary']}`} data-test="look-editor-done" onClick={close}>
-            Done
+            {t('Done')}
           </button>
         </div>
         {wearers > 0 && (
           <div className={css['Note']}>
-            Every change here reaches {wearers === 1 ? 'the node wearing it' : `all ${wearers} nodes wearing it`}. ⌘Z
-            undoes one field at a time.
+            {wearers === 1
+              ? t('Every change here reaches the node wearing it. ⌘Z undoes one field at a time.')
+              : t('Every change here reaches all {count} nodes wearing it. ⌘Z undoes one field at a time.', {
+                  count: wearers
+                })}
           </div>
         )}
       </div>
 
       {gone ? (
-        <div className={css['Gone']}>This Look is no longer in the project.</div>
+        <div className={css['Gone']}>{t('This Look is no longer in the project.')}</div>
       ) : (
         // The property editor's shell, so `Ports` draws as it does on a node, in its edit-mode tint.
         <div className="sidebar-panel property-editor-shell">
