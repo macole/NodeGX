@@ -46,13 +46,20 @@ async function copyFilesMatchingRegex(
 const sourceFolder = path.join(__dirname, '..', 'packages/noodl-editor/dist');
 const destinationFolder = path.join(__dirname, '..', 'publish');
 const regexList: RegExp[] = [
-  /* Windows */
-  /.*Setup.*\.exe$/,
-  /.*Setup.*\.blockmap$/,
+  /* Windows — artifactName is NodeGX-<version>-win-<arch>.exe, not *Setup*.exe */
+  /NodeGX-.*-win-.*\.exe$/,
+  /NodeGX-.*-win-.*\.exe\.blockmap$/,
 
   /* MacOS */
-  /.*\.dmg$/,
-  /.*\.blockmap$/
+  /NodeGX-.*-mac-.*\.dmg$/,
+  /NodeGX-.*-mac-.*\.dmg\.blockmap$/,
+  /NodeGX-.*-mac-.*\.zip$/,
+  /NodeGX-.*-mac-.*\.zip\.blockmap$/,
+
+  /* Linux */
+  /NodeGX-.*\.AppImage$/,
+  /NodeGX-.*\.deb$/,
+  /NodeGX-.*\.rpm$/
 ];
 
 fs.mkdirSync(destinationFolder, { recursive: true });
