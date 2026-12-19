@@ -1,0 +1,169 @@
+---
+title: "Now"
+---
+現在の日時を、Date、ミリ秒のタイムスタンプ、ISO 文字列として出します。要求のたびに読み直します。
+
+Now reads the wall clock when the node is created and again on every Read, and publishes the same instant in three shapes: a Date for the other date nodes, a millisecond timestamp for arithmetic and storage, and an ISO-8601 UTC string for a JSON body. The outputs hold the instant of the last Read — they are not a live clock, so a graph that wants a ticking value pairs this with a Timer. It reads Date.now(), which is the same clock in the browser, on the SSR server and in a cloud function.
+
+## いつ使うか {#when-to-use-it}
+
+Stamping when something happened, comparing a stored date against the present, or computing a deadline together with Date Add. In a cloud function it is the server's clock, which is the one you want for anything a client should not be able to lie about.
+
+## 概要 {#at-a-glance}
+
+| | |
+|---|---|
+| 分類 | Utilities |
+| 型の名前 | `net.noodl.Now` |
+| 動く場所 | browser, cloud |
+| SSR との相性 | safe |
+| 提供元 | `noodl-runtime` |
+| 振る舞いの仕様 | version 1 ([内部の仕様](#under-the-hood)) |
+
+## 入力 {#inputs}
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `read` | Signal | — | Re-reads the clock. The outputs hold the instant of the last Read, not a live value |
+
+### 各入力の動き {#what-each-input-does}
+
+**Read** (`read`)
+
+- always: the clock is read, and Date, Timestamp and ISO String all say that moment → Done
+
+## 出力 {#outputs}
+
+### 値 {#values}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `date` | Date | — | The instant of the last Read, for the other date nodes |
+| `iso` | String | — | The same instant as an ISO-8601 string in UTC — the shape to put in a JSON body |
+| `timestamp` | Number | — | The same instant as milliseconds since 1 January 1970 UTC |
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `completed` | Signal | — | Fires after every invocation. This node has no other outcome — no Unchanged and no Failure — so it always fires together with Done, and wiring either one does the same thing. It is here on every action so that reaching for it is never a per-node decision |
+| `done` | Signal | — | Fires once the outputs hold the freshly-read instant |
+
+## よくある組み方 {#patterns}
+
+- Request receive → Now Read, then Date → Date Compare: 'is this due date in the past', answered on the server's clock.
+- Now Date → Date Add (+30 days) → Date To String: a deadline, rendered.
+
+## 注意 {#watch-out-for}
+
+- Expecting the outputs to advance on their own. They hold the last Read; wire a Timer if you want them to tick.
+
+## 例 {#examples}
+
+**Is this due date in the past?**
+
+Bubble writes this as `Date1 is after Current date & time`, and the literal translation is the thing that goes wrong. Date Compare answers before, after and same together, as booleans and as signals, so you do not need three nodes or an Expression — but Granularity decides whether the answer means anything. Left at Millisecond a due date is essentially never `Same` as now, so an invoice due today reports as overdue the moment the clock passes midnight-plus-one-millisecond. Set Granularity to Day and the three answers become the three a person means: `Before` is overdue, `Same` is due today, `After` is still to come. Now is not a live clock — it reads the wall clock when it is created and again on every `Read`, so a card rendered at 23:59 and left open keeps yesterday's answer until something re-reads it. Truncation to the chosen granularity happens in the host's local zone, which on a server is whatever the container's zone is; if 'today' must mean the user's today, compare on values you have already normalised. The due date arrives as a `date` — a Date Compare fed an ISO string that will not parse fires `failure` rather than silently answering `After`, which is the outcome worth wiring when the date comes from a record someone else filled in. Here it goes to a Log at warning level, because a row that silently renders as 'Upcoming' because its date was a malformed string is the kind of bug nobody reports.
+
+**How many days are left on this trial?**
+
+Bubble's `<-range->` gives a range whose duration you then read; here the duration is the whole question, and Date Difference answers it directly as To minus From. Two things about that subtraction decide whether the banner is right. It is SIGNED — an expired trial reports a negative number, and that is the useful behaviour, because Absolute would turn 'three days overdue' into 'three days left'. And for fixed units it is NOT rounded: a trial with 36 hours to run reports 1.5 days, so a banner wired straight to Difference says '1.5 days left'. That is why the Expression is here rather than as an afterthought — `Math.max(0, Math.ceil(d))` rounds up (a trial with any part of a day left has a day left, which is what a person counting means), and clamps the expired case to zero so the banner never counts downward past the end. Date Add supplies the end date from the signup date, and its clamping rule matters if you ever change Unit to Months: 31 January plus one month is 28 February, not 2 March. The end date is rendered through Date To String rather than pasted in as a number, because Difference is a number and a date is not.
+
+**Group these records by month**
+
+Bubble spells this `Date1 rounded down to month`, and it is really two different questions wearing one phrase. If you want a KEY to group by, that is Date To String — and it must be Date To String rather than Date Parts, because of a difference this example exists to show: Date Parts gives Month as a NUMBER 1-12, so `{year}-{month}` through String Format renders September as `2026-9`, which sorts after `2026-10` as text and quietly scrambles a grouped list. Date To String's `{month}` token is the zero-padded one, so the same key comes out `2026-09` and sorts correctly. The unpadded tokens there are `{m}` and `{d}`; the padded ones are `{month}` and `{date}`. If instead you want to COMPARE two dates rounded down — Bubble's `equals rounded down to month` — do not round at all: Date Compare's Granularity does the truncation internally, so setting it to Month answers 'same month' directly and there is no intermediate value to get wrong. Date Parts is still the right node when you want the fields themselves, and this shows that too: Day Name and ISO Week come off it, and ISO Week is genuinely ISO-8601, so 1 January 2027 is week 53 of 2026 rather than week 1 of 2027. Every field here is read in the host's local zone — on a server, whatever the container's TZ says — so when the zone is part of the answer, format through Date To String's Timezone input instead. The month key is published because grouping happens in the parent: the row can compute its own bucket, but only the list above it can put rows into buckets.
+
+**Dates a person would read, without a Function node**
+
+One instant from Now, rendered three ways by three Date To String nodes — no JavaScript anywhere. The headline uses the weekday and the full month name ({dayName}, {d} {monthName} {year} → "Thursday, 10 September 2026"); the time uses the 12-hour clock and a meridiem ({h12}:{minutes} {ampm} → "3:05 pm"); the third is the same headline with Locale set to fr-FR, which translates the month and day NAMES and nothing else. Tokens are the whole vocabulary: {d} {m} {h} {min} {s} are the unpadded numbers, {date} {month} {hours} {minutes} {seconds} the padded ones, and anything the node does not recognise is copied through unchanged — which is why a moment/date-fns pattern like HH:mm:ss renders as the literal text HH:mm:ss rather than a time.
+
+## 関連するノード {#related-nodes}
+
+[Date Add](./net-noodl-date-add.md), [Date Compare](./net-noodl-date-compare.md), [Date To String](./date-to-string.md)
+
+## Code export
+
+Exports to React. A project that uses it exports this node as React code.
+
+[How export works](../../how-export-works.md) shows what an export writes, with a worked example.
+
+## 内部の仕様 {#under-the-hood}
+
+This node's behaviour is written down as an executable spec in `@nodegx/node-spec`, version 1. The spec is the reference the conformance tests grade the runtime against. 各規則は、読み取ったランタイムの行を示します。仕様の全文はこのページの末尾です。
+
+### What it depends on outside the node
+
+- time: timers, delays and the frame clock (`clock`)
+
+### Starting state
+
+```json
+{
+  "now": 0
+}
+```
+
+### How actions report back
+
+Each time Read is triggered, the node reports exactly one of **Done**.
+
+## 仕様の全文 {#spec-source}
+
+文書を生成したときの仕様のソースです。取り込む補助は `packages/nodegx-node-spec/src` にあります。
+
+```ts title="packages/nodegx-node-spec/src/nodes/now.ts"
+/**
+ * Now (`net.noodl.Now`) — read from `packages/noodl-runtime/src/nodes/std-library/date/now.ts` on
+ * 2026-10-01 (NSP-013).
+ *
+ * R3 (a): the runtime wins by default. Every rule below cites the line it was read from.
+ *
+ * THE RULE, before the citations: the node holds ONE instant — the clock as read at creation
+ * (:45-47, so the outputs are never empty) and again on every `Read` (:98-107), which reports
+ * `done` and nothing else (:84-85: reading a clock cannot fail and two Reads in one millisecond
+ * still re-read). The clock is `Date.now()` (:99 — not the frame clock, :8-19), which under a
+ * world is the WORLD'S clock (world.ts CLOCK): a node created at time 0 shows the epoch, and a
+ * Read after `advance(ms)` shows `ms`. Three shapes of the same instant: a `Date`, epoch
+ * milliseconds, an ISO-8601 string in UTC (:60-82).
+ */
+
+import { defineNode } from '../spec';
+
+export const Now = defineNode({
+  type: 'net.noodl.Now',
+  version: 1,
+  source: 'packages/noodl-runtime/src/nodes/std-library/date/now.ts',
+  needs: ['clock'],
+
+  // :45-47 initialize — `new Date(Date.now())`
+  state: { now: 0 },
+  init: (w) => ({ now: w.now() }),
+  // :48-50
+  inspect: (s) => new Date(s.now).toISOString(),
+  // :84-85 outcomeOutputs({ done })
+  outcomes: ['done'],
+
+  inputs: {
+    // :52-59
+    read: { type: 'signal', outcome: true, displayName: 'Read', group: 'Actions', description: 'Re-reads the clock. The outputs hold the instant of the last Read, not a live value' }
+  },
+
+  outputs: {
+    // :61-69
+    date: { type: 'date', from: (s) => new Date(s.now), displayName: 'Date', group: 'Values', description: 'The instant of the last Read, for the other date nodes' },
+    // :70-78
+    timestamp: { type: 'number', from: (s) => s.now, displayName: 'Timestamp', group: 'Values', description: 'The same instant as milliseconds since 1 January 1970 UTC' },
+    // :79-87
+    iso: { type: 'string', from: (s) => new Date(s.now).toISOString(), displayName: 'ISO String', group: 'Values', description: 'The same instant as an ISO-8601 string in UTC — the shape to put in a JSON body' }
+  }
+}).on({
+  // :98-107 `_read` — the clock, all three flagged, `done`
+  read: (_s, _i, w) => ({ says: 'always: the clock is read, and Date, Timestamp and ISO String all say that moment', set: { now: w.now() }, outcome: 'done' })
+});
+```
+
+
+:::info 生成ページ
+このページは `node-catalog-enriched.json`、`packages/nodegx-node-spec` のノード仕様、書き出し台帳から生成しています。手で直さず、`npm run docs:nodes` で作り直し、元を直してください。
+:::

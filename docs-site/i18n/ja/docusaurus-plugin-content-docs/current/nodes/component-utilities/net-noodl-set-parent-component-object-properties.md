@@ -1,0 +1,83 @@
+---
+title: "Set Parent Component Object Properties"
+---
+子から、囲んでいる親コンポーネントのオブジェクトへ、宣言した値を書きます。
+
+The child-side writer for a parent's instance state: values on the declared property inputs are committed to the nearest ancestor component instance's object when `store` fires, updating every reader of that object (the parent's Component Object, sibling children's Parent Component Object). `done` confirms, and `completed` follows on every invocation — including the failure path.
+
+## いつ使うか {#when-to-use-it}
+
+Child components that advance or edit their host's state — 'next step' controls, embedded editors. Keep writes coarse (one store per user action); each store fans out to all readers.
+
+## 概要 {#at-a-glance}
+
+| | |
+|---|---|
+| 分類 | Component Utilities |
+| 型の名前 | `net.noodl.SetParentComponentObjectProperties` |
+| 動く場所 | browser |
+| SSR との相性 | safe |
+| 提供元 | `noodl-viewer-react` |
+| 振る舞いの仕様 | まだ書かれていない |
+
+## 入力 {#inputs}
+
+### 値 {#values}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `properties` | Stringlist | — | Names of the values this node writes, each becoming an input to supply it |
+| `targetComponent` | Component | — | Which ancestor to write to; leave blank for the nearest one that has a Component Object |
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `store` | Signal | — | Writes every supplied property value into the component object |
+
+## 出力 {#outputs}
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `completed` | Signal | — | Fires after every invocation, whatever the outcome — wire this to carry on regardless. Failure still fires and still carries its reason, so this cannot hide an error |
+| `done` | Signal | — | Fires once every property has been written |
+
+### Failure outputs
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `error` | String | — | Which ancestor was looked for and why it was not found |
+| `failure` | Signal | — | Fires when no parent Component Object could be found, so nothing was written |
+
+## Dynamic ports
+
+_This node's port list changes at runtime (runtime-discovered); the tables above may be incomplete for a given instance._
+
+Property input ports follow the "properties" parameter.
+
+## 実行時のポート {#ports-at-runtime}
+
+Property inputs are generated from the per-instance `properties` list (runtime-discovered); resolution targets the nearest ancestor component instance.
+
+## 例 {#examples}
+
+**Wizard step state shared via Component Object**
+
+Component Object is per-component-instance shared state: every node in the same component instance — and, via the Parent variants, in its child components — reads and writes the same object without wires between them. The wizard holds `step` in its Component Object; the embedded controls component advances it with Set Parent Component Object Properties and reads it with Parent Component Object. Two wizard instances on one page would each have their own independent `step`, which is exactly what plain shared Objects would not give you.
+
+## 関連するノード {#related-nodes}
+
+[Parent Component Object](./net-noodl-parent-component-object.md), [Component Object](./net-noodl-component-object.md), [Set Component Object Properties](./net-noodl-set-component-object-properties.md)
+
+## Code export
+
+Exports to React. A project that uses it exports this node as React code.
+
+[How export works](../../how-export-works.md) shows what an export writes, with a worked example.
+
+
+:::info 生成ページ
+このページは `node-catalog-enriched.json`、`packages/nodegx-node-spec` のノード仕様、書き出し台帳から生成しています。手で直さず、`npm run docs:nodes` で作り直し、元を直してください。
+:::

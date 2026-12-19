@@ -349,6 +349,30 @@ function build() {
     }
   }
 
+  // Nested folders such as guides/nodes/v1/components repeat across kits.
+  // Docusaurus i18n keys a sidebar category by its label unless `key` is set,
+  // so two `nodes` folders would collide. Only colliding names get a key, so
+  // a leaf folder that holds one page stays a page rather than a category.
+  const nestedDirs = new Set();
+  for (const rel of files.keys()) {
+    if (!rel.startsWith('library/')) continue;
+    const parts = rel.split('/');
+    for (let i = 4; i < parts.length; i++) nestedDirs.add(parts.slice(0, i).join('/'));
+  }
+  const nameCount = new Map();
+  for (const dir of nestedDirs) {
+    const name = dir.split('/').pop();
+    nameCount.set(name, (nameCount.get(name) || 0) + 1);
+  }
+  for (const dir of nestedDirs) {
+    const name = dir.split('/').pop();
+    if (nameCount.get(name) < 2) continue;
+    files.set(
+      `${dir}/_category_.json`,
+      JSON.stringify({ label: name, key: dir.replace(/\//g, '-') }, null, 2) + '\n'
+    );
+  }
+
   return { files, entries, stats };
 }
 

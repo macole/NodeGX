@@ -18,6 +18,13 @@ stopped shipping.
 
 This is an **alpha**. Expect rough edges, and please [report what you find](https://github.com/The-Low-Code-Foundation/NodeGX/issues/new/choose) — a working feedback loop is one of the things this phase of the project exists to build.
 
+## 日本語
+
+このリポジトリは [The-Low-Code-Foundation/NodeGX](https://github.com/The-Low-Code-Foundation/NodeGX) のフォークで、日本の利用者向けにエディタとドキュメントを日本語化しています。
+
+- [日本語ガイド](docs-ja/README.md) — 概要、起動、画面、はじめての使い方、MQTT
+- ドキュメントサイトの日本語版は `/ja/` です。このフォークの GitHub Pages では `https://macole.github.io/NodeGX/ja/` になります。
+
 **[Watch a tour of the new editor](https://youtu.be/fqmHH36ndc0)** — a walkthrough of what's changed, from Richard.
 
 ## Installing NodeGX

@@ -1,0 +1,129 @@
+---
+title: "Form"
+---
+:::warning 廃止
+このノードは廃止されています。既存のプロジェクトが動き続けるためだけに残しています。新しい用途ではノードピッカーに出ません。
+:::
+
+ピッカーには出ない古い HTML フォームです。onSubmit を持ちます。Group を使い、動作は明示的につないでください。
+
+Form renders an HTML form element around its children and fires `onSubmit` on native submission (e.g. Enter in a field). It is hidden from the node picker; current graphs wire submission explicitly — button `onClick` / input `onEnter` into the action — inside a plain Group, keeping the trigger visible in the graph.
+
+## いつ使うか {#when-to-use-it}
+
+Do not use in new graphs — use Group with explicit click/enter wiring instead.
+
+## 概要 {#at-a-glance}
+
+| | |
+|---|---|
+| 分類 | Visual |
+| 型の名前 | `Form` |
+| 動く場所 | browser |
+| SSR との相性 | safe |
+| 提供元 | `noodl-viewer-react` |
+| 振る舞いの仕様 | まだ書かれていない |
+
+## 入力 {#inputs}
+
+### 値 {#values}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `alignX` | Enum (`left`, `center`, `right`) | — | Horizontal alignment of this element within the space its parent gives it |
+| `alignY` | Enum (`top`, `center`, `bottom`) | — | Vertical alignment of this element within the space its parent gives it |
+| `boxSizing` | Enum (`border-box`, `content-box`) | `border-box` | Whether Width and Height include this element's padding and border, or only its content |
+| `cssClassName` | String | `` | Extra CSS class names to put on this element, for styling from a stylesheet you supply |
+| `dataAttributes` | Stringlist | — | data-* names (data-testid) for tests and scripts to find this element by; each gets a value input |
+| `flexDirection` | Enum (`none`, `column`, `row`) | `column` | — |
+| `height` | Dimension | `100` | Height of the element; how the value is read depends on Size Mode |
+| `marginBottom` | Number | — | Space outside the element's bottom edge, between it and its neighbours |
+| `marginLeft` | Number | — | Space outside the element's left edge, between it and its neighbours |
+| `marginRight` | Number | — | Space outside the element's right edge, between it and its neighbours |
+| `marginTop` | Number | — | Space outside the element's top edge, between it and its neighbours |
+| `maxHeight` | Number | — | Largest height the element may grow to, taking priority over Height |
+| `maxWidth` | Number | — | Largest width the element may grow to, taking priority over Width |
+| `minHeight` | Number | — | Smallest height the element may shrink to, taking priority over Height |
+| `minWidth` | Number | — | Smallest width the element may shrink to, taking priority over Width |
+| `mixBlendMode` | Enum (`normal`, `multiply`, `screen`, `overlay`, `darken`, `lighten`, `color-dodge`, `color-burn`, `hard-light`, `soft-light`, `difference`, `exclusion`, `hue`, `saturation`, `color`, `luminosity`) | `normal` | How this element's colours blend with whatever is painted behind it |
+| `mounted` | Boolean | `true` | Removes the element from the page entirely when false, unlike Visible which leaves its space behind. Wired, it counts as true until the first value arrives, so set it to false here to start hidden (a lock, a private screen) |
+| `opacity` | Number | `1` | How opaque this element is, from 0 for invisible to 1 for solid |
+| `paddingBottom` | Number | `0` | Space inside the element's bottom edge, between it and its content |
+| `paddingLeft` | Number | `0` | Space inside the element's left edge, between it and its content |
+| `paddingRight` | Number | `0` | Space inside the element's right edge, between it and its content |
+| `paddingTop` | Number | `0` | Space inside the element's top edge, between it and its content |
+| `position` | Enum (`relative`, `absolute`, `sticky`, `fixed`) | `relative` | How the element is placed: In Layout follows its siblings, Absolute ignores them, Sticky pins to the parent edge on overflow, Fixed stays put and takes no space |
+| `scrollIntoViewAlign` | Enum (`nearest`, `start`, `center`, `end`) | `nearest` | Where Scroll Into View leaves the element: Nearest edge moves only as far as needed |
+| `sizeMode` | Enum (`explicit`, `contentWidth`, `contentHeight`, `contentSize`) | `contentSize` | Whether Width and Height are used as given, or the element sizes itself to fit its contents |
+| `styleCss` | String | `/* background-color: red; */` | Raw CSS declarations applied to this element, overriding the styling ports above |
+| `transformOriginX` | Number | `50` | Horizontal point the element rotates and scales around, as a fraction of its width |
+| `transformOriginY` | Number | `50` | Vertical point the element rotates and scales around, as a fraction of its height |
+| `transformRotation` | Number | `0` | Rotates the element clockwise in degrees, without affecting the layout |
+| `transformScale` | Number | `1` | Scales the element about its transform origin; 1 leaves it unscaled |
+| `transformX` | Number | `0` | Moves the element right after layout, without moving its siblings |
+| `transformY` | Number | `0` | Moves the element down after layout, without moving its siblings |
+| `variant` | String | — | Name of a saved variant of this node type to apply, replacing the styling set here |
+| `visible` | Boolean | `true` | Hides the element while keeping the space it occupies in the layout |
+| `width` | Dimension | `100` | Width of the element; how the value is read depends on Size Mode |
+| `zIndex` | Number | — | Paint order among overlapping siblings; higher numbers paint on top |
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `scrollIntoView` | Signal | — | Scrolls the page, or the scrolling Group holding this element, until the element can be seen |
+
+## 出力 {#outputs}
+
+### 値 {#values}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `boundingHeight` | Number | — | Height this element actually ended up with after layout, in pixels |
+| `boundingWidth` | Number | — | Width this element actually ended up with after layout, in pixels |
+| `childIndex` | Number | — | This element's position among its parent's children, counting from 0 |
+| `childrenCount` | Number | — | How many child elements are currently mounted inside this one |
+| `screenPositionX` | Number | — | Distance in pixels from the left edge of the window to this element's left edge |
+| `screenPositionY` | Number | — | Distance in pixels from the top edge of the window to this element's top edge |
+| `this` | Reference | — | A reference to this node itself, for ports that take a node rather than a value |
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `didMount` | Signal | — | Fires once this element has been added to the page and can be measured |
+| `onSubmit` | Signal | — | — |
+| `willUnmount` | Signal | — | Fires just before this element is removed from the page, while it still exists |
+
+## Dynamic ports
+
+_This node's port list changes at runtime (declared-port-groups); the tables above may be incomplete for a given instance._
+
+Declares conditional/expandable port groups whose visibility depends on parameter values (see declaredPortGroups).
+
+| 条件 | 出る入力 | 出る出力 |
+|---|---|---|
+| sizeMode = explicit OR sizeMode = contentHeight | `width` | — |
+| sizeMode = explicit OR sizeMode = contentWidth | `height` | — |
+| — | — | — |
+
+## 実行時のポート {#ports-at-runtime}
+
+Declared-port-groups: size-mode-dependent layout ports, as on other visual containers.
+
+## 関連するノード {#related-nodes}
+
+[Group](./group.md), [Text Input](./net-noodl-controls-textinput.md), [Button](./net-noodl-controls-button.md)
+
+## Code export
+
+Does not export to React yet. A project that uses it exports with this node named in the export report.
+
+Why: deliberately out of scope — the type is deprecated in the catalog, so nobody building today is offered one. A project that still holds one exports it as a named deferral, which is the right answer for a node its own editor has retired.
+
+[How export works](../../how-export-works.md) shows what an export writes, with a worked example.
+
+
+:::info 生成ページ
+このページは `node-catalog-enriched.json`、`packages/nodegx-node-spec` のノード仕様、書き出し台帳から生成しています。手で直さず、`npm run docs:nodes` で作り直し、元を直してください。
+:::

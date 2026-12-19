@@ -1,0 +1,96 @@
+---
+title: "State History"
+---
+ストアの状態を、件数を限って履歴に残します。元に戻す、やり直す、たどることができ、完全には戻せないことも報告します。
+
+Watches a store and records an entry per commit, keeping `entries[currentIndex]` always equal to live state. History is bounded by `maxHistory` (default 50): the oldest entry is dropped first, never the current one, and lowering the bound while you are mid-travel drops the redo tail instead. A new write truncates the redo stack, as undo/redo everywhere does. An undo is an ordinary store commit — every other subscriber sees it as a normal change, not a special replay — so nothing in the graph needs to know time travel exists. Where it is honest rather than magical: values that can only be captured by reference (Models, Collections, functions, cyclic objects) are *not* deep-copied, so undoing does not restore their internal state. `fullyRestorable` and `byReferenceKeys` say exactly which keys those are, rather than letting the feature quietly under-deliver. Coalescing (`coalesceMs`, off by default) folds rapid same-key writes into one entry so undo steps match user intent instead of keystrokes — and never folds into the entry a navigation just landed on, which would destroy the state you had just undone to.
+
+## いつ使うか {#when-to-use-it}
+
+Undo/redo over shared state — a form, an editor, a builder, a drawing surface — and stepping back through state while debugging. Place one per store you want tracked; wire the Undo / Redo node to the buttons. For a single named checkpoint rather than a moving history, use State Snapshot. Check `fullyRestorable` before advertising undo over state that holds Collections or Models.
+
+## 概要 {#at-a-glance}
+
+| | |
+|---|---|
+| 分類 | Data |
+| 型の名前 | `net.noodl.StateHistory` |
+| 動く場所 | browser |
+| SSR との相性 | safe |
+| 提供元 | `noodl-runtime` |
+| 振る舞いの仕様 | まだ書かれていない |
+
+## 入力 {#inputs}
+
+### 値 {#values}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `coalesceMs` | Number | `0` | Window in milliseconds within which successive changes to the same keys fold into one undo step; 0 records every change separately |
+| `enabled` | Boolean | `true` | Turning this off pauses recording and keeps the entries already collected |
+| `maxHistory` | Number | `50` | How many entries to keep before the oldest is dropped, never below two and never dropping the current one |
+| `storeName` | String | `app` | Names the global store to record; one tracker per store is enough, and two on the same store share one history |
+| `trackKeys` | String | — | Comma-separated keys to record; leave blank to record the whole store, and note that changing this clears the history |
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `clearHistory` | Signal | — | Throws the history away and starts again from the live state |
+
+## 出力 {#outputs}
+
+### 値 {#values}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `byReferenceKeys` | String | — | Comma-separated keys an undo cannot fully restore because they hold live objects rather than data |
+| `canRedo` | Boolean | — | True when an undo has been made and there is a later entry to step forward to |
+| `canUndo` | Boolean | — | True when there is an earlier entry to step back to |
+| `currentIndex` | Number | — | Where in the history the store is sitting; -1 when nothing is being tracked |
+| `fullyRestorable` | Boolean | — | False when some entry holds a Collection, a Model or a function, which a snapshot can only keep by reference |
+| `history` | Array | — | One entry per recorded change, each with its index, timestamp, description and changed keys, but not its state |
+| `historySize` | Number | — | How many entries the history holds, including the baseline it started from |
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `completed` | Signal | — | Fires after every invocation, whatever the outcome — wire this to carry on regardless. Failure still fires and still carries its reason, so this cannot hide an error |
+| `done` | Signal | — | Fires once the history has been thrown away and re-baselined from the live state |
+| `historyChanged` | Signal | — | Fires whenever an entry is added, the position moves, or the history is cleared |
+| `unchanged` | Signal | — | Fires when there was nothing to throw away, because the history was already just its baseline |
+
+## よくある組み方 {#patterns}
+
+- `canUndo`/`canRedo` → the buttons' enabled state, so the affordance matches reality.
+- `coalesceMs` around 300–500 for text input, so an undo removes a word rather than a letter.
+- `history` → a Repeater for a visible timeline, with `currentIndex` marking where you are.
+- Surface `byReferenceKeys` in a developer-facing view when the store holds Collections, instead of discovering the limit through a confusing undo.
+
+## 注意 {#watch-out-for}
+
+- Leaving `maxHistory` unbounded-by-intent in a long-running app: every entry is retained state.
+- Assuming undo restores everything. A key listed in `byReferenceKeys` shares its object with the entry, so its internal state was never copied.
+- Tracking the whole store when only a form's keys need undoing — unrelated writes then become undo steps the user did not make.
+
+## 例 {#examples}
+
+**Shared state: one store read by two unrelated components**
+
+Two components that are not parent and child, sharing state through a named store instead of prop drilling or a Send/Receive Event pair. Sign In writes `user` with Set Global Store; Header declares the same store by name and reads `user` from it — no wiring runs between the two components, because naming the store is what connects them. Header subscribes to just the `user` key, so a write to any other key does not wake it, and puts the value into its greeting through a String Format whose `{user}` tag is the input the wire lands on. The store persists under its storage key, so the greeting survives a reload.
+
+## 関連するノード {#related-nodes}
+
+[Undo / Redo](./net-noodl-state-history-undo.md), [State Snapshot](./net-noodl-state-snapshot.md), [Global Store](./net-noodl-global-store.md), [Optimistic Update](./net-noodl-optimistic-update.md)
+
+## Code export
+
+Exports to React. A project that uses it exports this node as React code.
+
+[How export works](../../how-export-works.md) shows what an export writes, with a worked example.
+
+
+:::info 生成ページ
+このページは `node-catalog-enriched.json`、`packages/nodegx-node-spec` のノード仕様、書き出し台帳から生成しています。手で直さず、`npm run docs:nodes` で作り直し、元を直してください。
+:::

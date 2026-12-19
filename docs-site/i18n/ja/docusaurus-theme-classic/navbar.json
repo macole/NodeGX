@@ -1,0 +1,30 @@
+{
+  "title": {
+    "message": "NodeGX ドキュメント",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "NodeGX",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Getting started": {
+    "message": "はじめに",
+    "description": "Navbar item with label Getting started"
+  },
+  "item.label.Concepts": {
+    "message": "概念",
+    "description": "Navbar item with label Concepts"
+  },
+  "item.label.Node reference": {
+    "message": "ノード参照",
+    "description": "Navbar item with label Node reference"
+  },
+  "item.label.Troubleshooting": {
+    "message": "困ったとき",
+    "description": "Navbar item with label Troubleshooting"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

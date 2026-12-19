@@ -1,0 +1,202 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Concepts": {
+    "message": "概念",
+    "description": "The label for category 'Concepts' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Node reference": {
+    "message": "ノード参照",
+    "description": "The label for category 'Node reference' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Animation": {
+    "message": "アニメーション",
+    "description": "The label for category 'Animation' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Cloud": {
+    "message": "クラウド",
+    "description": "The label for category 'Cloud' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Cloud Services": {
+    "message": "クラウドサービス",
+    "description": "The label for category 'Cloud Services' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Component Utilities": {
+    "message": "コンポーネント補助",
+    "description": "The label for category 'Component Utilities' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.CustomCode": {
+    "message": "カスタムコード",
+    "description": "The label for category 'CustomCode' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Data": {
+    "message": "データ",
+    "description": "The label for category 'Data' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Events": {
+    "message": "イベント",
+    "description": "The label for category 'Events' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Interpolation": {
+    "message": "補間",
+    "description": "The label for category 'Interpolation' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Javascript": {
+    "message": "JavaScript",
+    "description": "The label for category 'Javascript' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Logic": {
+    "message": "論理",
+    "description": "The label for category 'Logic' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Math": {
+    "message": "数学",
+    "description": "The label for category 'Math' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Navigation": {
+    "message": "ナビゲーション",
+    "description": "The label for category 'Navigation' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Sensors": {
+    "message": "センサ",
+    "description": "The label for category 'Sensors' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.String Manipulation": {
+    "message": "文字列",
+    "description": "The label for category 'String Manipulation' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Utilities": {
+    "message": "ユーティリティ",
+    "description": "The label for category 'Utilities' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Variables": {
+    "message": "変数",
+    "description": "The label for category 'Variables' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Visual": {
+    "message": "見た目",
+    "description": "The label for category 'Visual' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Library": {
+    "message": "ライブラリ",
+    "description": "The label for category 'Library' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Modules": {
+    "message": "モジュール",
+    "description": "The label for category 'Modules' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Chart.js Module": {
+    "message": "Chart.js Module",
+    "description": "The label for category 'Chart.js Module' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.charts": {
+    "message": "チャート",
+    "description": "The label for category 'charts' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.examples": {
+    "message": "例",
+    "description": "The label for category 'examples' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-chartjs-guides": {
+    "message": "ガイド",
+    "description": "The label for category 'guides' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-chartjs-nodes": {
+    "message": "ノード",
+    "description": "The label for category 'nodes' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Geospatial Analysis": {
+    "message": "Geospatial Analysis",
+    "description": "The label for category 'Geospatial Analysis' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-geospatial-analysis-nodes": {
+    "message": "ノード",
+    "description": "The label for category 'nodes' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-geospatial-analysis-nodes-v1": {
+    "message": "v1",
+    "description": "The label for category 'v1' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.GraphQL": {
+    "message": "GraphQL",
+    "description": "The label for category 'GraphQL' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.i18next Module": {
+    "message": "i18next Module",
+    "description": "The label for category 'i18next Module' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Lottie": {
+    "message": "Lottie",
+    "description": "The label for category 'Lottie' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Markdown": {
+    "message": "Markdown",
+    "description": "The label for category 'Markdown' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Marquee": {
+    "message": "Marquee",
+    "description": "The label for category 'Marquee' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-marquee-nodes": {
+    "message": "ノード",
+    "description": "The label for category 'nodes' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-marquee-nodes-v1": {
+    "message": "v1",
+    "description": "The label for category 'v1' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.QR Scanner": {
+    "message": "QR Scanner",
+    "description": "The label for category 'QR Scanner' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-qr-scanner-guides": {
+    "message": "ガイド",
+    "description": "The label for category 'guides' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-qr-scanner-nodes": {
+    "message": "ノード",
+    "description": "The label for category 'nodes' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Simple Tooltips": {
+    "message": "Simple Tooltips",
+    "description": "The label for category 'Simple Tooltips' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-modules-simple-tooltips-nodes": {
+    "message": "ノード",
+    "description": "The label for category 'nodes' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Form Validation": {
+    "message": "Form Validation",
+    "description": "The label for category 'Form Validation' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Web Camera": {
+    "message": "Web Camera",
+    "description": "The label for category 'Web Camera' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Prefabs": {
+    "message": "プレハブ",
+    "description": "The label for category 'Prefabs' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Media Query": {
+    "message": "Media Query",
+    "description": "The label for category 'Media Query' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-prefabs-media-query-components": {
+    "message": "コンポーネント",
+    "description": "The label for category 'components' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Xano": {
+    "message": "Xano",
+    "description": "The label for category 'Xano' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.library-prefabs-xano-components": {
+    "message": "コンポーネント",
+    "description": "The label for category 'components' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Putting an app online": {
+    "message": "アプリを公開する",
+    "description": "The label for category 'Putting an app online' in sidebar 'docsSidebar'"
+  }
+}

@@ -371,6 +371,7 @@ jobs:
       # build itself, which is the only thing that resolves every link.
       - run: npm run docs:nodes:check
       - run: npm run docs:library:check
+      - run: npm run docs:ja
       - run: npm --prefix docs-site run build
 
   docs-origin:

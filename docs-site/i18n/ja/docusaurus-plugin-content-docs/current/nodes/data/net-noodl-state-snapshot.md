@@ -1,0 +1,97 @@
+---
+title: "State Snapshot"
+---
+ストアの名前付きスナップショットを保存し、あとで戻します。State History の動く履歴ではなく、チェックポイントです。
+
+Save captures the store as it is now; Restore writes it back as a single commit that subscribers see as an ordinary change. A snapshot is copied in on restore, so **the same snapshot can be restored any number of times** — which is what makes it usable as a reset point rather than a one-shot. `snapshot` outputs the captured value, and `snapshotData` accepts one back, so a snapshot can be round-tripped through JSON: persisted, sent to a server, or restored in another session. As with State History, values that could only be captured by reference are not deep-copied, and `fullyRestorable` / `byReferenceKeys` name them rather than letting the checkpoint quietly under-deliver. Errors are reported on the Error output instead of thrown out of a signal handler.
+
+## いつ使うか {#when-to-use-it}
+
+A discrete checkpoint: 'reset this form', 'revert to the last saved version', 'restore the state I shipped this bug report with'. Use State History instead when you want undo/redo over every change; use this when you want one or two named points you return to deliberately. The `snapshot`/`snapshotData` pair is also the straightforward way to persist state across sessions or attach it to a bug report.
+
+## 概要 {#at-a-glance}
+
+| | |
+|---|---|
+| 分類 | Data |
+| 型の名前 | `net.noodl.StateSnapshot` |
+| 動く場所 | browser |
+| SSR との相性 | safe |
+| 提供元 | `noodl-runtime` |
+| 振る舞いの仕様 | まだ書かれていない |
+
+## 入力 {#inputs}
+
+### 値 {#values}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `snapshotData` | Object | — | A previously exported Snapshot to restore instead of the named one; leave blank to restore by name |
+| `snapshotName` | String | — | Name to save this checkpoint under, and the name Restore looks up; required to save |
+| `storeName` | String | `app` | Names the store to snapshot or restore into |
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `restore` | Signal | — | Puts a checkpoint back as an ordinary write, so it appears in the history and can itself be undone |
+| `save` | Signal | — | Copies the store as it is now and keeps it under Snapshot Name |
+
+## 出力 {#outputs}
+
+### 値 {#values}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `byReferenceKeys` | String | — | Comma-separated keys the checkpoint holds as live objects, so restoring will not undo changes made to them since |
+| `fullyRestorable` | Boolean | — | False when the checkpoint holds a Collection, a Model or a function, which it can only keep by reference |
+| `snapshot` | Object | — | The checkpoint just saved or restored, as plain data that can be written to a file and fed back into Snapshot Data |
+
+### 信号 {#signals}
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `completed` | Signal | — | Fires after every invocation, whatever the outcome — wire this to carry on regardless. Failure still fires and still carries its reason, so this cannot hide an error |
+| `done` | Signal | — | Fires once a Save or Restore you triggered has finished, whichever of the two it was |
+| `restored` | Signal | — | Fires once the store holds the checkpoint again |
+| `saved` | Signal | — | Fires once the checkpoint has been taken and Snapshot holds it |
+
+### Failure outputs
+
+| 名前 | 型 | 既定 | 説明 |
+|---|---|---|---|
+| `error` | String | — | Why the last save or restore failed; blank once one succeeds |
+| `failure` | Signal | — | Fires when the checkpoint could not be saved or put back, most often an unnamed or unknown checkpoint |
+
+## よくある組み方 {#patterns}
+
+- Save when a form opens, Restore on the Cancel button — a reset that needs no knowledge of the form's fields.
+- `snapshot` → JSON → persisted, then back through `snapshotData` on the next load, for state that survives a reload without a live store.
+- Attach a snapshot to a bug report so the state is reproducible rather than described.
+
+## 注意 {#watch-out-for}
+
+- Using it for undo. It is a checkpoint, not a stack — State History keeps the ordered history.
+- Assuming a restore is total when `fullyRestorable` is false: keys in `byReferenceKeys` share their object with the snapshot.
+- Saving on every change. That is a history with extra steps, and unbounded — State History bounds itself.
+
+## 例 {#examples}
+
+**Shared state: one store read by two unrelated components**
+
+Two components that are not parent and child, sharing state through a named store instead of prop drilling or a Send/Receive Event pair. Sign In writes `user` with Set Global Store; Header declares the same store by name and reads `user` from it — no wiring runs between the two components, because naming the store is what connects them. Header subscribes to just the `user` key, so a write to any other key does not wake it, and puts the value into its greeting through a String Format whose `{user}` tag is the input the wire lands on. The store persists under its storage key, so the greeting survives a reload.
+
+## 関連するノード {#related-nodes}
+
+[State History](./net-noodl-state-history.md), [Undo / Redo](./net-noodl-state-history-undo.md), [Global Store](./net-noodl-global-store.md)
+
+## Code export
+
+Exports to React. A project that uses it exports this node as React code.
+
+[How export works](../../how-export-works.md) shows what an export writes, with a worked example.
+
+
+:::info 生成ページ
+このページは `node-catalog-enriched.json`、`packages/nodegx-node-spec` のノード仕様、書き出し台帳から生成しています。手で直さず、`npm run docs:nodes` で作り直し、元を直してください。
+:::

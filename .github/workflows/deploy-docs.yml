@@ -11,6 +11,9 @@ on:
     branches: [main]
     paths:
       - 'docs-site/**'
+      - 'scripts/docs/**'
+      - 'scripts/generate-library-docs.js'
+      - 'scripts/generate-node-docs.js'
       # HLT-013: a library entry's README is the source of its docs page.
       - 'library/*/*/README.md'
       - 'packages/noodl-types/src/node-catalog.json'
@@ -38,6 +41,8 @@ jobs:
       # Regenerates docs/node-catalog/enrichment's generated pages from the
       # bundled catalog, then the Docusaurus build itself.
       - run: npm run docs-site:build
+        env:
+          DOCS_PAGES_OWNER: ${{ github.repository_owner }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs-site/build

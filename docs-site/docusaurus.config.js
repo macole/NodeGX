@@ -21,15 +21,34 @@
  * describes where it WILL be, not where it IS.
  */
 
+// GitHub Pages hosts are lowercase. The fork sets DOCS_PAGES_OWNER so the same
+// site can publish at https://macole.github.io/NodeGX/ without rewriting the
+// upstream default.
+const pagesOwner = (process.env.DOCS_PAGES_OWNER || 'The-Low-Code-Foundation').toLowerCase();
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'NodeGX',
   tagline: 'Documentation for the low-code editor',
-  url: 'https://the-low-code-foundation.github.io',
+  url: `https://${pagesOwner}.github.io`,
   baseUrl: '/NodeGX/',
   onBrokenLinks: 'throw',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'ja'],
+    localeConfigs: {
+      en: {
+        label: 'English',
+        htmlLang: 'en-US'
+      },
+      ja: {
+        label: '日本語',
+        htmlLang: 'ja-JP'
+      }
+    }
+  },
   favicon: 'img/favicon.svg',
-  organizationName: 'The-Low-Code-Foundation',
+  organizationName: process.env.DOCS_PAGES_OWNER || 'The-Low-Code-Foundation',
   projectName: 'NodeGX',
 
   // §3's generated node pages carry the catalog's own prose verbatim, which
@@ -73,6 +92,7 @@ const config = {
       /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
       ({
         hashed: true,
+        language: ['en', 'ja'],
         indexDocs: true,
         indexPages: true,
         docsRouteBasePath: '/docs'
@@ -118,6 +138,10 @@ const config = {
             docId: 'troubleshooting',
             position: 'left',
             label: 'Troubleshooting'
+          },
+          {
+            type: 'localeDropdown',
+            position: 'right'
           },
           {
             href: 'https://github.com/The-Low-Code-Foundation/NodeGX',
