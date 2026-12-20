@@ -35,7 +35,7 @@ and change prices. It goes online free, on your own Cloudflare account.
 
 ## 日本語で読む
 
-- [日本語ガイド](docs-ja/README.md) — 概要、構成、起動、画面、日本語化の範囲、はじめての使い方、MQTT、フォルダ構成
+- [日本語ガイド](docs-ja/README.md) — 入れ方、概要、構成、起動、画面、日本語化の範囲、はじめての使い方、MQTT、フォルダ構成
 - ドキュメントサイトの日本語版は `/ja/` です。このフォークの GitHub Pages では [https://macole.github.io/NodeGX/ja/](https://macole.github.io/NodeGX/ja/) になります。
 - 本家の英語ドキュメント: [https://the-low-code-foundation.github.io/NodeGX/](https://the-low-code-foundation.github.io/NodeGX/)
 
@@ -43,13 +43,20 @@ and change prices. It goes online free, on your own Cloudflare account.
 
 ## NodeGX を入れる
 
-**[最新のリリースをダウンロード](https://github.com/The-Low-Code-Foundation/NodeGX/releases/latest)** し、使っている OS のファイルを選んでください。配布物は本家のリリースです。
+日本語版のエディタは、このフォークの **[最新リリース](https://github.com/macole/NodeGX/releases/latest)** から入れます。画面は起動時に日本語です。使っている OS のファイルを選んでください。
 
-- **macOS**: 署名と公証済みです。Gatekeeper の警告は出ません。
-- **Windows**: まだコード署名がないため、初回起動で Windows SmartScreen が警告します。「Windows によって PC が保護されました」→「詳細情報」→「実行」。新しい未署名の発行元では想定どおりの表示で、時間とともに改善します。手順は [`INSTALLING-UNSIGNED-BUILDS.md`](dev-docs/guidelines/INSTALLING-UNSIGNED-BUILDS.md) にあります。
+- **macOS Apple Silicon**: [NodeGX-0.4.7-mac-arm64.dmg](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-mac-arm64.dmg)
+- **macOS Intel**: [NodeGX-0.4.7-mac-x64.dmg](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-mac-x64.dmg)
+- **Windows**: [NodeGX-0.4.7-win-x64.exe](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-win-x64.exe)
+- **Linux**: [AppImage](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-linux-x86_64.AppImage)、[`.deb`](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-linux-amd64.deb)、[`.rpm`](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-linux-x86_64.rpm)
+
+このフォークの配布物は未署名です。
+
+- **macOS**: 初回起動で Gatekeeper が警告します。アプリを Applications に入れたあと、`xattr -dr com.apple.quarantine /Applications/NodeGX.app` を実行してください。
+- **Windows**: SmartScreen が出たら「Windows によって PC が保護されました」→「詳細情報」→「実行」。手順は [`INSTALLING-UNSIGNED-BUILDS.md`](dev-docs/guidelines/INSTALLING-UNSIGNED-BUILDS.md) にあります。
 - **Linux**: AppImage、`.deb`、`.rpm` です。署名はありません（Linux のデスクトップ配布では普通です）。AppImage が起動しないときは、下の [Linux の注意](#linux-の注意) を見てください。
 
-バージョンを固定したダウンロードリンクは、リンク先が変わっても開けてしまうため、気づかないうちに古いものや別のものを指します。そのため、ここはリリース一覧を指しています。
+本家の英語版は [The-Low-Code-Foundation/NodeGX のリリース](https://github.com/The-Low-Code-Foundation/NodeGX/releases/latest) です。
 
 ### Linux の注意
 
