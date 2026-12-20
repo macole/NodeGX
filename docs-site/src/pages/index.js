@@ -66,9 +66,58 @@ function cards() {
   ];
 }
 
+const RELEASES = 'https://github.com/macole/NodeGX/releases/latest';
+const DOWNLOAD = 'https://github.com/macole/NodeGX/releases/latest/download';
+
+function JapaneseDownload() {
+  const files = [
+    { label: 'macOS（Apple Silicon）', href: `${DOWNLOAD}/NodeGX-0.4.7-mac-arm64.dmg` },
+    { label: 'macOS（Intel）', href: `${DOWNLOAD}/NodeGX-0.4.7-mac-x64.dmg` },
+    { label: 'Windows', href: `${DOWNLOAD}/NodeGX-0.4.7-win-x64.exe` },
+    { label: 'Linux AppImage', href: `${DOWNLOAD}/NodeGX-0.4.7-linux-x86_64.AppImage` },
+    { label: 'Linux .deb', href: `${DOWNLOAD}/NodeGX-0.4.7-linux-amd64.deb` },
+    { label: 'Linux .rpm', href: `${DOWNLOAD}/NodeGX-0.4.7-linux-x86_64.rpm` }
+  ];
+  return (
+    <section
+      style={{
+        maxWidth: '960px',
+        margin: '0 auto 2.5rem',
+        padding: '1.5rem 2rem',
+        borderRadius: '12px',
+        border: '1px solid var(--ifm-color-emphasis-300)'
+      }}
+    >
+      <h2 style={{ marginTop: 0 }}>日本語版を入れる</h2>
+      <p>
+        画面が日本語の NodeGX 0.4.7 です。起動すると、ランチャーとエディタの枠が日本語で開きます。ノードの種類名とポート名は英語のままです。
+      </p>
+      <p>
+        使っている OS のファイルを選んでください。一覧は{' '}
+        <a href={RELEASES}>GitHub のリリース</a> にもあります。
+      </p>
+      <ul>
+        {files.map((file) => (
+          <li key={file.href}>
+            <a href={file.href}>{file.label}</a>
+          </li>
+        ))}
+      </ul>
+      <p style={{ marginBottom: 0, opacity: 0.85 }}>
+        このフォークの配布物は未署名です。macOS では、アプリを Applications に入れたあと
+        <code> xattr -dr com.apple.quarantine /Applications/NodeGX.app </code>
+        を実行します。Windows では SmartScreen が出たら「詳細情報」から実行します。Linux の AppImage は
+        <code> chmod +x NodeGX-0.4.7-linux-x86_64.AppImage </code>
+        のあと起動します。
+      </p>
+    </section>
+  );
+}
+
 export default function Home() {
-  const { siteConfig } = useDocusaurusContext();
+  const { siteConfig, i18n } = useDocusaurusContext();
   const homepageCards = cards();
+  const isJapanese = i18n.currentLocale === 'ja';
   return (
     <Layout title={siteConfig.title} description={siteConfig.tagline}>
       <header style={{ padding: '4rem 0 2rem', textAlign: 'center' }}>
@@ -80,6 +129,7 @@ export default function Home() {
         </p>
       </header>
       <main>
+        {isJapanese ? <JapaneseDownload /> : null}
         <div
           style={{
             display: 'grid',

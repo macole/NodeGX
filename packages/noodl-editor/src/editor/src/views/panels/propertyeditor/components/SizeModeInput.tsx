@@ -3,6 +3,7 @@ import React from 'react';
 
 // The row's own module: the `PropertyPanelInput` index pulls in `Icon`, which a tests-unit spec cannot load.
 import { PropertyPanelRow } from '@noodl-core-ui/components/property-panel/PropertyPanelInput/PropertyPanelRow';
+import { t } from '@noodl-core-ui/i18n';
 
 import { SizeAxis, SizeMode, axesOf, withAxis } from '../model/sizeModeAxes';
 import css from './SizeModeInput.module.scss';
@@ -24,9 +25,36 @@ export interface SizeModeInputProps {
   onReset?: () => void;
 }
 
+const SIZE_CONTENT_JA: Record<string, string> = {
+  Text: 'テキスト',
+  Image: '画像',
+  Video: '動画',
+  Value: '値',
+  Content: '内容',
+  text: 'テキスト',
+  image: '画像',
+  video: '動画',
+  value: '値',
+  content: '内容'
+};
+
+/** Size-mode titles are built from the node's content label, so they are not a fixed dictionary. */
+function localizeSizeTooltip(text: string): string {
+  if (typeof document === 'undefined' || document.documentElement.lang !== 'ja') return text;
+  if (text === 'Explicit width & height') return '幅と高さを指定';
+  let match = text.match(/^(.+) width & explicit height$/);
+  if (match) return `${SIZE_CONTENT_JA[match[1]] ?? match[1]}の幅に合わせ、高さは指定`;
+  match = text.match(/^Explicit width & (.+) height$/);
+  if (match) return `幅は指定し、${SIZE_CONTENT_JA[match[1]] ?? match[1]}の高さに合わせる`;
+  match = text.match(/^(.+) width & height$/);
+  if (match) return `${SIZE_CONTENT_JA[match[1]] ?? match[1]}の幅と高さに合わせる`;
+  return t(text);
+}
+
 function tooltipText(tooltip: TooltipValue | undefined): string | undefined {
   if (tooltip === undefined) return undefined;
-  return typeof tooltip === 'object' ? tooltip.standard : tooltip;
+  const text = typeof tooltip === 'object' ? tooltip.standard : tooltip;
+  return text ? localizeSizeTooltip(text) : text;
 }
 
 // Inline SVG rather than `Icon`: `Icon` makes a `tests-unit` spec fail TO RUN (FLD-017), and these
@@ -73,7 +101,7 @@ function AxisSegment({
   const fits = axes ? (axis === 'width' ? axes.widthFits : axes.heightFits) : null;
 
   return (
-    <div className={css['Axis']} role="group" aria-label={axis === 'width' ? 'Width' : 'Height'}>
+    <div className={css['Axis']} role="group" aria-label={t(axis === 'width' ? 'Width' : 'Height')}>
       <span className={css['AxisLetter']} aria-hidden>
         {axis === 'width' ? 'W' : 'H'}
       </span>

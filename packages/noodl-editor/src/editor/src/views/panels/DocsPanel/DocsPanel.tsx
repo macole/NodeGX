@@ -55,6 +55,8 @@ import { HStack, VStack } from '@noodl-core-ui/components/layout/Stack';
 import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
 import { ExperimentalFlag } from '@noodl-core-ui/components/sidebar/ExperimentalFlag';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 
 import { AiAuthoringPanel_ID } from '../AiAuthoringPanel/AiAuthoringPanel';
 import { useBuildPanelEnabled } from '../AiAuthoringPanel/useBuildPanelEnabled';
@@ -394,7 +396,7 @@ export function DocsPanel() {
             />
           ))}
           <ListItem
-            text="New doc…"
+              text={t('New doc…')}
             icon={IconName.Plus}
             variant={ListItemVariant.Default}
             onClick={() => {
@@ -437,10 +439,12 @@ export function DocsPanel() {
                   the row on the selected doc keeps the number honest after. */}
               <Text textType={TextType.Shy}>
                 {newInject === 'always'
-                  ? `Sent with every build in this project — about ${estimateTokens(
-                      newDocTemplate({ title: newName || 'Untitled', purpose: newPurpose, inject: 'always' }).length
-                    )} tokens per turn to start, and more as you write.`
-                  : 'Fetched only on turns where it looks relevant. Nothing is added to the standing prompt.'}
+                  ? localizeEditorPhrase(
+                      `Sent with every build in this project — about ${estimateTokens(
+                        newDocTemplate({ title: newName || 'Untitled', purpose: newPurpose, inject: 'always' }).length
+                      )} tokens per turn to start, and more as you write.`
+                    )
+                  : t('Fetched only on turns where it looks relevant. Nothing is added to the standing prompt.')}
               </Text>
               <HStack UNSAFE_style={{ gap: 6 }}>
                 <PrimaryButton
@@ -492,7 +496,7 @@ export function DocsPanel() {
           <div className={css['Proposal']}>
             <div className={css['Toolbar']}>
               <Text textType={TextType.Secondary}>
-                Proposed change to {proposal.path} — from {proposal.source}
+                {localizeEditorPhrase(`Proposed change to ${proposal.path} — from ${proposal.source}`)}
               </Text>
               <HStack UNSAFE_style={{ gap: 6 }}>
                 <PrimaryButton
@@ -540,7 +544,7 @@ export function DocsPanel() {
                   {selectedEntry?.path ?? ''}
                 </Text>
                 <Text isSpan textType={TextType.Shy} className={css['InjectionDetail']}>
-                  {injectionDetail(selectedEntry)}
+                  {localizeEditorPhrase(injectionDetail(selectedEntry))}
                 </Text>
               </div>
               <HStack UNSAFE_style={{ gap: 6 }}>

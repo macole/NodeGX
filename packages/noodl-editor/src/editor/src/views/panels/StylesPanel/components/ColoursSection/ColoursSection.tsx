@@ -13,6 +13,7 @@ import { escapeHtml } from '@noodl-utils/escapeHtml';
 import { IconName } from '@noodl-core-ui/components/common/Icon';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { SectionVariant } from '@noodl-core-ui/components/sidebar/Section';
+import { t } from '@noodl-core-ui/i18n';
 
 import { PreviewTokenInjector } from '../../../../../services/PreviewTokenInjector';
 import PopupLayer from '../../../../popuplayer';
@@ -302,14 +303,14 @@ export function ColoursSection({
       reset={reset}
     >
       {styles.length === 0 && colourTokens.length === 0 && (
-        <StyleSectionEmpty>No colours yet.</StyleSectionEmpty>
+        <StyleSectionEmpty>{t('No colours yet.')}</StyleSectionEmpty>
       )}
 
       {styles.map(({ name, style }) =>
         renaming === name ? (
           <InlineNameInput
             key={name}
-            placeholder="New name"
+            placeholder={t('New name')}
             initialValue={name}
             onCommit={(value) => onRename(name, value)}
             onCancel={() => setRenaming(null)}
@@ -328,9 +329,9 @@ export function ColoursSection({
             onToggleUsage={() => toggleUsage(name)}
             onGoToWearer={goToWearer}
             menuItems={[
-              { label: 'Edit colour', icon: IconName.Palette, onClick: () => pickStyle(name, style) },
-              { label: 'Rename', icon: IconName.Pencil, onClick: () => setRenaming(name) },
-              { label: 'Delete', icon: IconName.Trash, isDangerous: true, onClick: () => onDelete(name) }
+              { label: t('Edit colour'), icon: IconName.Palette, onClick: () => pickStyle(name, style) },
+              { label: t('Rename'), icon: IconName.Pencil, onClick: () => setRenaming(name) },
+              { label: t('Delete'), icon: IconName.Trash, isDangerous: true, onClick: () => onDelete(name) }
             ]}
           />
         )
@@ -339,7 +340,7 @@ export function ColoursSection({
       {isCreating ? (
         <>
           <InlineNameInput
-            placeholder="Name, like brand-orange"
+            placeholder={t('Name, like brand-orange')}
             onCommit={onCreate}
             onCancel={() => {
               setIsCreating(false);
@@ -358,9 +359,9 @@ export function ColoursSection({
           className={css['AddButton']}
           onClick={() => setIsCreating(true)}
           data-test="add-colour"
-          title="A new colour token: name it, then pick the colour"
+          title={t('A new colour token: name it, then pick the colour')}
         >
-          ＋ New colour
+          {t('＋ New colour')}
         </button>
       )}
 
@@ -376,7 +377,7 @@ export function ColoursSection({
         set is never a surprise.
       */}
       <CollapsableSection
-        title={`Design tokens (${colourTokens.length})`}
+        title={t('Design tokens ({count})', { count: colourTokens.length })}
         variant={SectionVariant.Panel}
         sectionId="colour-tokens"
         isCollapsed={!isTokensOpen}
@@ -398,9 +399,9 @@ export function ColoursSection({
             onGoToWearer={goToWearer}
             onGoToToken={(name) => revealStyle({ kind: 'token', name })}
             menuItems={[
-              { label: 'Edit colour', icon: IconName.Palette, onClick: () => pickToken(token.name) },
+              { label: t('Edit colour'), icon: IconName.Palette, onClick: () => pickToken(token.name) },
               {
-                label: 'Copy reference',
+                label: t('Copy reference'),
                 endSlot: `var(${token.name})`,
                 onClick: () => {
                   navigator.clipboard?.writeText(`var(${token.name})`);
@@ -408,7 +409,7 @@ export function ColoursSection({
                 }
               },
               {
-                label: 'Reset to default',
+                label: t('Reset to default'),
                 icon: IconName.Reset,
                 // A token at its default has nothing to reset to, and a menu item that does nothing
                 // is worse than one that says why it cannot. CMG-004: "at its default" is read off
@@ -418,8 +419,8 @@ export function ColoursSection({
                 tooltip: canReset(token)
                   ? undefined
                   : defaultValueOf(token.name) === undefined
-                  ? 'You added this token — it has no default'
-                  : 'This token is already the default',
+                  ? t('You added this token — it has no default')
+                  : t('This token is already the default'),
                 endSlot: canReset(token) ? defaultValueOf(token.name) : undefined,
                 onClick: () => styleTokensModel?.resetTokens([token.name], { undo: true, label: `Reset ${token.name}` })
               },
@@ -428,7 +429,7 @@ export function ColoursSection({
               ...(isAddedToken(token)
                 ? [
                     {
-                      label: 'Delete',
+                      label: t('Delete'),
                       icon: IconName.Trash,
                       isDangerous: true,
                       onClick: () => onDeleteToken(token)

@@ -60,6 +60,6 @@ describe('the ? menu', () => {
       'utf8'
     );
     expect(source).toContain('HELP_CENTER_LINKS.map(');
-    expect(source).toContain('platform.openExternal(entry.url)');
+    expect(source).toContain('platform.openExternal(helpCenterUrl(entry))');
   });
 });

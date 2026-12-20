@@ -3,6 +3,7 @@ import React, { ReactNode } from 'react';
 
 import { Label, LabelSize } from '@noodl-core-ui/components/typography/Label';
 import { TextType } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 import { UnsafeStyleProps } from '@noodl-core-ui/types/global';
 
 import css from './Section.module.scss';
@@ -56,7 +57,7 @@ export function Section({
       {(Boolean(title) || Boolean(actions)) && (
         <div className={classNames(css['Header'], css[`is-variant-${variant}`])}>
           <Label variant={TextType.Proud} size={LabelSize.Medium}>
-            {title}
+            {title ? t(title) : title}
           </Label>
           {Boolean(actions) && <div>{actions}</div>}
         </div>

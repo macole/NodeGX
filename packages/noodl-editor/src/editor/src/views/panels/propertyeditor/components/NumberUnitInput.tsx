@@ -6,6 +6,7 @@ import { PropertyPanelRow } from '@noodl-core-ui/components/property-panel/Prope
 import { PropertyPanelSelectInput } from '@noodl-core-ui/components/property-panel/PropertyPanelSelectInput';
 import { ScrubBinding, useDragToScrub } from '@noodl-core-ui/components/property-panel/scrub';
 import { TokenChip } from '@noodl-core-ui/components/property-panel/TokenChip';
+import { t } from '@noodl-core-ui/i18n';
 
 import css from './NumberUnitInput.module.scss';
 
@@ -217,8 +218,8 @@ export function NumberUnitInput({
               type="button"
               ref={tokenButtonRef}
               className={classNames(css['TokenButton'], isToken && css['is-token'])}
-              title={isToken ? `${value} — pick a different design token` : 'Pick a design token'}
-              aria-label="Pick a design token"
+              title={isToken ? t('{value} — pick a different design token', { value }) : t('Pick a design token')}
+              aria-label={t('Pick a design token')}
               data-test={`token-button-${dataIdentifier}`}
               // 🔴 `mouseDown`, not `click`: the value input commits on blur, and a click that
               // first blurs a field holding a half-typed number would write it on the way to
@@ -242,10 +243,10 @@ export function NumberUnitInput({
             type="button"
             className={css['Fixed']}
             aria-pressed={Boolean(isFixed)}
-            title="Keep this size fixed instead of a share of the parent"
+            title={t('Keep this size fixed instead of a share of the parent')}
             onClick={() => onFixedToggle && onFixedToggle()}
           >
-            Fixed
+            {t('Fixed')}
           </button>
         )}
       </div>

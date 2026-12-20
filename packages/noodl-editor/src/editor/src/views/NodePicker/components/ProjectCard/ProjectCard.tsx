@@ -11,6 +11,7 @@ import { Text } from '@noodl-core-ui/components/typography/Text';
 import { TextType } from '@noodl-core-ui/components/typography/Text/Text';
 import { Title } from '@noodl-core-ui/components/typography/Title';
 import { TitleVariant } from '@noodl-core-ui/components/typography/Title/Title';
+import { t } from '@noodl-core-ui/i18n';
 import {
   hasUsableCapture,
   isBlankCapture,
@@ -95,14 +96,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <div className={css['ImportIndicator']}>
           <Title isCentered hasBottomSpacing>
-            Importing module
+            {t('Importing module')}
           </Title>
           <ActivityIndicator />
         </div>
 
         <div className={css['SuccessToast']}>
           <Title variant={TitleVariant.Success} isCentered hasBottomSpacing>
-            Successfully imported
+            {t('Successfully imported')}
           </Title>
           <Text>{project.name}</Text>
         </div>

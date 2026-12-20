@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { NodeGraphNode } from '@noodl-models/nodegraphmodel';
 import { NodeLibrary } from '@noodl-models/nodelibrary';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 import { localizePortHelpText } from '@noodl-utils/localizeNodeHelp';
 import {
   isPortConnectable,
@@ -12,6 +13,7 @@ import { portWireShape, type PortWireShape } from '@noodl-models/nodelibrary/por
 
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
 import { ScrollArea } from '@noodl-core-ui/components/layout/ScrollArea';
+import { t } from '@noodl-core-ui/i18n';
 
 import { connectablePortTypes, TypecastRule } from '../../portTypes';
 import { getPortConnections, PortConnectionRef } from '../../utils';
@@ -189,8 +191,8 @@ const LIVE_STATUS_TEXT: Record<PortValuesStatus, string> = {
 
 function ConnectionChip({ direction, connection }: { direction: 'input' | 'output'; connection: PortConnectionRef }) {
   return (
-    <button type="button" className={css['Chip']} onClick={connection.navigate} title="Select this node on the canvas">
-      <span className={css['ChipDirection']}>{direction === 'input' ? 'from' : 'to'}</span>
+    <button type="button" className={css['Chip']} onClick={connection.navigate} title={t('Select this node on the canvas')}>
+      <span className={css['ChipDirection']}>{t(direction === 'input' ? 'from' : 'to')}</span>
       <span className={css['ChipLabel']}>{connection.label}</span>
     </button>
   );
@@ -212,7 +214,7 @@ function ConnectionChip({ direction, connection }: { direction: 'input' | 'outpu
 function ValueLine({ value }: { value: string }) {
   return (
     <p className={css['Value']}>
-      <span className={css['ValueLabel']}>Now</span>
+      <span className={css['ValueLabel']}>{t('Now')}</span>
       <code className={css['ValueText']} title={value}>
         {value}
       </code>
@@ -252,7 +254,7 @@ function PortRowView({ row, direction, value }: { row: PortRow; direction: 'inpu
       {!row.isConnectable && (
         <p className={css['NotConnectable']}>
           <Icon icon={IconName.Setting} UNSAFE_style={{ width: 12, height: 12 }} />
-          <span>Setting — set here, cannot be connected</span>
+          <span>{t('Setting — set here, cannot be connected')}</span>
         </p>
       )}
 
@@ -267,15 +269,15 @@ function PortRowView({ row, direction, value }: { row: PortRow; direction: 'inpu
        */}
       {Boolean(row.wireShape) && (
         <p className={css['WireShape']}>
-          <span className={css['WireShapeLabel']}>Takes</span>{' '}
-          <code className={css['WireShapeCode']}>{row.wireShape.shape}</code>{' '}
-          <span className={css['WireShapeBody']}>{row.wireShape.body}</span>
+          <span className={css['WireShapeLabel']}>{t('Takes')}</span>{' '}
+          <code className={css['WireShapeCode']}>{t(row.wireShape.shape)}</code>{' '}
+          <span className={css['WireShapeBody']}>{localizeEditorPhrase(row.wireShape.body)}</span>
         </p>
       )}
 
       {Boolean(accepts) && (
         <p className={css['Accepts']}>
-          <span className={css['AcceptsLabel']}>{accepts.verb}</span> {accepts.types}
+          <span className={css['AcceptsLabel']}>{t(accepts.verb)}</span> {accepts.types === 'any type' ? t('any type') : accepts.types}
         </p>
       )}
 
@@ -293,7 +295,7 @@ function PortRowView({ row, direction, value }: { row: PortRow; direction: 'inpu
             ))
           ) : (
             <span className={css['NoConnections']}>
-              {direction === 'input' ? 'Nothing drives this yet' : 'Nothing reads this yet'}
+              {t(direction === 'input' ? 'Nothing drives this yet' : 'Nothing reads this yet')}
             </span>
           )}
         </div>
@@ -322,7 +324,7 @@ function PortSection({
   return (
     <section className={css['Section']}>
       <h2 className={css['SectionTitle']}>
-        {title}
+        {t(title)}
         <span className={css['SectionCount']}>{count}</span>
       </h2>
 
@@ -330,7 +332,7 @@ function PortSection({
 
       {groups.map((group) => (
         <React.Fragment key={group.group}>
-          <h3 className={css['GroupTitle']}>{group.group}</h3>
+          <h3 className={css['GroupTitle']}>{t(group.group)}</h3>
           {group.rows.map((row) => (
             <PortRowView
               key={row.key}
@@ -435,7 +437,7 @@ export function PortsTab({ model }: PortsTabProps) {
       <div className={css['Root']}>
         <div className={css['Header']}>
           <p className={css['Intro']}>
-            Every port on this node, whether or not it has a property. Read-only — connect ports on the canvas.
+            {t('Every port on this node, whether or not it has a property. Read-only — connect ports on the canvas.')}
           </p>
 
           {/*
@@ -445,14 +447,14 @@ export function PortsTab({ model }: PortsTabProps) {
            * the last of those means what a blank row appears to mean. A node
            * with nothing to ask about (all signals) says nothing at all.
            */}
-          {refs.length > 0 && <p className={css['LiveStatus']}>{LIVE_STATUS_TEXT[live.status]}</p>}
+          {refs.length > 0 && <p className={css['LiveStatus']}>{t(LIVE_STATUS_TEXT[live.status])}</p>}
         </div>
 
         <PortSection
           title="Inputs"
           direction="input"
           groups={inputs}
-          emptyText="This node has no inputs."
+          emptyText={t('This node has no inputs.')}
           nodeId={model.id}
           values={live.values}
         />
@@ -460,7 +462,7 @@ export function PortsTab({ model }: PortsTabProps) {
           title="Outputs"
           direction="output"
           groups={outputs}
-          emptyText="This node has no outputs."
+          emptyText={t('This node has no outputs.')}
           nodeId={model.id}
           values={live.values}
         />

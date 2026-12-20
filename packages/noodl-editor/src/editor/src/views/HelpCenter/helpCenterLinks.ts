@@ -20,7 +20,7 @@
  */
 import { COMMUNITY_URL } from '@noodl-models/community/communityorigin';
 
-import { EXTERNAL_LINKS } from '@noodl-core-ui/constants/externalLinks';
+import { docsHomeUrl, EXTERNAL_LINKS } from '@noodl-core-ui/constants/externalLinks';
 
 /**
  * This repository. The issue forms below live in `.github/ISSUE_TEMPLATE/`;
@@ -57,3 +57,8 @@ export const HELP_CENTER_LINKS: readonly (HelpCenterLink | 'divider')[] = [
   { label: 'Report a node behaving wrongly', url: issueForm('node_report.yml') },
   { label: 'Suggest a feature', url: issueForm('feature_request.yml') }
 ];
+
+/** The URL a row opens. Documentation follows the editor language; the table itself stays the English origin tests read. */
+export function helpCenterUrl(entry: HelpCenterLink): string {
+  return entry.label === 'Documentation' ? docsHomeUrl() : entry.url;
+}

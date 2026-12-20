@@ -1,6 +1,10 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
+import { localizeGateAction, localizeGateSentence } from '@noodl-utils/localizeNodeHelp';
+
 import { ADVANCED_CSS_GROUP, activityBadgeLabel, sumActiveCounts } from '../propertyPanelTiers';
 
 export interface PropertyGroupModel {
@@ -126,16 +130,16 @@ export function GroupHeading({
           <path d="m2.5 4 2.5 2.5L7.5 4" />
         </svg>
       </span>
-      <span className="property-group-name">{name}</span>
+      <span className="property-group-name">{t(name)}</span>
       {/* P94 STY-003 rule 2. Its own element rather than part of the name, so the heading a
           person reads and the group's identity stay two different strings — `onToggleGroup`,
           `isGroupExpanded` and the persisted preference are all keyed by `name`. */}
       {lookSource && (
         <span className="property-group-look-source" data-test="group-look-source">
-          {`— from ${lookSource}`}
+          {t('— from {name}', { name: lookSource })}
         </span>
       )}
-      {badge && <span className="property-group-badge">{badge}</span>}
+      {badge && <span className="property-group-badge">{t('{count} set', { count: activeCount ?? 0 })}</span>}
     </button>
   );
 }
@@ -153,9 +157,9 @@ export function GroupHeading({
 export function NoMatchesNotice({ query }: { query: string }) {
   return (
     <div className="property-filter-empty">
-      <span className="property-filter-empty-title">No properties match “{query}”</span>
+      <span className="property-filter-empty-title">{t('No properties match “{query}”', { query })}</span>
       <span className="property-filter-empty-hint">
-        Clear the filter to see this node’s properties, including the ones under Advanced CSS.
+        {t('Clear the filter to see this node’s properties, including the ones under Advanced CSS.')}
       </span>
     </div>
   );
@@ -170,7 +174,7 @@ export function NoMatchesNotice({ query }: { query: string }) {
 export function GroupGateLine({ sentence, actionLabel, onAction, gatePortName }: GroupGateLineProps) {
   return (
     <div className="property-group-gate" data-test={`group-gate-${gatePortName}`}>
-      <span>{sentence}</span>
+      <span>{localizeGateSentence(sentence)}</span>
       <button
         type="button"
         className="property-port-gate-link"
@@ -181,7 +185,7 @@ export function GroupGateLine({ sentence, actionLabel, onAction, gatePortName }:
           onAction();
         }}
       >
-        {actionLabel}
+        {localizeGateAction(actionLabel)}
       </button>
     </div>
   );

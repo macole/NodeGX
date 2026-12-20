@@ -30,6 +30,16 @@ export function t(source: string, vars?: Record<string, string | number>): strin
   return text;
 }
 
+/** Like `t`, but a JSX string that wrapped across lines still matches its key. */
+export function tLoose(source: string): string {
+  const exact = t(source);
+  if (exact !== source) return exact;
+  const normalized = source.replace(/\s+/g, ' ').trim();
+  if (normalized === source) return source;
+  const hit = t(normalized);
+  return hit !== normalized ? hit : source;
+}
+
 function readStored(): UiLocale | null {
   try {
     const value = localStorage.getItem(STORAGE_KEY);

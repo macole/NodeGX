@@ -10,6 +10,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
 import { MenuDialogWidth } from '@noodl-core-ui/components/popups/MenuDialog';
 
+import { localizeEditorPhrase } from '../../../../utils/localizeEditorPhrase';
 import { showContextMenuInPopup } from '../../../ShowContextMenuInPopup';
 import { iconForKind, labelForKind } from '../componentKind';
 import css from '../ComponentsPanel.module.scss';
@@ -233,7 +234,7 @@ export function FolderItem({
 
       showContextMenuInPopup({
         // SPR-005: the destination, said before the click rather than after it.
-        title: onAddComponent && onAddFolder ? createMenuTitle({ parentPath }) : undefined,
+        title: onAddComponent && onAddFolder ? localizeEditorPhrase(createMenuTitle({ parentPath })) : undefined,
         items,
         width: MenuDialogWidth.Default
       });

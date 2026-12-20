@@ -6,6 +6,8 @@
 
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import type { GitHubIssue } from '../../../../../../services/github/GitHubTypes';
 import { PanelOverlay } from '../../PanelOverlay';
 import styles from './IssueDetail.module.scss';
@@ -68,13 +70,13 @@ export function IssueDetail({ issue, onClose }: IssueDetailProps) {
           {issue.body ? (
             <div className={styles.MarkdownContent}>{issue.body}</div>
           ) : (
-            <p className={styles.NoDescription}>No description provided.</p>
+            <p className={styles.NoDescription}>{t('No description provided.')}</p>
           )}
         </div>
 
         <div className={styles.Footer}>
           <a href={issue.html_url} target="_blank" rel="noopener noreferrer" className={styles.ViewOnGitHub}>
-            View on GitHub →
+            {t('View on GitHub →')}
           </a>
         </div>
       </div>

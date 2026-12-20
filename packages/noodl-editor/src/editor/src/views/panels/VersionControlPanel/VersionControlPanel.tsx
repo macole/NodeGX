@@ -7,6 +7,7 @@ import { AppRegistry } from '@noodl-models/app_registry';
 import { ProjectModel } from '@noodl-models/projectmodel';
 import { WarningsModel } from '@noodl-models/warningsmodel';
 import { LocalProjectsModel } from '@noodl-utils/LocalProjectsModel';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 import { MERGE_CONFLICTS_KEY, mergeProject, mergeV2ComponentFiles, readMergeConflicts } from '@noodl-versioning';
 
 import { IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
@@ -257,12 +258,12 @@ function BaseVersionControlPanel() {
             tabs={[
               {
                 id: 'changes',
-                label: localChangesCount ? `Local Changes (${localChangesCount})` : 'Local Changes',
+                label: localChangesCount ? localizeEditorPhrase(`Local Changes (${localChangesCount})`) : 'Local Changes',
                 content: <LocalChanges hasConflictsInProject={hasConflictsInProject} />
               },
               {
                 id: 'history',
-                label: historyCount > 0 ? `History (${historyCount})` : 'History',
+                label: historyCount > 0 ? localizeEditorPhrase(`History (${historyCount})`) : 'History',
                 content: <History />
               }
             ]}

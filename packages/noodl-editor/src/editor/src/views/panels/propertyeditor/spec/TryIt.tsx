@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { localizePortHelpText } from '@noodl-utils/localizeNodeHelp';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './HowItWorks.module.scss';
 import type { AnyNodeSpec, Step, TryControls, ValueControl } from './tryNodeModel';
 import { TryRows } from './TryRows';
@@ -78,13 +80,13 @@ function TrySection({
   canStartOver?: boolean;
 }) {
   return (
-    <section className={css['Try']} aria-label="Try it">
+    <section className={css['Try']} aria-label={t('Try it')}>
       <div className={css['TryHead']}>
-        <h2 className={css['SectionTitle']}>Try it</h2>
+        <h2 className={css['SectionTitle']}>{t('Try it')}</h2>
         <span className={css['Spacer']} />
         {onStartOver && (
           <button type="button" className={css['Quiet']} onClick={onStartOver} disabled={!canStartOver}>
-            Start over
+            {t('Start over')}
           </button>
         )}
       </div>
@@ -151,7 +153,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
     return (
       <TrySection>
         <div className={css['Waiting']}>
-          <span className={css['Error']}>The spec could not be loaded: {loadError}</span>
+          <span className={css['Error']}>{t('The spec could not be loaded: {error}', { error: String(loadError) })}</span>
         </div>
       </TrySection>
     );
@@ -160,12 +162,12 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
     return (
       <TrySection>
         <div className={css['Waiting']} role="status">
-          <span>Loading the node&apos;s spec…</span>
+          <span>{t("Loading the node's spec…")}</span>
           {isSlow && (
             <span className={css['WaitingWhy']}>
-              Still loading. The first time this opens, the editor fetches every node&apos;s spec and the interpreter
-              that plays it. In the development editor that waits for webpack to finish rebuilding, which can take a
-              minute or two.
+              {t(
+                "Still loading. The first time this opens, the editor fetches every node's spec and the interpreter that plays it. In the development editor that waits for webpack to finish rebuilding, which can take a minute or two."
+              )}
             </span>
           )}
         </div>
@@ -176,7 +178,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
     return (
       <TrySection>
         <div className={css['Waiting']}>
-          <span>The spec package has no spec named {typeName}.</span>
+          <span>{t('The spec package has no spec named {name}.', { name: typeName })}</span>
         </div>
       </TrySection>
     );
@@ -260,7 +262,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
       <div className={css['Controls']}>
         {controls.signals.length > 0 && (
           <div className={css['ControlGroup']}>
-            <span className={css['Label']}>Send a signal</span>
+            <span className={css['Label']}>{t('Send a signal')}</span>
             <div className={css['ControlRow']}>
               {controls.signals.map((control) => (
                 <button
@@ -280,7 +282,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
 
         {controls.values.length > 0 && (
           <div className={css['ControlGroup']}>
-            <span className={css['Label']}>Set a value</span>
+            <span className={css['Label']}>{t('Set a value')}</span>
             <div className={css['ControlRow']}>
               {controls.values.map((control) => {
                 if (control.kind === 'boolean') {
@@ -319,7 +321,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                       <button
                         type="button"
                         className={css['Step']}
-                        aria-label={`${control.label} down by one`}
+                        aria-label={t('{name} down by one', { name: control.label })}
                         onClick={() => step(-1)}
                       >
                         −
@@ -334,7 +336,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                       <button
                         type="button"
                         className={css['Step']}
-                        aria-label={`${control.label} up by one`}
+                        aria-label={t('{name} up by one', { name: control.label })}
                         onClick={() => step(1)}
                       >
                         +
@@ -368,7 +370,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                     <input
                       className={`${css['BoxInput']} ${css['is-wide']}`}
                       type="text"
-                      placeholder={control.kind === 'string' ? 'text' : 'JSON or text'}
+                      placeholder={t(control.kind === 'string' ? 'text' : 'JSON or text')}
                       {...typing(control)}
                     />
                   </label>
@@ -380,14 +382,14 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
 
         {clock && (
           <div className={css['ControlGroup']}>
-            <span className={css['Label']}>Time</span>
+            <span className={css['Label']}>{t('Time')}</span>
             <div className={css['ControlRow']}>
               <label className={css['Box']}>
                 <input
                   className={css['BoxInput']}
                   type="text"
                   inputMode="numeric"
-                  aria-label="Milliseconds to move the clock"
+                  aria-label={t('Milliseconds to move the clock')}
                   value={advanceMs}
                   onChange={(event) => setAdvanceMs(event.currentTarget.value)}
                 />
@@ -401,7 +403,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                     if (Number.isFinite(ms) && ms >= 0) push({ advance: ms });
                   }}
                 >
-                  Move time
+                  {t('Move time')}
                 </button>
               </label>
               <button
@@ -409,17 +411,17 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
                 role="switch"
                 aria-checked={sameFrame}
                 className={css['Switch']}
-                title="Off: every action is its own frame. On: actions wait until you end the frame."
+                title={t('Off: every action is its own frame. On: actions wait until you end the frame.')}
                 onClick={() => setSameFrame((on) => !on)}
               >
                 <span className={css['Track']} aria-hidden="true">
                   <span className={css['Knob']} />
                 </span>
-                Same frame
+                {t('Same frame')}
               </button>
               {sameFrame && (
                 <button type="button" className={css['Quiet']} onClick={() => setSteps((prev) => [...prev, 'settle'])}>
-                  End the frame
+                  {t('End the frame')}
                 </button>
               )}
             </div>
@@ -428,7 +430,7 @@ export function TryIt({ typeName, title, typeLabel, parameters, loaded }: TryItP
       </div>
 
       <div className={css['Happened']}>
-        <span className={css['Label']}>What happened</span>
+        <span className={css['Label']}>{t('What happened')}</span>
         <div ref={rowsRef} className={css['Rows']} aria-live="polite">
           <TryRows rows={play.rows} error={play.error} />
         </div>

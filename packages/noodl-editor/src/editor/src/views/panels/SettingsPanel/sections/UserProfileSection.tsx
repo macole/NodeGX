@@ -9,6 +9,8 @@ import {
   userProfileSnapshot
 } from '@noodl-models/UserProfile';
 
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
+
 import { PrimaryButton, PrimaryButtonSize, PrimaryButtonVariant } from '@noodl-core-ui/components/inputs/PrimaryButton';
 import { Box } from '@noodl-core-ui/components/layout/Box';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
@@ -88,13 +90,15 @@ export function UserProfileSection() {
         </Text>
 
         <Text size={TextSize.Small} hasBottomSpacing>
-          {!exists
-            ? 'You have no preferences file yet. Nothing about you is being sent.'
-            : sent
-            ? `${sent.length} characters go out with every build, in every project.${
-                isCapped ? ` Only the first ${PROFILE_CAP} are sent — the rest of the file is ignored.` : ''
-              }`
-            : 'The file exists but you have not written in it yet, so nothing is being sent.'}
+          {localizeEditorPhrase(
+            !exists
+              ? 'You have no preferences file yet. Nothing about you is being sent.'
+              : sent
+              ? `${sent.length} characters go out with every build, in every project.${
+                  isCapped ? ` Only the first ${PROFILE_CAP} are sent — the rest of the file is ignored.` : ''
+                }`
+              : 'The file exists but you have not written in it yet, so nothing is being sent.'
+          )}
         </Text>
 
         <PrimaryButton
@@ -107,7 +111,7 @@ export function UserProfileSection() {
 
         {problem && (
           <Box hasTopSpacing={2}>
-            <Text size={TextSize.Small}>{`Could not open it: ${problem}`}</Text>
+            <Text size={TextSize.Small}>{localizeEditorPhrase(`Could not open it: ${problem}`)}</Text>
           </Box>
         )}
 

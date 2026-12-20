@@ -21,6 +21,7 @@ import { ProjectModel } from '@noodl-models/projectmodel';
 import { selectionStore } from '@noodl-models/selection/selectionStore';
 
 import { EventDispatcher } from '../../../../../shared/utils/EventDispatcher';
+import { localizeEditorPhrase } from '../../../utils/localizeEditorPhrase';
 import { benchTargetLabel } from '../../VisualCanvas/previewScope';
 import { showContextMenuInPopup } from '../../ShowContextMenuInPopup';
 import { ComponentTree } from './components/ComponentTree';
@@ -366,7 +367,7 @@ export function ComponentsPanel() {
   const openRootCreateMenu = useCallback(
     (attachTo?: HTMLElement) => {
       showContextMenuInPopup({
-        title: createMenuTitle(rootCreateContext),
+        title: localizeEditorPhrase(createMenuTitle(rootCreateContext)),
         items: buildCreateMenuItems(rootCreateContext, {
           onAddComponent: handleAddComponent,
           onAddFolder: handleAddFolder
@@ -426,8 +427,8 @@ export function ComponentsPanel() {
             type="button"
             className={css['HeaderAction']}
             onClick={handleHeaderCreateClick}
-            aria-label={createMenuTitle(rootCreateContext)}
-            title={createMenuTitle(rootCreateContext)}
+            aria-label={localizeEditorPhrase(createMenuTitle(rootCreateContext))}
+            title={localizeEditorPhrase(createMenuTitle(rootCreateContext))}
             data-test="components-panel-create"
           >
             <Icon icon={IconName.Plus} size={IconSize.Tiny} />
@@ -493,9 +494,9 @@ export function ComponentsPanel() {
           {/* §2's header: which screen these rows are, and which surface it is the screen of. */}
           <div className={css['LayersHeader']} data-test="layers-header">
             <span className={css['LayersHeaderScreen']} data-test="layers-header-screen">
-              Layers · {layers.screenLabel || 'no screen'}
+              {t('Layers')} · {layers.screenLabel || t('no screen')}
             </span>
-            <span className={css['LayersHeaderWhere']}>in the preview</span>
+            <span className={css['LayersHeaderWhere']}>{t('in the preview')}</span>
           </div>
 
           {/* §2's containment crumb — the "go to parent" the canvas does not have. Read back up the
@@ -546,7 +547,7 @@ export function ComponentsPanel() {
               still not on screen. See `offScreenFooter`. */}
           {layers.footer && (
             <div className={css['LayersFooter']} data-test="layers-footer">
-              {layers.footer.text}
+              {localizeEditorPhrase(layers.footer.text)}
             </div>
           )}
         </>
@@ -604,9 +605,10 @@ export function ComponentsPanel() {
              has vanished. */
           <div className={css['PlaceholderMessage']} data-test="component-tree-no-matches">
             <span>
-              No components match <span className={css['PlaceholderQuery']}>“{filterQuery.trim()}”</span>
+              {t('No components match')}{' '}
+              <span className={css['PlaceholderQuery']}>“{filterQuery.trim()}”</span>
             </span>
-            <span>Clear the filter to see the whole tree.</span>
+            <span>{t('Clear the filter to see the whole tree.')}</span>
           </div>
         ) : (
           /* TVW-001 (e): reached only by a project with nothing in it at all. The empty *cloud*
@@ -614,8 +616,8 @@ export function ComponentsPanel() {
              its heading (`CLOUD_EMPTY_TEXT`), because a heading that disappears when empty cannot
              tell anyone the runtime exists. */
           <div className={css['PlaceholderMessage']} data-test="component-tree-empty">
-            <span>No components yet</span>
-            <span>Use + in the panel header to create one.</span>
+            <span>{t('No components yet')}</span>
+            <span>{t('Use + in the panel header to create one.')}</span>
           </div>
         )}
         {/* P109 ISL-005 — the project's script files, below every component section. */}

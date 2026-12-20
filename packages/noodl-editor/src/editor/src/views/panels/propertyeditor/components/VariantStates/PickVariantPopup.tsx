@@ -30,6 +30,7 @@ import { UndoActionGroup, UndoQueue } from '@noodl-models/undo-queue-model';
 import { VariantModel } from '@noodl-models/VariantModel';
 
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 
 import { ToastLayer } from '../../../../ToastLayer/ToastLayer';
 import { PickVariantItem } from './PickVariantItem';
@@ -366,7 +367,7 @@ export class PickVariantPopup extends React.Component<PickVariantPopupProps, Sta
                 <Icon icon={IconName.Close} size={IconSize.Small} />
               </div>
               <div className="variant-item-name" style={{ paddingLeft: '0px' }}>
-                None — styles are its own
+                {t('None — styles are its own')}
               </div>
             </div>
           )}

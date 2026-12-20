@@ -49,6 +49,9 @@
  * part that cannot be hook-free — hosting an element built outside React — is {@link ControlHost},
  * which is separate for exactly that reason.
  */
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
+import { localizeGateAction, localizeGateSentence } from '@noodl-utils/localizeNodeHelp';
+
 import classNames from 'classnames';
 import React, { useLayoutEffect, useRef } from 'react';
 
@@ -193,9 +196,9 @@ function withCapability(content: React.ReactNode, capability: PropertyRowCapabil
       <div
         className={CAPABILITY_REASON_CLASS}
         data-test={`capability-reason-${capability.portName}`}
-        title={capability.sentence}
+        title={localizeEditorPhrase(capability.sentence)}
       >
-        {capability.sentence}
+        {localizeEditorPhrase(capability.sentence)}
       </div>
     </div>
   );
@@ -217,7 +220,7 @@ function withGate(content: React.ReactNode, gate: PropertyRowGate) {
       data-gated-port={reason.portName}
       data-test={`gated-port-${reason.portName}`}
       // The sentence still names the row for a pointer that rests on it — as a tooltip, never on screen.
-      title={quiet ? reason.sentence : undefined}
+      title={quiet ? localizeGateSentence(reason.sentence) : undefined}
     >
       <div className={GATED_PORT_CONTROL_CLASS} aria-disabled>
         {content}
@@ -226,13 +229,13 @@ function withGate(content: React.ReactNode, gate: PropertyRowGate) {
       {!quiet && (
         <div className={GATED_PORT_REASON_CLASS} data-test={`gate-reason-${reason.portName}`}>
           {/* Text, never markup: a port's `displayName` reaches this string and a kit node supplies its own. */}
-          <span title={reason.sentence}>{reason.sentence}</span>
+          <span title={localizeGateSentence(reason.sentence)}>{localizeGateSentence(reason.sentence)}</span>
           {onFocusGate && (
             <button
               type="button"
               className={GATED_PORT_LINK_CLASS}
               data-test={`gate-link-${reason.portName}`}
-              title={`Go to ${reason.gateLabel}`}
+              title={localizeGateAction(`Go to ${reason.gateLabel}`)}
               onClick={(event) => {
                 // The control underneath is inert, but the wrapper is not: without this the click
                 // also reaches the group header and folds the group the author is being sent into.
@@ -240,7 +243,7 @@ function withGate(content: React.ReactNode, gate: PropertyRowGate) {
                 onFocusGate();
               }}
             >
-              {`Show ${reason.gateLabel}`}
+              {localizeGateAction(`Show ${reason.gateLabel}`)}
             </button>
           )}
         </div>
@@ -250,9 +253,9 @@ function withGate(content: React.ReactNode, gate: PropertyRowGate) {
         <div
           className={GATED_PORT_DEAD_WIRE_CLASS}
           data-test={`gate-dead-wire-${reason.portName}`}
-          title={DEAD_WIRE_SENTENCE}
+          title={localizeEditorPhrase(DEAD_WIRE_SENTENCE)}
         >
-          {DEAD_WIRE_SENTENCE}
+          {localizeEditorPhrase(DEAD_WIRE_SENTENCE)}
         </div>
       )}
     </div>
@@ -277,7 +280,7 @@ function lookOverrideLine(look: PropertyRowLook) {
   if (look.fields && look.fields.length > 0) {
     const labels = look.fields.map((f) => f.label);
     const named = labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}`;
-    const said = `${named} differ${labels.length === 1 ? 's' : ''} from ${look.lookName}`;
+    const said = localizeEditorPhrase(`${named} differ${labels.length === 1 ? 's' : ''} from ${look.lookName}`);
     return (
       <div className={LOOK_OVERRIDE_CLASS} data-test="look-override-line" data-look-fields={look.fields.map((f) => f.name).join(',')}>
         <span title={said}>{said}</span>
@@ -287,13 +290,13 @@ function lookOverrideLine(look: PropertyRowLook) {
             type="button"
             className={LOOK_REVERT_CLASS}
             data-test={`look-revert-${field.name}`}
-            title={field.lookValueText ? `${look.lookName} says ${field.lookValueText}` : `Use ${look.lookName}'s value`}
+            title={localizeEditorPhrase(field.lookValueText ? `${look.lookName} says ${field.lookValueText}` : `Use ${look.lookName}'s value`)}
             onClick={(event) => {
               event.stopPropagation();
               field.onRevert();
             }}
           >
-            Put back {field.label}
+            {localizeEditorPhrase(`Put back ${field.label}`)}
           </button>
         ))}
         {look.fields.length > 1 && look.onRevert && (
@@ -301,20 +304,20 @@ function lookOverrideLine(look: PropertyRowLook) {
             type="button"
             className={LOOK_REVERT_CLASS}
             data-test="look-revert-all"
-            title={`Use ${look.lookName}'s values for all ${look.fields.length}`}
+            title={localizeEditorPhrase(`Use ${look.lookName}'s values for all ${look.fields.length}`)}
             onClick={(event) => {
               event.stopPropagation();
               look.onRevert!();
             }}
           >
-            Put back all
+            {localizeEditorPhrase('Put back all')}
           </button>
         )}
       </div>
     );
   }
 
-  const said = look.lookValueText ? `${look.lookName} says ${look.lookValueText}` : `Overrides ${look.lookName}`;
+  const said = localizeEditorPhrase(look.lookValueText ? `${look.lookName} says ${look.lookValueText}` : `Overrides ${look.lookName}`);
 
   return (
     <div className={LOOK_OVERRIDE_CLASS} data-test="look-override-line">
@@ -325,7 +328,7 @@ function lookOverrideLine(look: PropertyRowLook) {
           type="button"
           className={LOOK_REVERT_CLASS}
           data-test="look-revert"
-          title={`Use ${look.lookName}'s value`}
+          title={localizeEditorPhrase(`Use ${look.lookName}'s value`)}
           onClick={(event) => {
             // As the gate link does: the wrapper is live even where the control is not, and
             // without this the click also reaches the group header and folds the group.
@@ -333,7 +336,7 @@ function lookOverrideLine(look: PropertyRowLook) {
             look.onRevert();
           }}
         >
-          Revert
+          {localizeEditorPhrase('Revert')}
         </button>
       )}
     </div>

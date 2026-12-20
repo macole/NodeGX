@@ -4,6 +4,7 @@ import { IconSize } from '@noodl-core-ui/components/common/Icon';
 import { IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { ContextMenu } from '@noodl-core-ui/components/popups/ContextMenu';
 import { MenuDialogProps } from '@noodl-core-ui/components/popups/MenuDialog';
+import { t } from '@noodl-core-ui/i18n';
 
 import { usageListTitle, wearerLabel, wearerLocation } from '../../format';
 import css from './StyleRow.module.scss';
@@ -121,7 +122,7 @@ export function StyleRow({
   const canOpenUsage = onToggleUsage !== undefined && usageCount !== undefined && usageCount > 0;
   const showWearers = canOpenUsage && isUsageOpen && wearers !== undefined;
 
-  const usageText = usageCount === 0 ? 'unused' : `${usageCount}×`;
+  const usageText = usageCount === 0 ? t('unused') : `${usageCount}×`;
 
   /**
    * 🔴 **"Used by 3 nodes" is a LIE on a row where one of the three is a Look**, and `usageCount`
@@ -187,7 +188,7 @@ export function StyleRow({
         )}
 
         <span className={css['Badge']} data-test={`style-row-badge-${name}`}>
-          {layer}
+          {t(layer)}
         </span>
 
         {usageCount !== undefined &&

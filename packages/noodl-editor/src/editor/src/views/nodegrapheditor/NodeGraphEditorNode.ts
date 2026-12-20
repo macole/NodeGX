@@ -4,6 +4,8 @@ import { AiAssistantModel } from '@noodl-models/AiAssistant';
 import { ComponentModel } from '@noodl-models/componentmodel';
 import { NodeGraphNode } from '@noodl-models/nodegraphmodel';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { ProjectModel } from '../../models/projectmodel';
 import { NodeGraphEditor } from '../nodegrapheditor';
 import PopupLayer from '../popuplayer';
@@ -246,7 +248,7 @@ export class NodeGraphEditorNode {
               x: evt.pageX,
               y: evt.pageY,
               position: 'bottom',
-              content: health.message
+              content: t(health.message)
             });
           } else if (this.model.hasComment()) {
             // CAN-004: the stripe says a comment exists; hovering reads it, so

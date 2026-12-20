@@ -208,9 +208,9 @@ export function EditorTopbar({
           {/* PAR-003: accent-soft + accent glyph per the mock's `.icon-btn.accent`
               add-node button. IconButtonState.Active carries exactly that
               treatment (UIX-004 accent pill) on the shared primitive. */}
-          <Tooltip content="Add node to graph">
+          <Tooltip content={t('Add node to graph')}>
             <IconButton
-              ariaLabel="Add node to graph"
+              ariaLabel={t('Add node to graph')}
               icon={IconName.Plus}
               state={IconButtonState.Active}
               variant={IconButtonVariant.Transparent}
@@ -220,27 +220,27 @@ export function EditorTopbar({
         </div>
 
         <div className={css['is-padded']}>
-          <Tooltip content="Navigate back">
+          <Tooltip content={t('Navigate back')}>
             <IconButton
-              ariaLabel="Navigate back"
+              ariaLabel={t('Navigate back')}
               variant={IconButtonVariant.Transparent}
               icon={IconName.CaretLeft}
               onClick={onUrlNavigateBack}
               isDisabled={!navigationState.canGoBack}
             />
           </Tooltip>
-          <Tooltip content="Navigate forward">
+          <Tooltip content={t('Navigate forward')}>
             <IconButton
-              ariaLabel="Navigate forward"
+              ariaLabel={t('Navigate forward')}
               variant={IconButtonVariant.Transparent}
               icon={IconName.CaretRight}
               onClick={onUrlNavigateForward}
               isDisabled={!navigationState.canGoForward}
             />
           </Tooltip>
-          <Tooltip content="Refresh preview" fineType={Keybindings.REFRESH_PREVIEW.label}>
+          <Tooltip content={t('Refresh preview')} fineType={Keybindings.REFRESH_PREVIEW.label}>
             <IconButton
-              ariaLabel="Refresh preview"
+              ariaLabel={t('Refresh preview')}
               icon={IconName.Refresh}
               variant={IconButtonVariant.Transparent}
               onClick={() => EventDispatcher.instance.emit('viewer-refresh')}
@@ -260,7 +260,7 @@ export function EditorTopbar({
         {!isTiny && (
           <>
             <MenuDialog
-              title="Preview routes"
+              title={t('Preview routes')}
               width={MenuDialogWidth.Large}
               isVisible={isRouteListVisible}
               onClose={() => setIsRouteListVisible(false)}
@@ -302,9 +302,9 @@ export function EditorTopbar({
             </div>
 
             <div className={css['is-padded-s']}>
-              <Tooltip content="Open dev tools" fineType={Keybindings.OPEN_DEVTOOLS.label}>
+              <Tooltip content={t('Open dev tools')} fineType={Keybindings.OPEN_DEVTOOLS.label}>
                 <IconButton
-                  ariaLabel="Open dev tools"
+                  ariaLabel={t('Open dev tools')}
                   icon={IconName.Bug}
                   variant={IconButtonVariant.Transparent}
                   onClick={() => EventDispatcher.instance.emit('viewer-open-devtools')}
@@ -318,7 +318,7 @@ export function EditorTopbar({
       <div className={css['RightSide']}>
         {instance.warningsAmount > 0 && (
           <div className={classNames(css['is-padded'], css['WarningsChip'])} ref={warningButtonRef}>
-            <Tooltip content="Show warnings">
+            <Tooltip content={t('Show warnings')}>
               <IconButton
                 id="editortopbar-warning-button"
                 variant={IconButtonVariant.Transparent}
@@ -332,7 +332,7 @@ export function EditorTopbar({
         )}
 
         <div ref={screenSizeTrigger}>
-          <Tooltip content="Preview screen size" UNSAFE_triggerClassName={css.TooltipPositioner}>
+          <Tooltip content={t('Preview screen size')} UNSAFE_triggerClassName={css.TooltipPositioner}>
             <div
               className={classNames(css['ZoomSelect'], css['TopbarSelect'])}
               onClick={() => setIsSizeDialogVisible(true)}
@@ -343,7 +343,7 @@ export function EditorTopbar({
           </Tooltip>
 
           <MenuDialog
-            title="Preview screen size"
+            title={t('Preview screen size')}
             width={MenuDialogWidth.Medium}
             isVisible={isSizeDialogVisible}
             triggerRef={screenSizeTrigger}
@@ -352,7 +352,7 @@ export function EditorTopbar({
               if (typeof size === 'string') return size;
 
               return {
-                label: size.name + (size.width ? ` (${size.width} x ${size.height})` : ''),
+                label: t(size.name) + (size.width ? ` (${size.width} x ${size.height})` : ''),
                 icon: getIconFromScreenSizeGroupName(size.group),
                 isHighlighted: size.width === currentScreenSize.width && size.height === currentScreenSize.height,
                 onClick: () => onPreviewSizeChanged(size.width, size.height, size.width ? size.name : null)
@@ -362,7 +362,7 @@ export function EditorTopbar({
         </div>
 
         <div ref={zoomLevelTrigger}>
-          <Tooltip content="Preview zoom level" UNSAFE_triggerClassName={css.TooltipPositioner}>
+          <Tooltip content={t('Preview zoom level')} UNSAFE_triggerClassName={css.TooltipPositioner}>
             <div
               className={classNames(css['ZoomSelect'], css['TopbarSelect'])}
               onClick={() => setIsZoomDialogVisible(true)}
@@ -373,13 +373,13 @@ export function EditorTopbar({
           </Tooltip>
 
           <MenuDialog
-            title="Preview zoom level"
+            title={t('Preview zoom level')}
             width={MenuDialogWidth.Small}
             isVisible={isZoomDialogVisible}
             onClose={() => setIsZoomDialogVisible(false)}
             triggerRef={zoomLevelTrigger}
             items={zoomLevelOptions.map((level) => ({
-              label: level.label,
+              label: t(level.label),
               isHighlighted: zoomFactor === level.value,
               onClick: () => setZoomFactor(level.value)
             }))}
@@ -393,9 +393,9 @@ export function EditorTopbar({
             no context, and choosing one moved the preview and Layers (CMG-011 row 4). */}
         {isSmall && (
           <div ref={moreMenuTrigger}>
-            <Tooltip content="More: preview layout, dev tools" UNSAFE_triggerClassName={css.TooltipPositioner}>
+            <Tooltip content={t('More: preview layout, dev tools')} UNSAFE_triggerClassName={css.TooltipPositioner}>
               <IconButton
-                ariaLabel="More: preview layout, dev tools"
+                ariaLabel={t('More: preview layout, dev tools')}
                 icon={IconName.DotsThreeHorizontal}
                 variant={IconButtonVariant.Transparent}
                 onClick={() => setIsMoreMenuVisible(true)}
@@ -404,26 +404,26 @@ export function EditorTopbar({
             </Tooltip>
 
             <MenuDialog
-              title="More"
+              title={t('More')}
               width={MenuDialogWidth.Medium}
               isVisible={isMoreMenuVisible}
               onClose={() => setIsMoreMenuVisible(false)}
               triggerRef={moreMenuTrigger}
               items={[
                 {
-                  label: 'Split workspace vertically',
+                  label: t('Split workspace vertically'),
                   icon: IconName.VerticalSplit,
                   isHighlighted: documentLayout === 'vertical',
                   onClick: () => setDocumentLayout('vertical')
                 },
                 {
-                  label: 'Split workspace horizontally',
+                  label: t('Split workspace horizontally'),
                   icon: IconName.HorizontalSplit,
                   isHighlighted: documentLayout === 'horizontal',
                   onClick: () => setDocumentLayout('horizontal')
                 },
                 {
-                  label: 'Detach preview from editor',
+                  label: t('Detach preview from editor'),
                   icon: IconName.Cards,
                   isHighlighted: documentLayout === 'detachedPreview',
                   onClick: () => {
@@ -435,7 +435,7 @@ export function EditorTopbar({
                   ? [
                       'divider' as const,
                       {
-                        label: 'Open dev tools',
+                        label: t('Open dev tools'),
                         icon: IconName.Bug,
                         onClick: () => EventDispatcher.instance.emit('viewer-open-devtools')
                       }
@@ -448,9 +448,9 @@ export function EditorTopbar({
 
         {!isSmall && (
           <div className={css['is-padded']}>
-            <Tooltip content="Split workspace vertically">
+            <Tooltip content={t('Split workspace vertically')}>
               <IconButton
-                ariaLabel="Split workspace vertically"
+                ariaLabel={t('Split workspace vertically')}
                 icon={IconName.VerticalSplit}
                 variant={IconButtonVariant.Transparent}
                 onClick={() => setDocumentLayout('vertical')}
@@ -458,9 +458,9 @@ export function EditorTopbar({
               />
             </Tooltip>
 
-            <Tooltip content="Split workspace horizontally">
+            <Tooltip content={t('Split workspace horizontally')}>
               <IconButton
-                ariaLabel="Split workspace horizontally"
+                ariaLabel={t('Split workspace horizontally')}
                 icon={IconName.HorizontalSplit}
                 variant={IconButtonVariant.Transparent}
                 onClick={() => setDocumentLayout('horizontal')}
@@ -468,9 +468,9 @@ export function EditorTopbar({
               />
             </Tooltip>
 
-            <Tooltip content="Detach preview from editor">
+            <Tooltip content={t('Detach preview from editor')}>
               <IconButton
-                ariaLabel="Detach preview from editor"
+                ariaLabel={t('Detach preview from editor')}
                 icon={IconName.Cards}
                 variant={IconButtonVariant.Transparent}
                 onClick={() => {
@@ -488,7 +488,7 @@ export function EditorTopbar({
             presentation swap only. */}
         <div className={css['is-padded-l']}>
           <div className={css.ModeSegmented} role="group" aria-label={t('Editor mode')}>
-            <Tooltip content="Design mode" fineType={Keybindings.TOGGLE_PREVIEW_MODE.label}>
+            <Tooltip content={t('Design mode')} fineType={Keybindings.TOGGLE_PREVIEW_MODE.label}>
               <button
                 className={classNames(css.ModeSegmentedButton, !previewMode && css['is-active'])}
                 aria-pressed={!previewMode}
@@ -498,7 +498,7 @@ export function EditorTopbar({
                 {isSmall ? <Icon icon={IconName.Pencil} size={IconSize.Small} /> : t('Design')}
               </button>
             </Tooltip>
-            <Tooltip content="Preview mode" fineType={Keybindings.TOGGLE_PREVIEW_MODE.label}>
+            <Tooltip content={t('Preview mode')} fineType={Keybindings.TOGGLE_PREVIEW_MODE.label}>
               <button
                 className={classNames(css.ModeSegmentedButton, previewMode && css['is-active'])}
                 aria-pressed={previewMode}
@@ -513,8 +513,8 @@ export function EditorTopbar({
 
         <span ref={deployButtonRef}>
           <PrimaryButton
-            label={isSmall ? '' : 'Deploy'}
-            ariaLabel={isSmall ? 'Deploy' : undefined}
+            label={isSmall ? '' : t('Deploy')}
+            ariaLabel={isSmall ? t('Deploy') : undefined}
             icon={IconName.Deploy}
             isDisabled={deployIsDisabled}
             onClick={() => setIsDeployVisible(true)}
@@ -527,7 +527,7 @@ export function EditorTopbar({
       <DeployPopup isVisible={isDeployVisible} onClose={() => setIsDeployVisible(false)} triggerRef={deployButtonRef} />
 
       <MenuDialog
-        title="Warnings"
+        title={t('Warnings')}
         isVisible={isWarningsDialogVisible}
         onClose={() => setIsWarningsDialogVisible(false)}
         triggerRef={warningButtonRef}

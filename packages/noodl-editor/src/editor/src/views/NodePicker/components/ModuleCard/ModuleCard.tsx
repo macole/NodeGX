@@ -14,6 +14,7 @@ import { PrimaryButton, PrimaryButtonVariant } from '@noodl-core-ui/components/i
 import { Text } from '@noodl-core-ui/components/typography/Text';
 import { TextType } from '@noodl-core-ui/components/typography/Text/Text';
 import { Title, TitleVariant } from '@noodl-core-ui/components/typography/Title';
+import { t } from '@noodl-core-ui/i18n';
 
 import { ToastLayer } from '../../../ToastLayer/ToastLayer';
 import { useNodePickerContext } from '../../NodePicker.context';
@@ -46,8 +47,6 @@ const endpoint = getContentEndpoint();
  * because it is the only one of the four that does not call `getDocsEndpoint`
  * and so did not turn up in the sweep that found them.
  */
-const docsEndpoint = getDocsEndpoint();
-
 export function ModuleCard(module: ModuleCardProps) {
   const { label, desc, icon, project, docs, tags } = module;
   const context = useNodePickerContext();
@@ -150,21 +149,21 @@ export function ModuleCard(module: ModuleCardProps) {
               page is written for it and nothing here has to be remembered.
             */}
             {hasLibraryDocsPage(docs) && (
-              <PrimaryButton variant={PrimaryButtonVariant.Ghost} label="Read docs" href={docsEndpoint + docs} />
+              <PrimaryButton variant={PrimaryButtonVariant.Ghost} label="Read docs" href={getDocsEndpoint() + docs} />
             )}
           </div>
         </div>
 
         <div className={css['ImportIndicator']}>
           <Title isCentered hasBottomSpacing>
-            {isPrefab ? 'Cloning prefab' : 'Installing module'}
+            {t(isPrefab ? 'Cloning prefab' : 'Installing module')}
           </Title>
           <ActivityIndicator />
         </div>
 
         <div className={css['SuccessToast']}>
           <Title variant={TitleVariant.Success} isCentered hasBottomSpacing>
-            Successfully {isPrefab ? 'cloned' : 'installed'}
+            {t(isPrefab ? 'Successfully cloned' : 'Successfully installed')}
           </Title>
           <Text>{label}</Text>
         </div>

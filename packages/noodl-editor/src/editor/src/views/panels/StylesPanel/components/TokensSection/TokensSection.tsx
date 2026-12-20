@@ -31,6 +31,8 @@ import { isComposerCategory } from '@nodegx/project-contract/token-codecs';
 import { useProjectDesignTokenContext } from '@noodl-contexts/ProjectDesignTokenContext';
 import React, { useEffect, useRef, useState } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { ProjectModel } from '@noodl-models/projectmodel';
 import { StyleTokenRecord, TokenCategoryGroup, TokenResolver, groupForTokenCategory } from '@noodl-models/StyleTokensModel';
 import { tokenNameFromInput, tokenNameProblem } from '@noodl-models/StyleTokensModel/tokenName';
@@ -168,8 +170,8 @@ export function TokenGroupSection({ section, isOpen, onOpenChange, isFirst, rese
       type="button"
       className={css['SectionAdd']}
       data-test={`section-add-${section.id}`}
-      title={`Add a ${section.title.toLowerCase()} token`}
-      aria-label={`Add a ${section.title.toLowerCase()} token`}
+      title={t('Add a {section} token', { section: t(section.title) })}
+      aria-label={t('Add a {section} token', { section: t(section.title) })}
       onClick={() => {
         setIsAdding(true);
         onOpenChange(true);
@@ -304,20 +306,20 @@ function AddTokenRow({
         )}
       </div>
       <div className={css['AddTokenLine']}>
-        <span className={css['AddTokenLabel']}>Starts as</span>
+        <span className={css['AddTokenLabel']}>{t('Starts as')}</span>
         <input
           className={css['InlineInput']}
           value={value}
           spellCheck={false}
-          aria-label="Starting value"
+          aria-label={t('Starting value')}
           data-test="add-token-value"
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={onKey}
         />
         <button type="button" className={css['AddTokenButton']} data-test="add-token-submit" onClick={submit}>
-          Add
+          {t('Add')}
         </button>
-        <button type="button" className={css['AddTokenCancel']} onClick={onCancel} title="Cancel (Escape)">
+        <button type="button" className={css['AddTokenCancel']} onClick={onCancel} title={t('Cancel (Escape)')}>
           ✕
         </button>
       </div>

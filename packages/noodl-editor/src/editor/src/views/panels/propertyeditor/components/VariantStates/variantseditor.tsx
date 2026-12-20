@@ -18,6 +18,7 @@ import { createRoot, Root } from 'react-dom/client';
 import { ProjectModel } from '@noodl-models/projectmodel';
 
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 
 import PopupLayer from '../../../../popuplayer';
 import { revealStyle } from '../../../StylesPanel/stylesPanelRoute';
@@ -106,14 +107,14 @@ export class VariantsEditor extends React.Component<VariantsEditorProps, State> 
       // styles are its own" is the OTHER legal state of the model, stated.
       content = (
         <div className="variants-section panel-head-row">
-          <span className="panel-head-row-label">Look</span>
+          <span className="panel-head-row-label">{t('Look')}</span>
           <button
             type="button"
             className="panel-head-row-field"
             data-test="look-row-field"
             onClick={this.onPickVariant.bind(this)}
           >
-            <span className="panel-head-row-value is-placeholder">None — styles are its own</span>
+            <span className="panel-head-row-value is-placeholder">{t('None — styles are its own')}</span>
             <Icon icon={IconName.CaretDownUp} UNSAFE_className="panel-head-row-glyph" />
           </button>
         </div>
@@ -122,7 +123,7 @@ export class VariantsEditor extends React.Component<VariantsEditorProps, State> 
       // Wearing a Look — design §3.1.
       content = (
         <div className="variants-section panel-head-row">
-          <span className="panel-head-row-label">Look</span>
+          <span className="panel-head-row-label">{t('Look')}</span>
           <button
             type="button"
             className="panel-head-row-field"
@@ -139,7 +140,7 @@ export class VariantsEditor extends React.Component<VariantsEditorProps, State> 
       // missed, and it was the header a person reads while editing.
       content = (
         <div style={{ width: '100%' }}>
-          <div className="variants-edit-mode-header">Editing the Look</div>
+          <div className="variants-edit-mode-header">{t('Editing the Look')}</div>
           <div className="variants-section">
             <label>{this.state.variant.name}</label>
             <button
@@ -147,7 +148,7 @@ export class VariantsEditor extends React.Component<VariantsEditorProps, State> 
               style={{ marginLeft: 'auto', width: '78px' }}
               onClick={this.onDoneEditingVariant.bind(this)}
             >
-              Close
+              {t('Close')}
             </button>
           </div>
         </div>

@@ -14,6 +14,7 @@
 import React, { createContext, useContext } from 'react';
 
 import { MenuDialogItem, MenuDialogWidth } from '@noodl-core-ui/components/popups/MenuDialog';
+import { localizeEditorPhrase } from '../../../../utils/localizeEditorPhrase';
 
 import { ProjectModel } from '@noodl-models/projectmodel';
 
@@ -52,7 +53,7 @@ export function HeaderHonestyLabel({ header }: { header: HeaderHonesty | null })
         component: () => (
           <div className={css['HonestyNote']} data-test="honesty-note">
             <Mark />
-            <span>{header.note}</span>
+            <span>{localizeEditorPhrase(header.note)}</span>
           </div>
         )
       }
@@ -62,25 +63,31 @@ export function HeaderHonestyLabel({ header }: { header: HeaderHonesty | null })
       for (const row of header.components) {
         items.push({
           label: row.label,
-          endSlot: row.detail,
+          endSlot: localizeEditorPhrase(row.detail),
           testId: `honesty-component-${row.component}`,
           onClick: () => openComponent(row.component)
         });
       }
     }
-    showContextMenuInPopup({ title: header.menuTitle, items, width: MenuDialogWidth.Large, attachTo: anchor, position: 'bottom' });
+    showContextMenuInPopup({
+      title: localizeEditorPhrase(header.menuTitle),
+      items,
+      width: MenuDialogWidth.Large,
+      attachTo: anchor,
+      position: 'bottom'
+    });
   };
 
   return (
     <button
       type="button"
       className={css['HeaderHonesty']}
-      title={header.title}
-      aria-label={header.menuTitle}
+      title={localizeEditorPhrase(header.title)}
+      aria-label={localizeEditorPhrase(header.menuTitle)}
       data-test="components-panel-honesty"
       onClick={(e) => open(e.currentTarget)}
     >
-      {header.text}
+      {localizeEditorPhrase(header.text)}
     </button>
   );
 }
@@ -98,21 +105,32 @@ export function RowHonestyLabel({ componentName }: { componentName: string | und
   const open = (anchor: HTMLElement) => {
     const items: (MenuDialogItem | 'divider')[] = row.parts.map((part) => ({
       label: part.label,
-      endSlot: part.detail,
+      endSlot: localizeEditorPhrase(part.detail),
       testId: `honesty-part-${part.id}`,
       onClick: () => {
         navigateToInstance(componentName, part.id);
       }
     }));
-    if (row.more > 0) items.push({ label: `+${row.more} more script ${row.more === 1 ? 'node' : 'nodes'}`, isDisabled: true });
-    showContextMenuInPopup({ title: row.menuTitle, items, width: MenuDialogWidth.Large, attachTo: anchor, position: 'bottom' });
+    if (row.more > 0) {
+      items.push({
+        label: localizeEditorPhrase(`+${row.more} more script ${row.more === 1 ? 'node' : 'nodes'}`),
+        isDisabled: true
+      });
+    }
+    showContextMenuInPopup({
+      title: localizeEditorPhrase(row.menuTitle),
+      items,
+      width: MenuDialogWidth.Large,
+      attachTo: anchor,
+      position: 'bottom'
+    });
   };
 
   return (
     <button
       type="button"
       className={css['HonestyMeta']}
-      title={row.title}
+      title={localizeEditorPhrase(row.title)}
       data-test="component-tree-honesty"
       data-percent={row.text}
       onClick={(e) => {

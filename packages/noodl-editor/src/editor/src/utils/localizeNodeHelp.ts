@@ -40,6 +40,49 @@ export function localizePortHelpText(source: string | undefined): string | undef
   return fromTable(nodePortHelpJa, source) ?? source;
 }
 
+function jaCondition(text: string): string {
+  return text
+    .replace(/\bis not set\b/g, 'が未設定')
+    .replace(/\bis not ([^,]+?)(?=,| and | or |$)/g, 'が $1 ではない')
+    .replace(/\bis on\b/g, 'がオン')
+    .replace(/\bis off\b/g, 'がオフ')
+    .replace(/\bis\b/g, 'が')
+    .replace(/, or /g, '、または ')
+    .replace(/\bor\b/g, 'または')
+    .replace(/\band\b/g, 'かつ');
+}
+
+/** Japanese for a generated gate sentence. Tests keep the English source. */
+export function localizeGateSentence(source: string | undefined): string | undefined {
+  if (!source || getUiLocale() !== 'ja') return source;
+
+  const patterns: Array<[RegExp, (label: string, condition: string) => string]> = [
+    [/^(.*) applies only when (.*)\.$/, (label, condition) => `${label} は、${jaCondition(condition)} のときだけ使えます。`],
+    [/^(.*) applies once (.*)\.$/, (label, condition) => `${label} は、${jaCondition(condition)} になると使えます。`],
+    [/^(.*) applies when (.*)\.$/, (label, condition) => `${label} は、${jaCondition(condition)} のときに使えます。`],
+    [/^(.*) apply only when (.*)\.$/, (label, condition) => `${label} は、${jaCondition(condition)} のときだけ使えます。`],
+    [/^(.*) apply once (.*)\.$/, (label, condition) => `${label} は、${jaCondition(condition)} になると使えます。`],
+    [/^(.*) apply when (.*)\.$/, (label, condition) => `${label} は、${jaCondition(condition)} のときに使えます。`]
+  ];
+
+  const switched = source.match(/^(.*) (?:are|is) switched off by (.*)\.$/);
+  if (switched) return `${switched[1]} は、${switched[2]} でオフになっています。`;
+
+  for (const [pattern, render] of patterns) {
+    const match = source.match(pattern);
+    if (match) return render(match[1].replace(/ and /g, ' と '), match[2]);
+  }
+  return source;
+}
+
+export function localizeGateAction(source: string): string {
+  if (getUiLocale() !== 'ja') return source;
+  if (source === 'Turn on') return 'オンにする';
+  if (source.startsWith('Show ')) return `${source.slice(5)} を表示`;
+  if (source.startsWith('Go to ')) return `${source.slice(6)} へ移動`;
+  return source;
+}
+
 export function localizeNodeDocs(docs: NodeDocsContent): string {
   if (getUiLocale() !== 'ja') return docs.html;
 

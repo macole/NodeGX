@@ -74,10 +74,10 @@ export function NodePickerRail({
             aria-current={activeCategory === category.name}
             disabled={isEmpty}
             onClick={() => onSelectCategory(activeCategory === category.name ? null : category.name)}
-            title={category.name}
+            title={t(category.name)}
           >
             <span className={classNames(css['Dot'], css[`Dot--tint-${category.tint}`])} />
-            <span className={css['Label']}>{category.name}</span>
+            <span className={css['Label']}>{t(category.name)}</span>
             <span className={css['Count']}>{category.count}</span>
           </button>
         );

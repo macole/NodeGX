@@ -32,6 +32,20 @@ export const EXTERNAL_LINKS = {
   discord: 'https://discord.gg/dZw4w5pKf9'
 } as const;
 
+/**
+ * Japanese readers of this fork are sent to the fork's Japanese docs.
+ * The constant above stays the upstream English site, so a test or a script
+ * that never switches locale still sees the origin the rest of the repo names.
+ * Call this when the link is opened, not when the module loads: the editor
+ * chooses the language after its modules have been imported.
+ */
+export function docsHomeUrl(): string {
+  if (typeof document !== 'undefined' && document.documentElement.lang === 'ja') {
+    return 'https://macole.github.io/NodeGX/ja/';
+  }
+  return EXTERNAL_LINKS.docs;
+}
+
 export type ExternalLinkId = keyof typeof EXTERNAL_LINKS;
 
 /**

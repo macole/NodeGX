@@ -1,5 +1,7 @@
 import React, { CSSProperties } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { NodePickerCard } from '../NodePickerCard';
 import { PickerGroup, PickerItem } from '../../NodePicker.search';
 import css from './NodePickerResults.module.scss';
@@ -35,7 +37,7 @@ export function NodePickerResults({
       {groups.map((group) => (
         <section key={group.key} className={css['Group']}>
           <div className={css['GroupHead']}>
-            <h3 className={css['GroupTitle']}>{group.title}</h3>
+            <h3 className={css['GroupTitle']}>{t(group.title)}</h3>
             <span className={css['GroupCount']}>{group.items.length}</span>
             <span className={css['GroupRule']} />
           </div>

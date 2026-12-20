@@ -2,6 +2,9 @@ import classNames from 'classnames';
 import React from 'react';
 
 import { ActivityIndicator, ActivityIndicatorColor } from '@noodl-core-ui/components/common/ActivityIndicator';
+import { t } from '@noodl-core-ui/i18n';
+
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 
 import css from './ToastCard.module.scss';
 
@@ -65,8 +68,10 @@ export function ToastCard({
   actions,
   onClose
 }: ToastProps) {
-  const heading = title ?? (typeof message === 'string' ? message : undefined);
-  const body = title ? message : typeof message === 'string' ? undefined : message;
+  const shownTitle = title ? localizeEditorPhrase(title) : title;
+  const shownMessage = typeof message === 'string' ? localizeEditorPhrase(message) : message;
+  const heading = shownTitle ?? (typeof shownMessage === 'string' ? shownMessage : undefined);
+  const body = shownTitle ? shownMessage : typeof shownMessage === 'string' ? undefined : shownMessage;
 
   return (
     <div className={classNames(css['Root'], css[type])} role={type === ToastType.Danger ? 'alert' : 'status'}>
@@ -95,7 +100,7 @@ export function ToastCard({
                 className={classNames(css['ActionButton'], action.quiet && css['is-quiet'])}
                 onClick={action.onClick}
               >
-                {action.label}
+                {t(action.label)}
               </button>
             ))}
           </div>
@@ -105,7 +110,7 @@ export function ToastCard({
       {typeof progress !== 'undefined' && <div className={css['ProgressBar']} style={{ width: `${progress}%` }} />}
 
       {onClose && (
-        <button type="button" className={css['Close']} aria-label="Dismiss" onClick={onClose}>
+        <button type="button" className={css['Close']} aria-label={t('Dismiss')} onClick={onClose}>
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
             <path d="m4 4 8 8M12 4l-8 8" />
           </svg>

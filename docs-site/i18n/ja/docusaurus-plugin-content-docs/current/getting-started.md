@@ -5,6 +5,15 @@ sidebar_position: 1
 
 *NodeGX 0.1.0 を説明しています。* このページは NodeGX エディタの話です。NodeGX の使い方の一つです（[NodeGX の使い方](./three-ways.md)）。アプリを一度も作ったことがなければ、先に [learn.nodegx.io](https://learn.nodegx.io/) を見てください。
 
+日本語版のエディタは、[GitHub のリリース](https://github.com/macole/NodeGX/releases/latest) から入れられます。画面は起動時に日本語です。入れ方は次のとおりです。
+
+- macOS Apple Silicon: [NodeGX-0.4.7-mac-arm64.dmg](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-mac-arm64.dmg)
+- macOS Intel: [NodeGX-0.4.7-mac-x64.dmg](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-mac-x64.dmg)
+- Windows: [NodeGX-0.4.7-win-x64.exe](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-win-x64.exe)
+- Linux: [AppImage](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-linux-x86_64.AppImage)、[.deb](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-linux-amd64.deb)、[.rpm](https://github.com/macole/NodeGX/releases/latest/download/NodeGX-0.4.7-linux-x86_64.rpm)
+
+このフォークの配布物は未署名です。macOS では Applications に入れたあと `xattr -dr com.apple.quarantine /Applications/NodeGX.app` を実行します。Windows では SmartScreen が出たら「詳細情報」から実行します。
+
 エディタだけで、データ付きの二ページのアプリを、実際に動くところまで作ります。コードは要りません。あとから足すこともできます。NodeGX が入って開いていることだけを前提にします。まだなら、先に [概念](./concepts/index.md) を読んでください。とくに [信号と値](./concepts/signal-vs-value.md) です。信号と値が具体的になると、下の配線が分かりやすくなります。
 
 終わるころには、**Home** ページと **About** ページ、ページを移るボタン、Array から描いた小さな一覧があります。

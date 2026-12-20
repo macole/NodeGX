@@ -7,6 +7,7 @@ import { PropertyPanelSelectInput } from '@noodl-core-ui/components/property-pan
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { PanelRow } from '@noodl-core-ui/components/sidebar/PanelRow';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 
 import { EventDispatcher } from '../../../../../../shared/utils/EventDispatcher';
 import { scanForLegacyPatterns } from '../../../../models/migration';
@@ -100,8 +101,10 @@ export function RuntimeSection() {
       {findings.length > 0 && (
         <Box hasTopSpacing>
           <Text hasBottomSpacing>
-            Compatibility scan found {findings.length} use{findings.length === 1 ? '' : 's'} of APIs removed in React
-            19. The preview is the real test — check these if something breaks:
+            {t(
+              'Compatibility scan found {count} use{plural} of APIs removed in React 19. The preview is the real test — check these if something breaks:',
+              { count: findings.length, plural: findings.length === 1 ? '' : 's' }
+            )}
           </Text>
           {findings.slice(0, 20).map((finding, i) => (
             <Text key={i} className={css.Breakable} textType={TextType.Secondary}>
@@ -110,7 +113,9 @@ export function RuntimeSection() {
             </Text>
           ))}
           {findings.length > 20 && (
-            <Text textType={TextType.Secondary}>…and {findings.length - 20} more (see DevTools console).</Text>
+            <Text textType={TextType.Secondary}>
+              {t('…and {count} more (see DevTools console).', { count: findings.length - 20 })}
+            </Text>
           )}
         </Box>
       )}

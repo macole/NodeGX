@@ -1,3 +1,4 @@
+import { tLoose } from '@noodl-core-ui/i18n';
 import { Slot } from '@noodl-core-ui/types/global';
 import classNames from 'classnames';
 import React from 'react';
@@ -46,7 +47,7 @@ export function Title({
         hasBottomSpacing && css['has-bottom-spacing']
       ])}
     >
-      {children}
+      {typeof children === 'string' ? tLoose(children) : children}
     </h2>
   );
 }

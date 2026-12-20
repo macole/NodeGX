@@ -12,7 +12,7 @@ import React from 'react';
 
 import { platform } from '@noodl/platform';
 
-import { EXTERNAL_LINKS } from '@noodl-core-ui/constants/externalLinks';
+import { docsHomeUrl, EXTERNAL_LINKS } from '@noodl-core-ui/constants/externalLinks';
 import { t } from '@noodl-core-ui/i18n';
 
 import { useLauncherContext } from '../../LauncherContext';
@@ -40,7 +40,7 @@ export function LauncherFooter({}: LauncherFooterProps) {
 
   return (
     <footer className={css['Root']}>
-      <FooterLink href={EXTERNAL_LINKS.docs}>Documentation</FooterLink>
+      <FooterLink href={docsHomeUrl()}>Documentation</FooterLink>
       <FooterLink href={EXTERNAL_LINKS.youtube}>YouTube</FooterLink>
       <FooterLink href={EXTERNAL_LINKS.discord}>Discord</FooterLink>
       <div className={css['Spacer']} />

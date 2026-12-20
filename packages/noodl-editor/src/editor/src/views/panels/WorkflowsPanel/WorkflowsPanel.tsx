@@ -7,6 +7,8 @@ import { IconName } from '@noodl-core-ui/components/common/Icon';
 import { IconButton, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { Tooltip } from '@noodl-core-ui/components/popups/Tooltip';
 import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
+import { t } from '@noodl-core-ui/i18n';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 
 import { ProjectModel } from '@noodl-models/projectmodel';
 import { SidebarModel, SidebarModelEvent } from '@noodl-models/sidebar/sidebarmodel';
@@ -193,17 +195,17 @@ export function WorkflowsPanel() {
           // F33: the run route answers only on completion, behind a hard
           // 30-second request ceiling. A `wait` step legitimately outlives it,
           // and calling that a failure was the lie WFA-002 removed.
-          setStatus('Still running — it outlived the request ceiling. Watch it in Execution History.');
+          setStatus(t('Still running — it outlived the request ceiling. Watch it in Execution History.'));
           return;
         }
 
         const execution = await ipcInvoke<{ error?: string } | null>('execution-history:get', executionId);
         if (!execution || execution.error) {
-          setStatus(`Ran as ${executionId}, but its record could not be read back.`);
+          setStatus(localizeEditorPhrase(`Ran as ${executionId}, but its record could not be read back.`));
           return;
         }
 
-        setStatus(`Ran as ${executionId} — pinned to the canvas.`);
+        setStatus(localizeEditorPhrase(`Ran as ${executionId} — pinned to the canvas.`));
         EventDispatcher.instance.emit('execution:pinToCanvas', { execution });
       }),
     [guard, service]
@@ -217,8 +219,8 @@ export function WorkflowsPanel() {
         await refresh();
         setStatus(
           project?.written
-            ? `Deleted from the backend and from ${project.file}.`
-            : `Deleted from the backend only${project?.reason ? `: ${project.reason}` : ''}.`
+            ? localizeEditorPhrase(`Deleted from the backend and from ${project.file}.`)
+            : localizeEditorPhrase(`Deleted from the backend only${project?.reason ? `: ${project.reason}` : ''}.`)
         );
       }),
     [guard, refresh, service]
@@ -270,7 +272,7 @@ export function WorkflowsPanel() {
   const startedBy = (id: string) =>
     (projectFile?.triggers ?? [])
       .filter((t) => t.target?.kind === 'workflow' && t.target?.name === id)
-      .map((t) => TRIGGER_WORDS[t.type ?? ''] ?? 'a trigger');
+      .map((trigger) => t(TRIGGER_WORDS[trigger.type ?? ''] ?? 'a trigger'));
   const defaultBackendId = creatable[0]?.id ?? '';
 
   const create = useCallback(
@@ -283,7 +285,7 @@ export function WorkflowsPanel() {
         const backend = backends.find((b) => b.id === backendId);
         if (!backendId || !backend) {
           throw new Error(
-            'No running backend to create this workflow on. Start one from the Backend Services panel, then Refresh.'
+            t('No running backend to create this workflow on. Start one from the Backend Services panel, then Refresh.')
           );
         }
         if (!backend.reachable) {
@@ -297,7 +299,7 @@ export function WorkflowsPanel() {
         service.adopt(doc);
         setCreating(false);
         setNewName('');
-        setStatus('Created on the canvas. It is not on the backend until you save it.');
+        setStatus(t('Created on the canvas. It is not on the backend until you save it.'));
       }),
     [guard, newBackendId, newName, service, backends, defaultBackendId]
   );
@@ -319,7 +321,7 @@ export function WorkflowsPanel() {
       headerSlot={
         <>
           <Tooltip
-            content={creatable.length === 0 ? 'No running backend to create a workflow on' : 'New workflow'}
+            content={creatable.length === 0 ? t('No running backend to create a workflow on') : t('New workflow')}
             showAfterMs={300}
           >
             {/* POL-015 slice 2: gated on a backend that can ANSWER, not merely on
@@ -351,32 +353,32 @@ export function WorkflowsPanel() {
           <div className={styles.OpenBar}>
             <div className={styles.OpenTitle}>
               {document.component.displayName}
-              {dirty && <span className={styles.Dirty}> — unsaved</span>}
+              {dirty && <span className={styles.Dirty}>{t(' — unsaved')}</span>}
             </div>
             <div className={styles.OpenMeta}>
-              On {document.ref.backendName}. It starts at {document.stepWords(document.entry)}.
+              {localizeEditorPhrase(`On ${document.ref.backendName}. It starts at ${document.stepWords(document.entry)}.`)}
             </div>
             <div className={styles.Actions}>
               <button className={`${styles.Button} ${styles.Primary}`} onClick={save} disabled={busy || !dirty}>
-                Save
+                {t('Save')}
               </button>
               <button className={styles.Button} onClick={run} disabled={busy}>
-                Run &amp; pin
+                {t('Run & pin')}
               </button>
               <button className={styles.Button} onClick={() => service.close()} disabled={busy}>
-                Close
+                {t('Close')}
               </button>
               <button
                 className={`${styles.Button} ${styles.Danger}`}
                 onClick={() => setConfirmDelete(true)}
                 disabled={busy}
               >
-                Delete
+                {t('Delete')}
               </button>
             </div>
             {confirmDelete && (
               <div className={styles.Actions}>
-                <span className={styles.Status}>Delete it from {document.ref.backendName}?</span>
+                <span className={styles.Status}>{localizeEditorPhrase(`Delete it from ${document.ref.backendName}?`)}</span>
                 <button
                   className={`${styles.Button} ${styles.Danger}`}
                   onClick={() => {
@@ -390,10 +392,10 @@ export function WorkflowsPanel() {
                     });
                   }}
                 >
-                  Yes, delete
+                  {t('Yes, delete')}
                 </button>
                 <button className={styles.Button} onClick={() => setConfirmDelete(false)}>
-                  Keep it
+                  {t('Keep it')}
                 </button>
               </div>
             )}
@@ -408,14 +410,14 @@ export function WorkflowsPanel() {
           what a thrown-and-caught open looks like". Opening a workflow, and now
           reviewing a proposal, are both things you do with nothing open.
         */}
-        {status && <div className={`${styles.Notice} ${styles.Status}`}>{status}</div>}
-        {error && <div className={`${styles.Notice} ${styles.Error}`}>{error}</div>}
+        {status && <div className={`${styles.Notice} ${styles.Status}`}>{localizeEditorPhrase(status)}</div>}
+        {error && <div className={`${styles.Notice} ${styles.Error}`}>{localizeEditorPhrase(error)}</div>}
 
         {creating && (
           <div className={styles.Form}>
             <input
               className={styles.Input}
-              placeholder="Workflow name"
+              placeholder={t('Workflow name')}
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               aria-label="Workflow name"
@@ -434,13 +436,13 @@ export function WorkflowsPanel() {
                 ))}
               </select>
             )}
-            {creatable.length === 1 && <div className={styles.OpenMeta}>On {creatable[0].name}.</div>}
+            {creatable.length === 1 && <div className={styles.OpenMeta}>{localizeEditorPhrase(`On ${creatable[0].name}.`)}</div>}
             <div className={styles.Actions}>
               <button className={`${styles.Button} ${styles.Primary}`} onClick={create} disabled={busy}>
-                Create
+                {t('Create')}
               </button>
               <button className={styles.Button} onClick={() => setCreating(false)}>
-                Cancel
+                {t('Cancel')}
               </button>
             </div>
           </div>
@@ -453,18 +455,17 @@ export function WorkflowsPanel() {
         {!loading && !ownBackendUp && fileWorkflows.length > 0 && (
           <div data-testid="workflows-from-file">
             <div className={styles.Notice}>
-              <strong className={styles.NoticeTitle}>This project&rsquo;s workflows, from nodegx.automations.json.</strong>
-              They can&rsquo;t be opened, changed or run until this project&rsquo;s backend is running: the canvas
-              draws each step from what the backend says it can do. Start it from the Backend Services panel.
+              <strong className={styles.NoticeTitle}>{t("This project's workflows, from nodegx.automations.json.")}</strong>
+              {t("They can't be opened, changed or run until this project's backend is running: the canvas draws each step from what the backend says it can do. Start it from the Backend Services panel.")}
             </div>
             {fileWorkflows.map((w) => {
               const starts = startedBy(w.id);
               return (
-                <div key={`file::${w.id}`} className={`${styles.Item} ${styles.ItemReadOnly}`} title="Start the backend to open it">
+                <div key={`file::${w.id}`} className={`${styles.Item} ${styles.ItemReadOnly}`} title={t('Start the backend to open it')}>
                   <span className={styles.ItemName}>{w.name || w.id}</span>
                   <span className={styles.ItemMeta}>
-                    {w.steps?.length ?? 0} {(w.steps?.length ?? 0) === 1 ? 'step' : 'steps'}
-                    {starts.length > 0 ? ` · starts on ${starts.join(', ')}` : ''}
+                    {localizeEditorPhrase(`${w.steps?.length ?? 0} ${(w.steps?.length ?? 0) === 1 ? 'step' : 'steps'}`)}
+                    {starts.length > 0 ? localizeEditorPhrase(` · starts on ${starts.join(', ')}`) : ''}
                   </span>
                 </div>
               );
@@ -473,31 +474,30 @@ export function WorkflowsPanel() {
         )}
         {!loading && !ownBackendUp && fileWorkflows.length === 0 && !projectFile?.error && backendCount === 0 && (
           <div className={styles.Notice}>
-            <strong className={styles.NoticeTitle}>No workflows in this project yet.</strong>
-            A workflow is made and run on the project&rsquo;s backend, and kept in the project&rsquo;s
-            nodegx.automations.json. Start the backend from the Backend Services panel, then use + above.
+            <strong className={styles.NoticeTitle}>{t('No workflows in this project yet.')}</strong>
+            {t("A workflow is made and run on the project's backend, and kept in the project's nodegx.automations.json. Start the backend from the Backend Services panel, then use + above.")}
           </div>
         )}
 
         {drift.map((d) => (
           <div key={`drift-${d.backendName}`} className={styles.Notice} data-testid="workflows-drift">
-            <strong className={styles.NoticeTitle}>{d.backendName} is not what the project&rsquo;s file says.</strong>
+            <strong className={styles.NoticeTitle}>{localizeEditorPhrase(`${d.backendName} is not what the project's file says.`)}</strong>
             {d.lines.map((line) => (
-              <div key={line}>{line}</div>
+              <div key={line}>{localizeEditorPhrase(line)}</div>
             ))}
-            The file is the project&rsquo;s truth: a backend started fresh from it loads the file&rsquo;s version.
+            {t("The file is the project's truth: a backend started fresh from it loads the file's version.")}
           </div>
         ))}
 
         {!loading && backendCount > 0 && workflows.length === 0 && (
           <div className={styles.Notice}>
-            <strong className={styles.NoticeTitle}>No workflows on this backend yet.</strong>
-            Use + above to make one. It stays on the canvas until you save it.
+            <strong className={styles.NoticeTitle}>{t('No workflows on this backend yet.')}</strong>
+            {t('Use + above to make one. It stays on the canvas until you save it.')}
           </div>
         )}
 
         {unreachable.length > 0 && (
-          <div className={styles.Notice}>Could not read workflows from {unreachable.join(', ')}.</div>
+          <div className={styles.Notice}>{localizeEditorPhrase(`Could not read workflows from ${unreachable.join(', ')}.`)}</div>
         )}
 
         {/* WFA-007: proposals first — an unreviewed suggestion is the thing
@@ -508,7 +508,7 @@ export function WorkflowsPanel() {
           .map((backend) => (
             <div key={`proposals-${backend.backendId}`}>
               <div className={styles.ProposalGroup}>
-                Proposed for {backend.backendName} — {backend.proposals.length} awaiting review
+                {localizeEditorPhrase(`Proposed for ${backend.backendName} — ${backend.proposals.length} awaiting review`)}
               </div>
               {backend.proposals.map((proposal) => (
                 <div key={proposal.proposalId} className={styles.Proposal}>
@@ -516,11 +516,11 @@ export function WorkflowsPanel() {
                     {proposal.workflow.name || proposal.workflowId}
                     <span className={styles.ProposalMeta}>
                       {' '}
-                      — {proposal.mode === 'create' ? 'new workflow' : 'changes to an existing workflow'}
+                      — {t(proposal.mode === 'create' ? 'new workflow' : 'changes to an existing workflow')}
                     </span>
                   </div>
                   <div className={styles.ProposalMeta}>
-                    From {proposal.origin}. Nothing is written until you accept.
+                    {localizeEditorPhrase(`From ${proposal.origin}. Nothing is written until you accept.`)}
                   </div>
                   {proposal.note && <div className={styles.ProposalNote}>“{proposal.note}”</div>}
                   <div className={styles.Actions}>
@@ -529,10 +529,10 @@ export function WorkflowsPanel() {
                       onClick={() => review(backend, proposal)}
                       disabled={busy}
                     >
-                      Review on the canvas
+                      {t('Review on the canvas')}
                     </button>
                     <button className={styles.Button} onClick={() => discard(backend, proposal)} disabled={busy}>
-                      Discard
+                      {t('Discard')}
                     </button>
                   </div>
                 </div>
@@ -548,11 +548,11 @@ export function WorkflowsPanel() {
                 key={`${w.backendId}::${w.id}`}
                 className={`${styles.Item} ${service.isOpen(w.backendId, w.id) ? styles.ItemOpen : ''}`}
                 onClick={() => open(w)}
-                title="Open on the canvas"
+                title={t('Open on the canvas')}
               >
                 <span className={styles.ItemName}>{w.name}</span>
                 <span className={styles.ItemMeta}>
-                  {w.stepCount} {w.stepCount === 1 ? 'step' : 'steps'}
+                  {localizeEditorPhrase(`${w.stepCount} ${w.stepCount === 1 ? 'step' : 'steps'}`)}
                 </span>
               </button>
             ))}

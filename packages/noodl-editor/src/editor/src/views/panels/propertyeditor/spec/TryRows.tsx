@@ -1,7 +1,10 @@
 import classNames from 'classnames';
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './HowItWorks.module.scss';
+import { localizeTryPhrase } from './localizeTryPhrase';
 import type { TryRow } from './tryNodeModel';
 
 /**
@@ -32,19 +35,19 @@ export function TryRows({ rows, error }: TryRowsProps) {
           ? 'nothing happens'
           : row.answers.length === 0 && row.outcomes.length > 0
           ? 'nothing moves'
-          : row.answers.join(', ');
+          : row.answers.map(localizeTryPhrase).join(', ');
         // a chip names its input only when the row pressed more than one (Same frame), or another input answered
         const named =
           new Set(row.outcomes.map((o) => o.label)).size > 1 || row.outcomes.some((o) => o.label !== row.what);
         return (
           <li key={i} className={classNames(css['Row'], i === latest && i > 0 && css['is-latest'])} data-row={i + 1}>
             <span className={css['RowN']}>{i + 1}</span>
-            <span className={css['RowWhat']}>{row.what}</span>
+            <span className={css['RowWhat']}>{localizeTryPhrase(row.what)}</span>
             <span className={classNames(css['RowDetail'], row.quiet && css['is-quiet'])}>
-              {detail || (row.kind === 'load' && row.problems.length === 0 ? 'nothing to start with' : '')}
+              {localizeTryPhrase(detail || (row.kind === 'load' && row.problems.length === 0 ? 'nothing to start with' : ''))}
               {row.problems.map((p, k) => (
                 <span key={k} className={classNames(css['RowProblem'], css[`is-${p.state}`])} data-problem={p.state}>
-                  {p.state === 'raised' ? p.text : `No longer: ${p.text}`}
+                  {p.state === 'raised' ? localizeTryPhrase(p.text) : localizeTryPhrase(`No longer: ${p.text}`)}
                 </span>
               ))}
             </span>
@@ -57,12 +60,12 @@ export function TryRows({ rows, error }: TryRowsProps) {
                     title={o.error ? `${o.label}: ${o.error}` : undefined}
                   >
                     {named ? `${o.label}: ` : ''}
-                    {OUTCOME_WORD[o.value]}
+                    {t(OUTCOME_WORD[o.value])}
                   </span>
                 ))}
                 {row.problems.map((p, k) => (
                   <span key={`p${k}`} className={`${css['Chip']} ${css[p.state === 'raised' ? 'Chip-failure' : 'Chip-done']}`}>
-                    {p.state === 'raised' ? 'Warning' : 'Fixed'}
+                    {localizeTryPhrase(p.state === 'raised' ? 'Warning' : 'Fixed')}
                   </span>
                 ))}
               </span>
@@ -70,7 +73,7 @@ export function TryRows({ rows, error }: TryRowsProps) {
           </li>
         );
       })}
-      {error !== undefined && <li className={css['RowError']}>The spec refused that: {error}</li>}
+      {error !== undefined && <li className={css['RowError']}>{localizeTryPhrase(`The spec refused that: ${error}`)}</li>}
     </ol>
   );
 }

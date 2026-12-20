@@ -8,6 +8,8 @@
  */
 
 import React, { useState, useCallback } from 'react';
+
+import { t } from '@noodl-core-ui/i18n';
 import { Git } from '@noodl/git';
 
 import { ProjectModel } from '@noodl-models/projectmodel';
@@ -219,14 +221,14 @@ export function ConnectToGitHubView({
   if (!isGitHubConnected) {
     return (
       <div className={`${styles.ConnectView} ${isCompact ? styles.Compact : ''}`}>
-        <StateHeading icon={<GitHubIcon />} title="Connect to GitHub" isCompact={isCompact} />
-        <p>Connect your GitHub account to create or link repositories.</p>
+        <StateHeading icon={<GitHubIcon />} title={t('Connect to GitHub')} isCompact={isCompact} />
+        <p>{t('Connect your GitHub account to create or link repositories.')}</p>
         <button className={styles.PrimaryButton} onClick={handleConnectGitHub}>
-          Connect GitHub Account
+          {t('Connect GitHub Account')}
         </button>
         {onCancel && (
           <button className={styles.SecondaryButton} onClick={onCancel}>
-            Cancel
+            {t('Cancel')}
           </button>
         )}
       </div>
@@ -238,28 +240,28 @@ export function ConnectToGitHubView({
     <div className={`${styles.ConnectView} ${isCompact ? styles.Compact : ''}`}>
       {gitState === 'no-git' && (
         <>
-          <StateHeading icon={<FolderIcon />} title="Initialize Git Repository" isCompact={isCompact} />
-          <p>This project is not under version control. Initialize git and connect to GitHub.</p>
+          <StateHeading icon={<FolderIcon />} title={t('Initialize Git Repository')} isCompact={isCompact} />
+          <p>{t('This project is not under version control. Initialize git and connect to GitHub.')}</p>
         </>
       )}
 
       {gitState === 'git-no-remote' && (
         <>
-          <StateHeading icon={<GitIcon />} title="Connect to GitHub" isCompact={isCompact} />
-          <p>This project has git initialized but no remote. Connect it to a GitHub repository.</p>
+          <StateHeading icon={<GitIcon />} title={t('Connect to GitHub')} isCompact={isCompact} />
+          <p>{t('This project has git initialized but no remote. Connect it to a GitHub repository.')}</p>
         </>
       )}
 
       {gitState === 'remote-not-github' && (
         <>
-          <StateHeading icon={<CloudIcon />} title="Not a GitHub Repository" isCompact={isCompact} />
+          <StateHeading icon={<CloudIcon />} title={t('Not a GitHub Repository')} isCompact={isCompact} />
           <p>
-            This project is connected to a different git provider:
+            {t('This project is connected to a different git provider:')}
             <br />
             <code className={styles.RemoteUrl}>{remoteUrl || provider}</code>
           </p>
           <p className={styles.HintText}>
-            To use GitHub features, you will need to change the remote or create a new GitHub repository.
+            {t('To use GitHub features, you will need to change the remote or create a new GitHub repository.')}
           </p>
         </>
       )}
@@ -269,14 +271,14 @@ export function ConnectToGitHubView({
       {gitState !== 'remote-not-github' && (
         <div className={styles.Actions}>
           <button className={styles.PrimaryButton} onClick={() => setShowCreateModal(true)} disabled={isConnecting}>
-            Create New Repository
+            {t('Create New Repository')}
           </button>
           <button className={styles.SecondaryButton} onClick={() => setShowSelectModal(true)} disabled={isConnecting}>
-            Connect Existing Repository
+            {t('Connect Existing Repository')}
           </button>
           {onCancel && (
             <button className={styles.SecondaryButton} onClick={onCancel} disabled={isConnecting}>
-              Cancel
+              {t('Cancel')}
             </button>
           )}
         </div>

@@ -11,6 +11,7 @@ import React, {
 import { InputNotification } from '@noodl-types/globalInputTypes';
 
 import { Text } from '@noodl-core-ui/components//typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 import { InputLabelSection } from '@noodl-core-ui/components/inputs/InputLabelSection';
 import { NotificationFeedbackDisplay } from '@noodl-core-ui/components/inputs/NotificationFeedbackDisplay';
 import { useNotificationFeedbackDisplay } from '@noodl-core-ui/components/inputs/NotificationFeedbackDisplay/NotificationFeedbackDisplay.hooks';
@@ -196,7 +197,7 @@ export function TextArea({
           minLength={minLength}
           maxLength={maxLength}
           disabled={isDisabled}
-          placeholder={placeholder}
+          placeholder={placeholder ? t(placeholder) : placeholder}
           ref={setRefs}
           onMouseUp={onTextAreaMouseUp}
           onChange={onChange}

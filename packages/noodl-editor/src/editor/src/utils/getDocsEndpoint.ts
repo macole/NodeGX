@@ -43,5 +43,13 @@ const remote = require('@electron/remote');
  */
 export default function getDocsEndpoint() {
   const localDocs = remote.getGlobal('useLocalDocs');
-  return localDocs ? 'http://localhost:3000' : 'https://the-low-code-foundation.github.io/NodeGX/docs';
+  if (localDocs) return 'http://localhost:3000';
+  // Japanese UI reads this fork's Japanese pages. Scripts and tests have no
+  // document, or a document whose lang is still English, so they keep checking
+  // the upstream English origin. Call this when the link is opened: the editor
+  // sets lang after the modules load.
+  if (typeof document !== 'undefined' && document.documentElement.lang === 'ja') {
+    return 'https://macole.github.io/NodeGX/ja/docs';
+  }
+  return 'https://the-low-code-foundation.github.io/NodeGX/docs';
 }

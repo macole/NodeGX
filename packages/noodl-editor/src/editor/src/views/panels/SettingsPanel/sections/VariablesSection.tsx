@@ -3,6 +3,7 @@ import type { Root } from 'react-dom/client';
 import { createRoot } from 'react-dom/client';
 import { ConfigVariable, ConfigType, RESERVED_CONFIG_KEYS } from '@noodl/runtime/src/config/types';
 
+import { t } from '@noodl-core-ui/i18n';
 import { JSONEditor } from '@noodl-core-ui/components/json-editor';
 import { PropertyPanelTextInput } from '@noodl-core-ui/components/property-panel/PropertyPanelTextInput';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
@@ -408,7 +409,7 @@ export function VariablesSection({ variables, onChange }: VariablesSectionProps)
           marginBottom: '12px'
         }}
       >
-        Define custom config variables accessible via Noodl.Config.get(&apos;key&apos;)
+        {t("Define custom config variables accessible via Noodl.Config.get('key')")}
       </div>
 
       {/* Add Variable Button + Clear All */}
@@ -427,12 +428,12 @@ export function VariablesSection({ variables, onChange }: VariablesSectionProps)
               cursor: 'pointer'
             }}
           >
-            + Add Variable
+            {t('+ Add Variable')}
           </button>
           {localVariables.length > 0 && (
             <button
               onClick={() => {
-                if (window.confirm(`Delete all ${localVariables.length} variables?`)) {
+                if (window.confirm(t('Delete all {count} variables?', { count: localVariables.length }))) {
                   setLocalVariables([]);
                   onChange([]);
                 }
@@ -448,7 +449,7 @@ export function VariablesSection({ variables, onChange }: VariablesSectionProps)
                 cursor: 'pointer'
               }}
             >
-              Clear All
+              {t('Clear All')}
             </button>
           )}
         </div>
@@ -592,7 +593,7 @@ export function VariablesSection({ variables, onChange }: VariablesSectionProps)
             borderRadius: '4px'
           }}
         >
-          No variables defined yet
+          {t('No variables defined yet')}
         </div>
       )}
 

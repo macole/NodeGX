@@ -41,6 +41,8 @@ import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
 import { ExperimentalFlag } from '@noodl-core-ui/components/sidebar/ExperimentalFlag';
 import { Section, SectionVariant } from '@noodl-core-ui/components/sidebar/Section';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 
 import { useIsActivePanel } from '../useIsActivePanel';
 
@@ -303,10 +305,12 @@ export function ExplainPanel() {
           {selection.componentName ? (
             <Text textType={TextType.Secondary}>
               {selection.selectedNodeIds.length === 0
-                ? `Nothing selected — will explain all of ${selection.componentName}.`
-                : `${selection.selectedNodeIds.length} node${
-                    selection.selectedNodeIds.length === 1 ? '' : 's'
-                  } in ${selection.componentName}.`}
+                ? localizeEditorPhrase(`Nothing selected — will explain all of ${selection.componentName}.`)
+                : localizeEditorPhrase(
+                    `${selection.selectedNodeIds.length} node${
+                      selection.selectedNodeIds.length === 1 ? '' : 's'
+                    } in ${selection.componentName}.`
+                  )}
             </Text>
           ) : (
             <Text textType={TextType.Secondary}>Open a component to explain it.</Text>
@@ -328,7 +332,7 @@ export function ExplainPanel() {
           />
 
           <PrimaryButton
-            label={state?.busy ? 'Explaining…' : label}
+            label={state?.busy ? t('Explaining…') : label}
             icon={IconName.MagicWand}
             isDisabled={!selection.componentName || !isConfigured || Boolean(state?.busy)}
             isGrowing

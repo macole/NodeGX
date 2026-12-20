@@ -6,6 +6,8 @@
 
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import type { GitHubPullRequest } from '../../../../../../services/github/GitHubTypes';
 import { PanelOverlay } from '../../PanelOverlay';
 import styles from './PRDetail.module.scss';
@@ -69,15 +71,15 @@ export function PRDetail({ pr, onClose }: PRDetailProps) {
 
         <div className={styles.Stats}>
           <div className={styles.StatItem}>
-            <span className={styles.StatLabel}>Commits</span>
+            <span className={styles.StatLabel}>{t('Commits')}</span>
             <span className={styles.StatValue}>{pr.commits}</span>
           </div>
           <div className={styles.StatItem}>
-            <span className={styles.StatLabel}>Files Changed</span>
+            <span className={styles.StatLabel}>{t('Files Changed')}</span>
             <span className={styles.StatValue}>{pr.changed_files}</span>
           </div>
           <div className={styles.StatItem}>
-            <span className={styles.StatLabel}>Comments</span>
+            <span className={styles.StatLabel}>{t('Comments')}</span>
             <span className={styles.StatValue}>{pr.comments}</span>
           </div>
         </div>
@@ -86,7 +88,7 @@ export function PRDetail({ pr, onClose }: PRDetailProps) {
           {pr.body ? (
             <div className={styles.MarkdownContent}>{pr.body}</div>
           ) : (
-            <p className={styles.NoDescription}>No description provided.</p>
+            <p className={styles.NoDescription}>{t('No description provided.')}</p>
           )}
         </div>
 
@@ -100,20 +102,20 @@ export function PRDetail({ pr, onClose }: PRDetailProps) {
         {isDraft && (
           <div className={styles.DraftInfo}>
             <span className={styles.DraftIcon}>📝</span>
-            <span>This pull request is still a work in progress</span>
+            <span>{t('This pull request is still a work in progress')}</span>
           </div>
         )}
 
         {isClosed && (
           <div className={styles.ClosedInfo}>
             <span className={styles.ClosedIcon}>🔴</span>
-            <span>This pull request was closed without merging</span>
+            <span>{t('This pull request was closed without merging')}</span>
           </div>
         )}
 
         <div className={styles.Footer}>
           <a href={pr.html_url} target="_blank" rel="noopener noreferrer" className={styles.ViewOnGitHub}>
-            View on GitHub →
+            {t('View on GitHub →')}
           </a>
         </div>
       </div>

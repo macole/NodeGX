@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { PrimaryButton, PrimaryButtonSize, PrimaryButtonVariant } from '@noodl-core-ui/components/inputs/PrimaryButton';
 import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
 
 import { ProjectModel } from '@noodl-models/projectmodel';
 import { WarningsModel } from '@noodl-models/warningsmodel';
@@ -815,11 +816,14 @@ function EmptyState({
       {recording && (
         <>
           <Text>
-            Recording — {eventCount} event{eventCount === 1 ? '' : 's'} so far
+            {t('Recording — {count} event{suffix} so far', {
+              count: eventCount,
+              suffix: eventCount === 1 ? '' : 's'
+            })}
           </Text>
           {eventCount === 0 && (
             <Text textType={TextType.Shy}>
-              Nothing has fired yet. Use the app in the preview; this updates about once a second.
+              {t('Nothing has fired yet. Use the app in the preview; this updates about once a second.')}
             </Text>
           )}
         </>
@@ -831,7 +835,7 @@ function EmptyState({
           door they came through and the room they landed in are about the same thing. */}
       {!recording && eventCount > 0 && (
         <Text>
-          Recorded {eventCount} event{eventCount === 1 ? '' : 's'}
+          {t('Recorded {count} event{suffix}', { count: eventCount, suffix: eventCount === 1 ? '' : 's' })}
         </Text>
       )}
       {/* ⚠️ **This sentence has to say WHERE Record is.** It used to say "press Record" while
@@ -844,11 +848,15 @@ function EmptyState({
       {!recording && eventCount === 0 && (
         <>
           <Text textType={TextType.Shy}>
-            Right-click a port on the canvas and choose <b>Why is this empty?</b> to walk backwards from it.
+            {t('Right-click a port on the canvas and choose')} <b>{t('Why is this empty?')}</b>{' '}
+            {t('to walk backwards from it.')}
           </Text>
           <Text textType={TextType.Shy}>
-            Current values work with a preview running and nothing recorded. To see which hop never fired, press{' '}
-            <b>Record</b> on the canvas — the pill at the bottom of the node graph — reproduce the problem, then walk.
+            {t(
+              'Current values work with a preview running and nothing recorded. To see which hop never fired, press'
+            )}{' '}
+            <b>{t('Record')}</b>{' '}
+            {t('on the canvas — the pill at the bottom of the node graph — reproduce the problem, then walk.')}
           </Text>
         </>
       )}
@@ -856,13 +864,15 @@ function EmptyState({
           here would leave the count above standing over an empty panel. */}
       {!recording && eventCount > 0 && roots.length === 0 && (
         <Text textType={TextType.Shy}>
-          None of them is the start of an interaction — the buffer has wrapped past what caused them. Right-click a port
-          and choose <b>Why is this empty?</b> to walk one.
+          {t(
+            'None of them is the start of an interaction — the buffer has wrapped past what caused them. Right-click a port and choose'
+          )}{' '}
+          <b>{t('Why is this empty?')}</b> {t('to walk one.')}
         </Text>
       )}
       {roots.length > 0 && (
         <>
-          <Text>Recorded interactions</Text>
+          <Text>{t('Recorded interactions')}</Text>
           {roots.slice(0, 20).map((root) => (
             <div key={root.event.seq} className={css.Row} onClick={() => onPick(root)} role="button" tabIndex={0}>
               <span className={classNames(css.Status, css.StatusFired)}>→</span>

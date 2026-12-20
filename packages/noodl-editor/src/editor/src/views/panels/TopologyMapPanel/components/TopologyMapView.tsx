@@ -8,6 +8,7 @@
 import React, { useState, useRef } from 'react';
 
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
+import { t } from '@noodl-core-ui/i18n';
 
 import { PositionedFolderGraph, FolderNode as FolderNodeType, TopologyViewState } from '../utils/topologyTypes';
 import { ComponentNode, calculateComponentNodeHeight } from './ComponentNode';
@@ -159,20 +160,20 @@ export function TopologyMapView({
       <div className={css['TopologyMapView']}>
         {/* Controls */}
         <div className={css['TopologyMapView__controls']}>
-          <button onClick={fitToView} className={css['TopologyMapView__button']} title="Fit to view">
-            Fit
+          <button onClick={fitToView} className={css['TopologyMapView__button']} title={t('Fit to view')}>
+            {t('Fit')}
           </button>
           <button
             onClick={() => setScale((prev) => Math.min(3, prev * 1.2))}
             className={css['TopologyMapView__button']}
-            title="Zoom in"
+            title={t('Zoom in')}
           >
             +
           </button>
           <button
             onClick={() => setScale((prev) => Math.max(0.1, prev / 1.2))}
             className={css['TopologyMapView__button']}
-            title="Zoom out"
+            title={t('Zoom out')}
           >
             −
           </button>
@@ -210,7 +211,7 @@ export function TopologyMapView({
         </svg>
 
         {/* Stats footer */}
-        <div className={css['TopologyMapView__footer']}>📦 {components.length} components in this folder</div>
+        <div className={css['TopologyMapView__footer']}>📦 {t('{count} components in this folder', { count: components.length })}</div>
       </div>
     );
   }
@@ -220,20 +221,20 @@ export function TopologyMapView({
     <div className={css['TopologyMapView']}>
       {/* Controls */}
       <div className={css['TopologyMapView__controls']}>
-        <button onClick={fitToView} className={css['TopologyMapView__button']} title="Fit to view">
-          Fit
+        <button onClick={fitToView} className={css['TopologyMapView__button']} title={t('Fit to view')}>
+          {t('Fit')}
         </button>
         <button
           onClick={() => setScale((prev) => Math.min(3, prev * 1.2))}
           className={css['TopologyMapView__button']}
-          title="Zoom in"
+          title={t('Zoom in')}
         >
           +
         </button>
         <button
           onClick={() => setScale((prev) => Math.max(0.1, prev / 1.2))}
           className={css['TopologyMapView__button']}
-          title="Zoom out"
+          title={t('Zoom out')}
         >
           −
         </button>
@@ -243,7 +244,7 @@ export function TopologyMapView({
         <button
           onClick={onLegendToggle}
           className={css['TopologyMapView__button']}
-          title="Show legend"
+          title={t('Show legend')}
           style={{ marginLeft: '8px' }}
         >
           <Icon icon={IconName.Question} />
@@ -254,7 +255,7 @@ export function TopologyMapView({
       {isLegendOpen && (
         <div className={css['TopologyMapView__legend']}>
           <div className={css['TopologyMapView__legendHeader']}>
-            <h3>Legend</h3>
+            <h3>{t('Legend')}</h3>
             <button onClick={onLegendToggle} className={css['TopologyMapView__legendClose']}>
               ×
             </button>
@@ -262,30 +263,30 @@ export function TopologyMapView({
           <div className={css['TopologyMapView__legendContent']}>
             <div className={css['TopologyMapView__legendItem']}>
               <span className={css['TopologyMapView__legendColor']} style={{ borderColor: '#3b82f6' }}></span>
-              <span>📄 Pages (entry points)</span>
+              <span>📄 {t('Pages (entry points)')}</span>
             </div>
             <div className={css['TopologyMapView__legendItem']}>
               <span className={css['TopologyMapView__legendColor']} style={{ borderColor: '#a855f7' }}></span>
-              <span>📝 Features (domain logic)</span>
+              <span>📝 {t('Features (domain logic)')}</span>
             </div>
             <div className={css['TopologyMapView__legendItem']}>
               <span className={css['TopologyMapView__legendColor']} style={{ borderColor: '#10b981' }}></span>
-              <span>🔗 Integrations (external services)</span>
+              <span>🔗 {t('Integrations (external services)')}</span>
             </div>
             <div className={css['TopologyMapView__legendItem']}>
               <span className={css['TopologyMapView__legendColor']} style={{ borderColor: '#06b6d4' }}></span>
-              <span>🎨 UI (shared components)</span>
+              <span>🎨 {t('UI (shared components)')}</span>
             </div>
             <div className={css['TopologyMapView__legendItem']}>
               <span className={css['TopologyMapView__legendColor']} style={{ borderColor: '#6b7280' }}></span>
-              <span>⚙️ Utilities (foundation)</span>
+              <span>⚙️ {t('Utilities (foundation)')}</span>
             </div>
             <div className={css['TopologyMapView__legendItem']}>
               <span
                 className={css['TopologyMapView__legendColor']}
                 style={{ borderColor: '#ca8a04', borderStyle: 'dashed' }}
               ></span>
-              <span>⚠️ Orphans (unused)</span>
+              <span>⚠️ {t('Orphans (unused)')}</span>
             </div>
             <div className={css['TopologyMapView__legendDivider']} />
             <div className={css['TopologyMapView__legendHint']}>

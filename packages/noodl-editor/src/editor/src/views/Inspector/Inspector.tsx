@@ -8,6 +8,7 @@ import { ErrorBoundary } from '@noodl-core-ui/components/common/ErrorBoundary';
 import { IconName } from '@noodl-core-ui/components/common/Icon';
 import { IconButton, IconButtonVariant } from '@noodl-core-ui/components/inputs/IconButton';
 import { PanelModeSlotProvider } from '@noodl-core-ui/components/sidebar/PanelHeader';
+import { t } from '@noodl-core-ui/i18n';
 
 import css from './Inspector.module.scss';
 
@@ -60,23 +61,23 @@ export function Inspector({ isCollapsed, onCollapsedChange }: InspectorProps) {
         className={css['Strip']}
         data-test="inspector-strip"
         onClick={() => onCollapsedChange(false)}
-        title="Show properties"
+        title={t('Show properties')}
       >
         <IconButton
-          ariaLabel="Show properties"
+          ariaLabel={t('Show properties')}
           variant={IconButtonVariant.Transparent}
           icon={IconName.CaretLeft}
           testId="inspector-expand"
           onClick={() => onCollapsedChange(false)}
         />
-        <span className={css['StripLabel']}>Properties</span>
+        <span className={css['StripLabel']}>{t('Properties')}</span>
       </div>
     );
   }
 
   const collapseButton = (
     <IconButton
-      ariaLabel="Hide properties"
+      ariaLabel={t('Hide properties')}
       variant={IconButtonVariant.Transparent}
       icon={IconName.CaretRight}
       testId="inspector-collapse"
@@ -107,12 +108,12 @@ export function Inspector({ isCollapsed, onCollapsedChange }: InspectorProps) {
   return (
     <div className={css['Root']} data-test="inspector">
       <div className={css['Header']}>
-        <span className={css['Title']}>Properties</span>
+        <span className={css['Title']}>{t('Properties')}</span>
         {collapseButton}
       </div>
       <div className={css['Empty']} data-test="inspector-empty">
-        <span className={css['EmptyTitle']}>No node selected</span>
-        <span>Select a node on the canvas, in the preview or in Layers to see its properties here.</span>
+        <span className={css['EmptyTitle']}>{t('No node selected')}</span>
+        <span>{t('Select a node on the canvas, in the preview or in Layers to see its properties here.')}</span>
       </div>
     </div>
   );

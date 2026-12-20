@@ -6,6 +6,8 @@
 
 import React, { useState, useEffect } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { GitHubClient } from '../../../../../../services/github';
 import type { GitHubOrganization } from '../../../../../../services/github/GitHubTypes';
 import { PanelOverlay } from '../../PanelOverlay';
@@ -75,7 +77,7 @@ export function CreateRepoModal({ onClose, onCreate, isCreating }: CreateRepoMod
     <PanelOverlay backdropClassName={styles.ModalBackdrop} onDismiss={isCreating ? undefined : onClose}>
       <div className={styles.Modal}>
         <div className={styles.ModalHeader}>
-          <h2>Create New Repository</h2>
+          <h2>{t('Create New Repository')}</h2>
           <button className={styles.CloseButton} onClick={onClose} disabled={isCreating}>
             &times;
           </button>
@@ -84,7 +86,7 @@ export function CreateRepoModal({ onClose, onCreate, isCreating }: CreateRepoMod
         <form onSubmit={handleSubmit}>
           <div className={styles.ModalBody}>
             <div className={styles.FormGroup}>
-              <label htmlFor="owner">Owner</label>
+              <label htmlFor="owner">{t('Owner')}</label>
               <select
                 id="owner"
                 value={selectedOrg}
@@ -92,7 +94,7 @@ export function CreateRepoModal({ onClose, onCreate, isCreating }: CreateRepoMod
                 disabled={loadingOrgs || isCreating}
                 className={styles.Select}
               >
-                <option value="">Personal Account</option>
+                <option value="">{t('Personal Account')}</option>
                 {orgs.map((org) => (
                   <option key={org.id} value={org.login}>
                     {org.login}
@@ -102,7 +104,7 @@ export function CreateRepoModal({ onClose, onCreate, isCreating }: CreateRepoMod
             </div>
 
             <div className={styles.FormGroup}>
-              <label htmlFor="name">Repository name *</label>
+              <label htmlFor="name">{t('Repository name *')}</label>
               <input
                 id="name"
                 type="text"
@@ -116,20 +118,20 @@ export function CreateRepoModal({ onClose, onCreate, isCreating }: CreateRepoMod
             </div>
 
             <div className={styles.FormGroup}>
-              <label htmlFor="description">Description</label>
+              <label htmlFor="description">{t('Description')}</label>
               <input
                 id="description"
                 type="text"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="A brief description of your project"
+                placeholder={t('A brief description of your project')}
                 disabled={isCreating}
                 className={styles.Input}
               />
             </div>
 
             <div className={styles.FormGroup}>
-              <label>Visibility</label>
+              <label>{t('Visibility')}</label>
               <div className={styles.RadioGroup}>
                 <label className={styles.RadioLabel}>
                   <input
@@ -140,7 +142,7 @@ export function CreateRepoModal({ onClose, onCreate, isCreating }: CreateRepoMod
                     disabled={isCreating}
                   />
                   <span className={styles.RadioIcon}>🔒</span>
-                  <span>Private</span>
+                  <span>{t('Private')}</span>
                 </label>
                 <label className={styles.RadioLabel}>
                   <input
@@ -151,7 +153,7 @@ export function CreateRepoModal({ onClose, onCreate, isCreating }: CreateRepoMod
                     disabled={isCreating}
                   />
                   <span className={styles.RadioIcon}>🌐</span>
-                  <span>Public</span>
+                  <span>{t('Public')}</span>
                 </label>
               </div>
             </div>
@@ -161,10 +163,10 @@ export function CreateRepoModal({ onClose, onCreate, isCreating }: CreateRepoMod
 
           <div className={styles.ModalFooter}>
             <button type="button" className={styles.SecondaryButton} onClick={onClose} disabled={isCreating}>
-              Cancel
+              {t('Cancel')}
             </button>
             <button type="submit" className={styles.PrimaryButton} disabled={isCreating || !name.trim()}>
-              {isCreating ? 'Creating...' : 'Create Repository'}
+              {isCreating ? t('Creating...') : t('Create Repository')}
             </button>
           </div>
         </form>
