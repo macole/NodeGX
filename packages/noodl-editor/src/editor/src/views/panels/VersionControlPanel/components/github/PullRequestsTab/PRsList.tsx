@@ -6,6 +6,8 @@
 
 import React, { useState } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import type { GitHubPullRequest } from '../../../../../../services/github/GitHubTypes';
 import { PRDetail } from './PRDetail';
 import { PRItem } from './PRItem';
@@ -28,7 +30,7 @@ export function PRsList({ pullRequests, loading, error, hasMore, loadMore, loadi
     return (
       <div className={styles.LoadingState}>
         <div className={styles.Spinner} />
-        <p>Loading pull requests...</p>
+        <p>{t('Loading pull requests...')}</p>
       </div>
     );
   }
@@ -37,10 +39,10 @@ export function PRsList({ pullRequests, loading, error, hasMore, loadMore, loadi
     return (
       <div className={styles.ErrorState}>
         <div className={styles.ErrorIcon}>⚠️</div>
-        <h3>Failed to load pull requests</h3>
+        <h3>{t('Failed to load pull requests')}</h3>
         <p>{error.message}</p>
         <button className={styles.RetryButton} onClick={onRefresh}>
-          Try Again
+          {t('Try Again')}
         </button>
       </div>
     );
@@ -50,8 +52,8 @@ export function PRsList({ pullRequests, loading, error, hasMore, loadMore, loadi
     return (
       <div className={styles.EmptyState}>
         <div className={styles.EmptyIcon}>🔀</div>
-        <h3>No pull requests found</h3>
-        <p>This repository doesn&apos;t have any pull requests yet.</p>
+        <h3>{t('No pull requests found')}</h3>
+        <p>{t("This repository doesn't have any pull requests yet.")}</p>
       </div>
     );
   }
@@ -68,15 +70,15 @@ export function PRsList({ pullRequests, loading, error, hasMore, loadMore, loadi
             {loadingMore ? (
               <>
                 <div className={styles.SmallSpinner} />
-                Loading more...
+                {t('Loading more...')}
               </>
             ) : (
-              'Load More'
+              t('Load More')
             )}
           </button>
         )}
 
-        {!hasMore && pullRequests.length > 0 && <div className={styles.EndMessage}>No more pull requests to load</div>}
+        {!hasMore && pullRequests.length > 0 && <div className={styles.EndMessage}>{t('No more pull requests to load')}</div>}
       </div>
 
       {selectedPR && <PRDetail pr={selectedPR} onClose={() => setSelectedPR(null)} />}

@@ -4,6 +4,7 @@ import React from 'react';
 import { FeedbackType } from '@noodl-constants/FeedbackType';
 
 import { TextType } from '@noodl-core-ui/components/typography/Text';
+import { tLoose } from '@noodl-core-ui/i18n';
 import { Slot, UnsafeStyleProps } from '@noodl-core-ui/types/global';
 
 import css from './Label.module.scss';
@@ -62,7 +63,7 @@ export function Label({
         UNSAFE_className
       )}
     >
-      {children}
+      {typeof children === 'string' ? tLoose(children) : children}
     </span>
   );
 }

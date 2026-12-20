@@ -3,6 +3,7 @@ import React, { useMemo, useRef, useState } from 'react';
 
 import { InputNotification } from '@noodl-types/globalInputTypes';
 
+import { t } from '@noodl-core-ui/i18n';
 import { Icon, IconName } from '@noodl-core-ui/components/common/Icon';
 import { BaseDialog, BaseDialogVariant, DialogRenderDirection } from '@noodl-core-ui/components/layout/BaseDialog';
 import { UnsafeStyleProps } from '@noodl-core-ui/types/global';
@@ -98,7 +99,7 @@ export function Select({
       >
         <div className={css['DisplayContainer']} onClick={() => setShowOptions(!showOptions)}>
           <div className={classNames([css['DisplayText'], css[size], !selectedOption?.label && css['is-placeholder']])}>
-            {selectedOption?.label || placeholder}
+            {selectedOption?.label ? t(selectedOption.label) : t(placeholder)}
           </div>
           <Icon UNSAFE_className={css['Icon']} icon={IconName.CaretDown} />
 
@@ -140,7 +141,7 @@ export function Select({
                       onChange(option.value);
                     }}
                   >
-                    {option.label}
+                    {t(option.label)}
                   </div>
                 );
               })}

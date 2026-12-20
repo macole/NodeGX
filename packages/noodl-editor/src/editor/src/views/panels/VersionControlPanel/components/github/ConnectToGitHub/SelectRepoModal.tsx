@@ -6,6 +6,8 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import { GitHubClient } from '../../../../../../services/github';
 import type { GitHubRepository, GitHubOrganization } from '../../../../../../services/github/GitHubTypes';
 import { PanelOverlay } from '../../PanelOverlay';
@@ -145,7 +147,7 @@ export function SelectRepoModal({ onClose, onSelect, isConnecting }: SelectRepoM
     <PanelOverlay backdropClassName={styles.ModalBackdrop} onDismiss={isConnecting ? undefined : onClose}>
       <div className={`${styles.Modal} ${styles.ModalLarge}`}>
         <div className={styles.ModalHeader}>
-          <h2>Connect to Existing Repository</h2>
+          <h2>{t('Connect to Existing Repository')}</h2>
           <button className={styles.CloseButton} onClick={onClose} disabled={isConnecting}>
             &times;
           </button>
@@ -155,7 +157,7 @@ export function SelectRepoModal({ onClose, onSelect, isConnecting }: SelectRepoM
           <div className={styles.SearchContainer}>
             <input
               type="text"
-              placeholder="Search repositories..."
+              placeholder={t('Search repositories...')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className={styles.SearchInput}
@@ -166,7 +168,7 @@ export function SelectRepoModal({ onClose, onSelect, isConnecting }: SelectRepoM
           {loading && (
             <div className={styles.LoadingState}>
               <div className={styles.Spinner} />
-              <p>Loading repositories...</p>
+              <p>{t('Loading repositories...')}</p>
             </div>
           )}
 
@@ -176,7 +178,7 @@ export function SelectRepoModal({ onClose, onSelect, isConnecting }: SelectRepoM
             <div className={styles.RepoList}>
               {groupedRepos.length === 0 ? (
                 <div className={styles.EmptyState}>
-                  <p>No repositories found</p>
+                  <p>{t('No repositories found')}</p>
                 </div>
               ) : (
                 groupedRepos.map((group) => (
@@ -191,7 +193,7 @@ export function SelectRepoModal({ onClose, onSelect, isConnecting }: SelectRepoM
                         <div className={styles.RepoInfo}>
                           <div className={styles.RepoName}>
                             <span>{repo.name}</span>
-                            {repo.private && <span className={styles.PrivateBadge}>Private</span>}
+                            {repo.private && <span className={styles.PrivateBadge}>{t('Private')}</span>}
                           </div>
                           {repo.description && <div className={styles.RepoDescription}>{repo.description}</div>}
                           <div className={styles.RepoMeta}>Updated {formatDate(repo.updated_at)}</div>
@@ -207,7 +209,7 @@ export function SelectRepoModal({ onClose, onSelect, isConnecting }: SelectRepoM
 
         <div className={styles.ModalFooter}>
           <button type="button" className={styles.SecondaryButton} onClick={onClose} disabled={isConnecting}>
-            Cancel
+            {t('Cancel')}
           </button>
           <button
             type="button"
@@ -215,7 +217,7 @@ export function SelectRepoModal({ onClose, onSelect, isConnecting }: SelectRepoM
             onClick={handleSelect}
             disabled={isConnecting || !selectedRepo}
           >
-            {isConnecting ? 'Connecting...' : 'Connect Repository'}
+            {isConnecting ? t('Connecting...') : t('Connect Repository')}
           </button>
         </div>
       </div>

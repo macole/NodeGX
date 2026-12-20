@@ -17,6 +17,8 @@ import { getIpc } from '@noodl-utils/ipc';
 import { Icon, IconName, IconSize } from '@noodl-core-ui/components/common/Icon';
 import { IconButton } from '@noodl-core-ui/components/inputs/IconButton';
 import { PrimaryButton, PrimaryButtonSize, PrimaryButtonVariant } from '@noodl-core-ui/components/inputs/PrimaryButton';
+import { t } from '@noodl-core-ui/i18n';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 import { MenuDialogItem, MenuDialogWidth } from '@noodl-core-ui/components/popups/MenuDialog';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
 
@@ -236,7 +238,7 @@ export function LocalBackendCard({
                 is the same backend the preset list now names — one word in two
                 places is how a list stops reading as two products. */}
             <Text textType={TextType.Shy} style={{ fontSize: '11px' }}>
-              Built-in • Port {backend.port}
+              {localizeEditorPhrase(`Built-in • Port ${backend.port}`)}
             </Text>
           </div>
         </div>
@@ -269,7 +271,7 @@ export function LocalBackendCard({
             style={{ fontSize: '11px', color: 'var(--theme-color-primary)' }}
             testId="local-backend-project-endpoint"
           >
-            ● This project uses this backend
+            ● {t('This project uses this backend')}
           </Text>
         </div>
       )}
@@ -279,7 +281,7 @@ export function LocalBackendCard({
       {Boolean(otherProjectNames?.length) && (
         <div className={css.Endpoint} style={{ cursor: 'default' }}>
           <Text textType={TextType.Shy} style={{ fontSize: '11px' }} testId="local-backend-other-projects">
-            {isProjectEndpoint ? 'Also used by: ' : 'Used by: '}
+            {isProjectEndpoint ? t('Also used by: ') : t('Used by: ')}
             {otherProjectNames.join(', ')}
           </Text>
         </div>
@@ -374,7 +376,7 @@ export function LocalBackendCard({
       {/* Info */}
       <div className={css.Info}>
         <Text textType={TextType.Shy} style={{ fontSize: '11px' }}>
-          Created {createdDate}
+          {t('Created')} {createdDate}
         </Text>
       </div>
 

@@ -12,10 +12,11 @@
 
 import { t } from '@noodl-core-ui/i18n';
 
+import { localizeEditorPhrase } from '../../../utils/localizeEditorPhrase';
 import { Diagnostic } from '../../../validation/diagnostics';
 
 export function diagnosticText(d: Pick<Diagnostic, 'message' | 'suggestion'>): string {
-  let text = t(d.message);
+  let text = localizeEditorPhrase(d.message);
   if (d.suggestion && !d.message.includes(d.suggestion)) {
     text += `  — ${t('did you mean “{suggestion}”?', { suggestion: d.suggestion })}`;
   }

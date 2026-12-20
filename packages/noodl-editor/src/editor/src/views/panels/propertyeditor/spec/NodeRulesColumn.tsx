@@ -4,9 +4,11 @@ import { getUiLocale, t } from '@noodl-core-ui/i18n';
 
 import css from './HowItWorks.module.scss';
 
+import { localizeEditorPhrase } from '../../../../utils/localizeEditorPhrase';
 import { nodeRulesJa } from '../../../../utils/nodeRulesJa';
 import { ruleParts, type RuleGroup } from './nodeRules';
 import { summariseDisagreements, type DisagreementRow } from './specDisagreements';
+import { localizeDisagreementRuling, localizeDisagreementTitle } from './specDisagreementsJa';
 
 /**
  * NSP-019 R33 — the modal's left column: a node's rules, per input port, each case with the
@@ -91,18 +93,18 @@ export function NodeRulesColumn({ groups, warnings = [], disagreements = [] }: N
       {disagreements.length > 0 && (
         <div className={css['Disagreed']} role="note">
           <span className={css['Label']}>
-            {t('The spec and the running node disagreed')} {summariseDisagreements(disagreements)}
+            {t('The spec and the running node disagreed')} {localizeEditorPhrase(summariseDisagreements(disagreements))}
           </span>
           <ul className={css['DisagreedList']}>
             {disagreements.map((row) => (
               <li key={row.id}>
-                <span className={css['DisagreedId']}>{row.id}</span> {row.title}
+                <span className={css['DisagreedId']}>{row.id}</span> {localizeDisagreementTitle(row.title)}
                 <span className={css['RuleThen']}>
                   {' '}
-                  — {row.status}
-                  {row.commit ? ` in ${row.commit}` : ''}
+                  — {localizeEditorPhrase(row.status)}
+                  {row.commit ? ` ${t('in {commit}', { commit: row.commit })}` : ''}
                 </span>
-                {row.ruling && <div className={css['DisagreedRuling']}>{row.ruling}</div>}
+                {row.ruling && <div className={css['DisagreedRuling']}>{localizeDisagreementRuling(row.ruling)}</div>}
               </li>
             ))}
           </ul>

@@ -108,6 +108,9 @@ import { ScrollArea } from '@noodl-core-ui/components/layout/ScrollArea';
 import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
 import { Section, SectionVariant } from '@noodl-core-ui/components/sidebar/Section';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
+import { t } from '@noodl-core-ui/i18n';
+
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 
 import { useCommunityMirror } from '@noodl-hooks/useCommunityMirror';
 import { useCommunityPeople } from '@noodl-hooks/useCommunityPeople';
@@ -199,11 +202,11 @@ export function CommunityPanel() {
             {view.viewer === null
               ? '…'
               : view.viewer === false
-                ? 'Reading as a guest'
+                ? t('Reading as a guest')
                 : view.viewer.handle
                   ? `@${view.viewer.handle}`
-                  : 'Signed in'}
-            {view.standing ? `  ·  ${view.standing.points} points` : ''}
+                  : t('Signed in')}
+            {view.standing ? `  ·  ${localizeEditorPhrase(`${view.standing.points} points`)}` : ''}
           </Text>
           <IconButton
             ariaLabel="Refresh"

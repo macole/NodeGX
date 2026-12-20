@@ -8,6 +8,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { KeyCode, KeyMod } from '@noodl-utils/keyboard/KeyCode';
 import { performSearch } from '@noodl-utils/universal-search';
 
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
+
 import { SearchInput } from '@noodl-core-ui/components/inputs/SearchInput';
 import { Container } from '@noodl-core-ui/components/layout/Container';
 import { BasePanel } from '@noodl-core-ui/components/sidebar/BasePanel';
@@ -86,9 +88,11 @@ export function SearchPanel() {
       <div className={css.SearchResults}>
         {searchResults.map((component) => (
           <Section
-            title={`${component.componentName} (${component.results.length} result${
-              component.results.length > 1 ? 's' : ''
-            })`}
+            title={localizeEditorPhrase(
+              `${component.componentName} (${component.results.length} result${
+                component.results.length > 1 ? 's' : ''
+              })`
+            )}
             key={component.componentId}
             variant={SectionVariant.Panel}
           >

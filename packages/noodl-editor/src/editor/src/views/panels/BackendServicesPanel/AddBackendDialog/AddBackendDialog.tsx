@@ -36,6 +36,7 @@ import { Box } from '@noodl-core-ui/components/layout/Box';
 import { Modal } from '@noodl-core-ui/components/layout/Modal';
 import { HStack, VStack } from '@noodl-core-ui/components/layout/Stack';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
+import { t, tLoose } from '@noodl-core-ui/i18n';
 
 import { ToastLayer } from '../../../ToastLayer/ToastLayer';
 import { SecurityDisclosure } from '../SecurityDisclosure/SecurityDisclosure';
@@ -65,7 +66,7 @@ function HelpPopup({ content, onClose }: HelpPopupProps) {
           <IconButton ariaLabel="Close" icon={IconName.Close} size={IconSize.Small} onClick={onClose} />
         </div>
         <div className={css.HelpPopupContent}>
-          {content.split('\n').map((line, i) => {
+          {tLoose(content).split('\n').map((line, i) => {
             // Handle bold text with **text**
             const parts = line.split(/(\*\*[^*]+\*\*)/g);
             return (
@@ -139,11 +140,11 @@ export function AddBackendDialog({
 
   const handleTestConnection = useCallback(async () => {
     if (!url) {
-      setTestResult({ success: false, message: 'Please enter a URL' });
+      setTestResult({ success: false, message: t('Please enter a URL') });
       return;
     }
     if (!adminToken) {
-      setTestResult({ success: false, message: 'Please enter an Admin API Key to test connection' });
+      setTestResult({ success: false, message: t('Please enter an Admin API Key to test connection') });
       return;
     }
 
@@ -168,7 +169,7 @@ export function AddBackendDialog({
     } catch (error) {
       setTestResult({
         success: false,
-        message: error instanceof Error ? error.message : 'Connection test failed'
+        message: error instanceof Error ? error.message : t('Connection test failed')
       });
     } finally {
       setIsLoading(false);
@@ -177,11 +178,11 @@ export function AddBackendDialog({
 
   const handleCreate = useCallback(async () => {
     if (!name || !url) {
-      ToastLayer.showError('Please fill in all required fields');
+      ToastLayer.showError(t('Please fill in all required fields'));
       return;
     }
     if (!adminToken) {
-      ToastLayer.showError('Admin API Key is required for schema introspection');
+      ToastLayer.showError(t('Admin API Key is required for schema introspection'));
       return;
     }
 
@@ -204,7 +205,7 @@ export function AddBackendDialog({
       ToastLayer.showSuccess(`Backend "${name}" created successfully`);
       onCreated();
     } catch (error) {
-      ToastLayer.showError(error instanceof Error ? error.message : 'Failed to create backend');
+      ToastLayer.showError(error instanceof Error ? error.message : t('Failed to create backend'));
     } finally {
       setIsLoading(false);
     }
@@ -232,9 +233,9 @@ export function AddBackendDialog({
                 data-test={`preset-${preset.type}`}
               >
                 <div className={css.PresetIcon}>{preset.displayName.charAt(0)}</div>
-                <Text textType={TextType.DefaultContrast}>{preset.displayName}</Text>
+                <Text textType={TextType.DefaultContrast}>{t(preset.displayName)}</Text>
                 <Text textType={TextType.Shy} style={{ fontSize: '11px' }}>
-                  {preset.description}
+                  {t(preset.description)}
                 </Text>
               </button>
             ))}

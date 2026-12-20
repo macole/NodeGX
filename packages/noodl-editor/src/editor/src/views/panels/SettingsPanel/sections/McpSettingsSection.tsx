@@ -10,6 +10,8 @@ import { Box } from '@noodl-core-ui/components/layout/Box';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { Text, TextSize } from '@noodl-core-ui/components/typography/Text';
 import { Title, TitleSize } from '@noodl-core-ui/components/typography/Title';
+import { t } from '@noodl-core-ui/i18n';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 
 import css from './McpSettingsSection.module.scss';
 import { buildMcpCommands, McpCommandRow, McpFrontDoor } from './mcpCommands';
@@ -76,15 +78,12 @@ export function McpSettingsSection() {
           runs by itself — you only have to tell it where they are, which is what these commands do.
         </Text>
         <Text size={TextSize.Medium} hasBottomSpacing>
-          Each command below binds an agent to <em>this</em> project, so the project has to exist
-          first. The authoring server can also run with no project at all and create one for you —
-          that registration has no project path in it, which is why it is not one of the commands
-          here.
+          {t('Each command below binds an agent to this project, so the project has to exist first. The authoring server can also run with no project at all and create one for you — that registration has no project path in it, which is why it is not one of the commands here.')}
         </Text>
 
         {error && (
           <div className={css.Unavailable}>
-            Could not ask the app where the servers are: {error}
+            {t('Could not ask the app where the servers are:')} {error}
           </div>
         )}
 
@@ -104,9 +103,8 @@ export function McpSettingsSection() {
 
         {frontDoor?.project && (
           <p className={css.Provenance}>
-            Built for the project at <strong>{frontDoor.project.dir}</strong>. Open a different
-            project, or build the servers, and this section will be out of date until you check
-            again.
+            {t('Built for the project at')} <strong>{frontDoor.project.dir}</strong>
+            {t('. Open a different project, or build the servers, and this section will be out of date until you check again.')}
           </p>
         )}
 
@@ -144,10 +142,10 @@ function McpServerRow({
   return (
     <div className={css.Server}>
       <Title size={TitleSize.Small} hasBottomSpacing>
-        {row.title}
+        {t(row.title)}
       </Title>
       <Text size={TextSize.Small} hasBottomSpacing>
-        {row.caption}
+        {t(row.caption)}
       </Text>
 
       {row.command ? (
@@ -164,17 +162,17 @@ function McpServerRow({
             longer register at the same scope, so a literal in this component would promise "your
             user account, from any directory" for a command that is now project-scoped.
           */}
-          {row.scopeNote && <p className={css.Provenance}>{row.scopeNote}</p>}
+          {row.scopeNote && <p className={css.Provenance}>{localizeEditorPhrase(row.scopeNote)}</p>}
           {/*
             BST-004 — when the command names NodeGX's bundled runtime instead of `node`, say so.
             A command that looks strange and is unexplained reads as a bug; and the failure this
             whole task prevents is a substitution nobody was told about.
           */}
-          {row.runtimeNote && <p className={css.Provenance}>{row.runtimeNote}</p>}
+          {row.runtimeNote && <p className={css.Provenance}>{localizeEditorPhrase(row.runtimeNote)}</p>}
         </>
       ) : (
         <div className={css.Unavailable}>
-          {row.unavailable}
+          {localizeEditorPhrase(row.unavailable)}
           {row.probed && (
             <ul className={css.ProbedList}>
               {row.probed.map((path) => (

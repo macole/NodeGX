@@ -85,6 +85,8 @@ import { HStack, VStack } from '@noodl-core-ui/components/layout/Stack';
 import { Section, SectionVariant } from '@noodl-core-ui/components/sidebar/Section';
 import { Text, TextType } from '@noodl-core-ui/components/typography/Text';
 
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
+
 import { SandboxPreview } from '../../documents/AuthoringPreviewDocument/SandboxPreview';
 import { ChangeReviewDocumentProvider } from '../../documents/ChangeReviewDocument';
 // POL-007 — the panel's layout at the 400px it is actually given. See the
@@ -1232,7 +1234,7 @@ export function ProjectAuthoringView({ isConfigured, hasProject, isEmbedded }: P
                 ))}
                 <HStack UNSAFE_style={{ gap: 8 }}>
                   <PrimaryButton
-                    label={`Author plan (${plan.operations.length})`}
+                    label={localizeEditorPhrase(`Author plan (${plan.operations.length})`)}
                     icon={IconName.MagicWand}
                     isGrowing
                     onClick={authorPlan}
@@ -1409,7 +1411,7 @@ export function ProjectAuthoringView({ isConfigured, hasProject, isEmbedded }: P
                         // panel rather than to the operation above it.
                         <div className={css['OperationDetail']}>
                           <PrimaryButton
-                            label={feedOpen ? 'Hide activity' : `Show activity (${activities.length})`}
+                            label={feedOpen ? 'Hide activity' : localizeEditorPhrase(`Show activity (${activities.length})`)}
                             variant={PrimaryButtonVariant.Ghost}
                             // Live QA: a stretched, outlined button per operation
                             // row reads as three primary actions stacked down the
@@ -1457,7 +1459,7 @@ export function ProjectAuthoringView({ isConfigured, hasProject, isEmbedded }: P
                           against it now, without authoring anything again.
                         </Text>
                         <PrimaryButton
-                          label={writingDocs ? 'Writing…' : `Write the documentation (${docsSkippedByStop.length})`}
+                          label={writingDocs ? 'Writing…' : localizeEditorPhrase(`Write the documentation (${docsSkippedByStop.length})`)}
                           icon={IconName.File}
                           variant={PrimaryButtonVariant.Ghost}
                           isDisabled={writingDocs || retrying}
@@ -1510,7 +1512,7 @@ export function ProjectAuthoringView({ isConfigured, hasProject, isEmbedded }: P
                     <HStack UNSAFE_style={{ gap: 8 }}>
                       {applyFailure && (
                         <PrimaryButton
-                          label={retrying ? 'Re-authoring…' : `Retry "${applyFailure.target}"`}
+                          label={retrying ? 'Re-authoring…' : localizeEditorPhrase(`Retry "${applyFailure.target}"`)}
                           icon={IconName.MagicWand}
                           isDisabled={retrying}
                           isGrowing

@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import css from './BindingChip.module.scss';
 
 export interface BindingChipProps {
@@ -70,10 +72,10 @@ export function BindingChip({ source, onClick }: BindingChipProps) {
       </svg>
       {source ? (
         <span className={css['Text']}>
-          Bound to <code>{source}</code>
+          {t('Bound to')} <code>{source}</code>
         </span>
       ) : (
-        <span className={css['Text']}>Connected</span>
+        <span className={css['Text']}>{t('Connected')}</span>
       )}
     </span>
   );

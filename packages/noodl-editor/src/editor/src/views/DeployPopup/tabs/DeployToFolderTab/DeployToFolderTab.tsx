@@ -17,6 +17,7 @@ import {
 } from '@noodl-utils/compilation/build/deploy-skeleton';
 import { chooseDeployFolder, deployFolderName, PROJECT_FILES } from '@noodl-utils/compilation/build/deploy-target';
 import { createEditorCompilation } from '@noodl-utils/compilation/compilation.editor';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 
 import { PrimaryButton } from '@noodl-core-ui/components/inputs/PrimaryButton';
 import { Select } from '@noodl-core-ui/components/inputs/Select';
@@ -91,8 +92,9 @@ function ExcludedFilesSection() {
   if (report.excluded.length === 0) {
     return (
       <Text hasBottomSpacing textType={TextType.Shy} testId="deploy-exclusions-summary">
-        {report.copiedCount} project file{report.copiedCount === 1 ? '' : 's'} will be deployed; none excluded.{' '}
-        {ignoreFileHint}
+        {localizeEditorPhrase(
+          `${report.copiedCount} project file${report.copiedCount === 1 ? '' : 's'} will be deployed; none excluded. ${ignoreFileHint}`
+        )}
       </Text>
     );
   }
@@ -100,8 +102,9 @@ function ExcludedFilesSection() {
   return (
     <>
       <Text hasBottomSpacing textType={TextType.Shy} testId="deploy-exclusions-summary">
-        {report.copiedCount} project file{report.copiedCount === 1 ? '' : 's'} will be deployed. {report.excluded.length}{' '}
-        will not: {report.excludedByRule.map((r) => `${r.rule} (${r.count})`).join(', ')}. {ignoreFileHint}
+        {localizeEditorPhrase(
+          `${report.copiedCount} project file${report.copiedCount === 1 ? '' : 's'} will be deployed. ${report.excluded.length} will not: ${report.excludedByRule.map((r) => `${r.rule} (${r.count})`).join(', ')}. ${ignoreFileHint}`
+        )}
       </Text>
 
       <TextButton
@@ -283,13 +286,15 @@ export function DeployToFolderTab() {
         </Text>
 
         <Text hasBottomSpacing textType={TextType.Shy}>
-          The app goes in its own folder, "{deployFolderName(ProjectModel.instance.name)}", inside the folder you
-          choose.
+          {localizeEditorPhrase(
+            `The app goes in its own folder, "${deployFolderName(ProjectModel.instance.name)}", inside the folder you choose.`
+          )}
         </Text>
 
         <Text hasBottomSpacing textType={TextType.Shy}>
-          Runtime: {ProjectModel.instance.runtimeVersion === 'react19' ? 'React 19' : 'React 18.3 (default)'} — change
-          it under Project Settings → Runtime.
+          {localizeEditorPhrase(
+            `Runtime: ${ProjectModel.instance.runtimeVersion === 'react19' ? 'React 19' : 'React 18.3 (default)'} — change it under Project Settings → Runtime.`
+          )}
         </Text>
 
         <Select
@@ -306,9 +311,11 @@ export function DeployToFolderTab() {
         </Text>
 
         <Text hasBottomSpacing textType={TextType.Shy}>
-          {cloudServices?.endpoint
-            ? `Connected cloud services: ${cloudServices.endpoint}`
-            : 'No cloud services connected — set one in the Backend Services panel.'}
+          {localizeEditorPhrase(
+            cloudServices?.endpoint
+              ? `Connected cloud services: ${cloudServices.endpoint}`
+              : 'No cloud services connected — set one in the Backend Services panel.'
+          )}
         </Text>
 
         <ExcludedFilesSection />

@@ -6,6 +6,8 @@
 
 import React, { useState } from 'react';
 
+import { t } from '@noodl-core-ui/i18n';
+
 import type { GitHubIssue } from '../../../../../../services/github/GitHubTypes';
 import { IssueDetail } from './IssueDetail';
 import { IssueItem } from './IssueItem';
@@ -28,7 +30,7 @@ export function IssuesList({ issues, loading, error, hasMore, loadMore, loadingM
     return (
       <div className={styles.LoadingState}>
         <div className={styles.Spinner} />
-        <p>Loading issues...</p>
+        <p>{t('Loading issues...')}</p>
       </div>
     );
   }
@@ -37,10 +39,10 @@ export function IssuesList({ issues, loading, error, hasMore, loadMore, loadingM
     return (
       <div className={styles.ErrorState}>
         <div className={styles.ErrorIcon}>⚠️</div>
-        <h3>Failed to load issues</h3>
+        <h3>{t('Failed to load issues')}</h3>
         <p>{error.message}</p>
         <button className={styles.RetryButton} onClick={onRefresh}>
-          Try Again
+          {t('Try Again')}
         </button>
       </div>
     );
@@ -50,8 +52,8 @@ export function IssuesList({ issues, loading, error, hasMore, loadMore, loadingM
     return (
       <div className={styles.EmptyState}>
         <div className={styles.EmptyIcon}>📝</div>
-        <h3>No issues found</h3>
-        <p>This repository doesn't have any issues yet.</p>
+        <h3>{t('No issues found')}</h3>
+        <p>{t("This repository doesn't have any issues yet.")}</p>
       </div>
     );
   }
@@ -68,15 +70,15 @@ export function IssuesList({ issues, loading, error, hasMore, loadMore, loadingM
             {loadingMore ? (
               <>
                 <div className={styles.SmallSpinner} />
-                Loading more...
+                {t('Loading more...')}
               </>
             ) : (
-              'Load More'
+              t('Load More')
             )}
           </button>
         )}
 
-        {!hasMore && issues.length > 0 && <div className={styles.EndMessage}>No more issues to load</div>}
+        {!hasMore && issues.length > 0 && <div className={styles.EndMessage}>{t('No more issues to load')}</div>}
       </div>
 
       {selectedIssue && <IssueDetail issue={selectedIssue} onClose={() => setSelectedIssue(null)} />}

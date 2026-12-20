@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import React from 'react';
 
 import { BindingChip } from '@noodl-core-ui/components/property-panel/BindingChip';
+import { t } from '@noodl-core-ui/i18n';
 import { Slot } from '@noodl-core-ui/types/global';
 
 import css from './PropertyPanelInput.module.scss';
@@ -65,8 +66,8 @@ export function GutterDot({
   showsChanged?: boolean;
   onReset?: () => void;
 }) {
-  if (isConnected) return <span className={css['ConnectedDot']} title="Connected" data-test="gutter-connected" />;
-  if (showsChanged && onReset) return <span className={css['ResetDot']} title="Reset to default" onClick={onReset} />;
+  if (isConnected) return <span className={css['ConnectedDot']} title={t('Connected')} data-test="gutter-connected" />;
+  if (showsChanged && onReset) return <span className={css['ResetDot']} title={t('Reset to default')} onClick={onReset} />;
   return null;
 }
 

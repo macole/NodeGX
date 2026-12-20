@@ -16,6 +16,7 @@
  * before drawing its own, and the two must not erase each other.
  */
 import type { HintElementLike } from './portHint';
+import { localizeEditorPhrase } from './localizeEditorPhrase';
 
 /** The ports a rendered row speaks for, recorded so a later pass can find the row without a re-render. */
 export const STYLE_PORTS_ATTRIBUTE = 'data-style-ports';
@@ -106,7 +107,7 @@ export function applyStyleSourceNote<T extends HintElementLike | null | undefine
   }
 
   const finding = findings.get(port)!;
-  const message = describeStyleSource(finding, nameCssDefinition);
+  const message = localizeEditorPhrase(describeStyleSource(finding, nameCssDefinition));
   const note = createElement('div');
   note.className = STYLE_SOURCE_NOTE_CLASS;
   note.setAttribute('data-test', `property-style-source-${port}`);

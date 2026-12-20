@@ -53,6 +53,7 @@ import { CoreBaseDialog } from '@noodl-core-ui/components/layout/BaseDialog';
 import { Box } from '@noodl-core-ui/components/layout/Box';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
 import { t } from '@noodl-core-ui/i18n';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 
 import { DialogLayerModel } from '@noodl-models/DialogLayerModel';
 import { ProjectModel } from '@noodl-models/projectmodel';
@@ -137,17 +138,17 @@ function LibraryDialog({
     <CoreBaseDialog title={title} isVisible hasBackdrop onClose={onClose}>
       <Box hasXSpacing hasYSpacing>
         <div className={css.DialogBody}>
-          <div>{message}</div>
+          <div>{localizeEditorPhrase(message)}</div>
 
           {lines && lines.length > 0 ? (
             <ul className={css.DialogList}>
               {lines.map((line) => (
-                <li key={line}>{line}</li>
+                <li key={line}>{localizeEditorPhrase(line)}</li>
               ))}
             </ul>
           ) : null}
 
-          {note ? <div className={css.DialogNote}>{note}</div> : null}
+          {note ? <div className={css.DialogNote}>{localizeEditorPhrase(note)}</div> : null}
 
           <div className={css.DialogButtons}>
             {/* Button convention (UIX-004): primary on the right, cancel to its left. */}
@@ -206,8 +207,7 @@ function RenameDialog({ current, onAccept, onClose }: { current: string; onAccep
             }}
           />
           <div className={css.DialogNote}>
-            Renaming cannot break anything that uses it — a call block stores the block’s identity,
-            never its name.
+            {t('Renaming cannot break anything that uses it — a call block stores the block’s identity, never its name.')}
           </div>
           <div className={css.DialogButtons}>
             <PrimaryButton
@@ -314,7 +314,7 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
     DialogLayerModel.instance.showDialog(
       (close) => (
         <LibraryDialog
-          title={`Editing "${name}"`}
+          title={localizeEditorPhrase(`Editing "${name}"`)}
           message={describePropagation(name, usage)}
           lines={usageLines(usage)}
           note={describeRegeneration(usage)}
@@ -342,7 +342,7 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
       setChecks((previous) => ({ ...previous, [definitionId]: usage }));
       return usage;
     } catch (error) {
-      ToastLayer.showError(`Could not read your recent projects: ${error}`);
+      ToastLayer.showError(localizeEditorPhrase(`Could not read your recent projects: ${error}`));
       return noCrossProjectCheck(definitionId);
     } finally {
       setChecking(null);
@@ -378,15 +378,15 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
          */
         ToastLayer.showError(
           text.trim() === ''
-            ? 'Nothing to import — the clipboard is empty. Copy a block with Export first.'
-            : 'Nothing to import — the clipboard does not hold an exported block. Copy one with Export first.'
+            ? t('Nothing to import — the clipboard is empty. Copy a block with Export first.')
+            : t('Nothing to import — the clipboard does not hold an exported block. Copy one with Export first.')
         );
         refresh();
         return;
       }
 
       const result = importDefinitions(envelope, target);
-      ToastLayer.showSuccess(describeImportResult(result.imported.length, result.rejected.length, target));
+      ToastLayer.showSuccess(localizeEditorPhrase(describeImportResult(result.imported.length, result.rejected.length, target)));
     } catch (error) {
       // A cycle refusal and a clipboard that cannot be read both land here, and both are
       // reported: an import that announced nothing would leave a builder believing the
@@ -414,7 +414,7 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
 
   const handleDuplicate = (row: SavedBlockRow) => {
     const copy = duplicateDefinition(row.definition.id);
-    if (copy) ToastLayer.showSuccess(`Saved "${copy.name}".`);
+    if (copy) ToastLayer.showSuccess(localizeEditorPhrase(`Saved "${copy.name}".`));
     refresh();
   };
 
@@ -438,13 +438,13 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
     if (usage.total === 0) {
       DialogLayerModel.instance.showConfirm({
         id: 'myblocks-delete',
-        title: `Delete "${name}"?`,
-        text: 'Nothing in this project uses it.',
+        title: localizeEditorPhrase(`Delete "${name}"?`),
+        text: t('Nothing in this project uses it.'),
         confirmText: 'Delete',
         onConfirm: () => {
           try {
             removeDefinition(row.definition.id);
-            ToastLayer.showSuccess(`Deleted "${name}".`);
+            ToastLayer.showSuccess(localizeEditorPhrase(`Deleted "${name}".`));
           } catch (error) {
             ToastLayer.showError(error instanceof Error ? error.message : String(error));
           }
@@ -457,7 +457,7 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
     DialogLayerModel.instance.showDialog(
       (close) => (
         <LibraryDialog
-          title={`"${name}" is still in use`}
+          title={localizeEditorPhrase(`"${name}" is still in use`)}
           message={describeDeleteRefusal(name, usage)}
           lines={usageLines(usage)}
           note={describeDetachOffer(name, usage)}
@@ -465,7 +465,7 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
           onExtra={() => {
             try {
               const result = detachAndRemove(row.definition.id);
-              ToastLayer.showSuccess(describeDetachResult(name, result.rewritten));
+              ToastLayer.showSuccess(localizeEditorPhrase(describeDetachResult(name, result.rewritten)));
             } catch (error) {
               ToastLayer.showError(error instanceof Error ? error.message : String(error));
             }
@@ -499,7 +499,7 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
       DialogLayerModel.instance.showDialog(
         (close) => (
           <LibraryDialog
-            title={`"${name}" is still in use`}
+            title={localizeEditorPhrase(`"${name}" is still in use`)}
             message={describeCrossProjectRefusal(name, usage)}
             lines={crossProjectLines(usage)}
             note={BACKPACK_EDIT_NOTE}
@@ -513,15 +513,15 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
 
     DialogLayerModel.instance.showConfirm({
       id: 'myblocks-delete',
-      title: `Delete "${name}" from your backpack?`,
-      text: describeCrossProjectUsage(name, usage),
+      title: localizeEditorPhrase(`Delete "${name}" from your backpack?`),
+      text: localizeEditorPhrase(describeCrossProjectUsage(name, usage)),
       confirmText: 'Delete',
       onConfirm: () => {
         try {
           // Still through the store's refusal: another saved block on either shelf can call this
           // one, and that edge is one `referencesTo` away and has nothing to do with projects.
           removeBackpackDefinition(row.definition.id, usage);
-          ToastLayer.showSuccess(`Deleted "${name}".`);
+          ToastLayer.showSuccess(localizeEditorPhrase(`Deleted "${name}".`));
         } catch (error) {
           ToastLayer.showError(error instanceof Error ? error.message : String(error));
         }
@@ -552,15 +552,15 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
        * `libraryIntent.ts` where a runner can grade it, and an empty export reports as a failure.
        */
       if (!exportSucceeded(library.definitions.length)) {
-        ToastLayer.showError(describeExportResult(name, library.definitions.length));
+        ToastLayer.showError(localizeEditorPhrase(describeExportResult(name, library.definitions.length)));
         refresh();
         return;
       }
 
       await navigator.clipboard.writeText(JSON.stringify(library, null, 2));
-      ToastLayer.showSuccess(describeExportResult(name, library.definitions.length));
+      ToastLayer.showSuccess(localizeEditorPhrase(describeExportResult(name, library.definitions.length)));
     } catch (error) {
-      ToastLayer.showError(`Could not copy "${name}": ${error}`);
+      ToastLayer.showError(localizeEditorPhrase(`Could not copy "${name}": ${error}`));
     }
   };
 
@@ -610,24 +610,26 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
                 {definition.name}
               </span>
               <span className={css.Shape}>{definition.shape}</span>
-              <span className={css.Shelf} title={SHELF_NOTE[scope]}>
-                {SHELF_LABEL[scope]}
+              <span className={css.Shelf} title={localizeEditorPhrase(SHELF_NOTE[scope])}>
+                {localizeEditorPhrase(SHELF_LABEL[scope])}
               </span>
             </div>
 
             {definition.description ? <div className={css.Description}>{definition.description}</div> : null}
 
             <div className={css.Usage} data-test="saved-block-usage">
-              {usage
-                ? describeUsageShort(usage)
-                : checked
-                ? describeCrossProjectUsage(definition.name, check)
-                : describeUncheckedUsage(definition.name)}
+              {localizeEditorPhrase(
+                usage
+                  ? describeUsageShort(usage)
+                  : checked
+                  ? describeCrossProjectUsage(definition.name, check)
+                  : describeUncheckedUsage(definition.name)
+              )}
             </div>
 
             {checked ? (
               <div className={css.Description} data-test="saved-block-checked-at">
-                {describeCheckedAt(check)}
+                {localizeEditorPhrase(describeCheckedAt(check))}
               </div>
             ) : null}
 
@@ -646,18 +648,18 @@ export function SavedBlocksSection({ shelf }: SavedBlocksSectionProps = {}) {
                   disabled={checking === definition.id}
                   onClick={() => void runCheck(definition.id)}
                 >
-                  {checking === definition.id ? 'Checking…' : 'Check where this is used'}
+                  {t(checking === definition.id ? 'Checking…' : 'Check where this is used')}
                 </button>
               ) : (
                 <button className={`${css.Action} ${css.ActionPrimary}`} onClick={() => handleEdit(row)}>
-                  Edit blocks
+                  {t('Edit blocks')}
                 </button>
               )}
               <button className={css.Action} onClick={() => handleRename(row)}>
-                Rename
+                {t('Rename')}
               </button>
               <button className={css.Action} onClick={() => handleDuplicate(row)}>
-                Duplicate
+                {t('Duplicate')}
               </button>
               <button className={css.Action} onClick={() => handleExport(row)}>
                 {t('Export')}

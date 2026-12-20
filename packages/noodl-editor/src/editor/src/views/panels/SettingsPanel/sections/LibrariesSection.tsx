@@ -10,6 +10,7 @@ import {
   RegisteredLibrary
 } from '../../../../../../shared/utils/projectmodules';
 import { t } from '@noodl-core-ui/i18n';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 import { Checkbox } from '@noodl-core-ui/components/inputs/Checkbox';
 import { PropertyPanelTextInput } from '@noodl-core-ui/components/property-panel/PropertyPanelTextInput';
 import { CollapsableSection } from '@noodl-core-ui/components/sidebar/CollapsableSection';
@@ -183,11 +184,9 @@ export function LibrariesSection() {
                 borderRadius: '4px'
               }}
             >
-              This project deploys as {String(deployRenderingMode).toUpperCase()}. &quot;{lib.displayName}&quot; attaches to{' '}
-              <code>window</code>, which does not exist during server rendering — any page that reads{' '}
-              <code>window.{lib.global}</code> during its first render will fail server-side. Guard the reference
-              (check <code>typeof window !== &apos;undefined&apos;</code>) or keep this library&apos;s use to
-              client-only interactions.
+              {localizeEditorPhrase(
+                `This project deploys as ${String(deployRenderingMode).toUpperCase()}. "${lib.displayName}" attaches to window, which does not exist during server rendering — any page that reads window.${lib.global} during its first render will fail server-side. Guard the reference (check typeof window !== 'undefined') or keep this library's use to client-only interactions.`
+              )}
             </div>
           )}
         </div>

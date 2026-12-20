@@ -120,7 +120,7 @@ export function TabStrip({
             data-test={tab.testId}
           >
             <Text>{t(tab.label)}</Text>
-            {tab.hasMarker && <span className={css['Marker']} aria-label="has content" />}
+            {tab.hasMarker && <span className={css['Marker']} aria-label={t('has content')} />}
           </button>
         ))}
       </nav>

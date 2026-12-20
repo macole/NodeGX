@@ -8,6 +8,7 @@ import { ProjectModel } from '@noodl-models/projectmodel';
 
 import { IconName } from '@noodl-core-ui/components/common/Icon';
 import { t } from '@noodl-core-ui/i18n';
+import { localizeEditorPhrase } from '@noodl-utils/localizeEditorPhrase';
 import { ActionButton, ActionButtonProps, ActionButtonVariant } from '@noodl-core-ui/components/inputs/ActionButton';
 import { useConfirmationDialog } from '@noodl-core-ui/components/popups/ConfirmationDialog/ConfirmationDialog.hooks';
 
@@ -108,7 +109,7 @@ export function GitStatusButton({ openGitSettingsPopout }: GitStatusButtonProps)
           return {
             icon: IconName.ArrowDown,
             variant: ActionButtonVariant.CallToAction,
-            label: remoteCommitCount === 1 ? `Pull 1 remote commit` : `Pull ${remoteCommitCount} remote commits`,
+            label: localizeEditorPhrase(remoteCommitCount === 1 ? `Pull 1 remote commit` : `Pull ${remoteCommitCount} remote commits`),
             affixText: lastUpdateText()
           };
         }
@@ -138,10 +139,10 @@ export function GitStatusButton({ openGitSettingsPopout }: GitStatusButtonProps)
 
           if (localCommitCount > 0) {
             // Pluralize the text
-            label = localCommitCount === 1 ? `Push 1 local commit` : `Push ${localCommitCount} local commits`;
+            label = localizeEditorPhrase(localCommitCount === 1 ? `Push 1 local commit` : `Push ${localCommitCount} local commits`);
           } else if (currentBranch?.isLocal) {
             // There are no local commits and the branch is only local.
-            label = `Push ${currentBranch.nameWithoutRemote} branch`;
+            label = localizeEditorPhrase(`Push ${currentBranch.nameWithoutRemote} branch`);
           }
 
           return {
